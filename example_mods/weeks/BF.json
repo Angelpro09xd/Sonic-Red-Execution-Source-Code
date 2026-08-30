@@ -1,0 +1,32 @@
+{
+	"storyName": "Week 2",
+	"difficulties": "hard",
+	"hideFreeplay": false,
+	"weekBackground": "week-2",
+	"weekBefore": "tutorial",
+	"freeplayColor": [
+		146,
+		113,
+		253
+	],
+	"startUnlocked": true,
+	"hideStoryMode": false,
+	"songs": [
+		[
+			"misery",
+			"sonic",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"",
+		""
+	],
+	"hiddenUntilUnlocked": false,
+	"weekName": "Custom Week"
+}

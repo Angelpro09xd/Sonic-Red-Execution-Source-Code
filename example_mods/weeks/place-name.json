@@ -1,0 +1,50 @@
+{
+	"storyName": "freeplay",
+	"difficulties": "hard",
+	"hideFreeplay": false,
+	"weekBackground": "week-2",
+	"weekBefore": "tutorial",
+	"freeplayColor": [
+		146,
+		113,
+		253
+	],
+	"startUnlocked": true,
+	"hideStoryMode": true,
+	"songs": [
+		[
+			"fire",
+			"dad",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"you kill",
+			"dad",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"destresa",
+			"dad",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"",
+		""
+	],
+	"hiddenUntilUnlocked": false,
+	"weekName": "Custom Week"
+}

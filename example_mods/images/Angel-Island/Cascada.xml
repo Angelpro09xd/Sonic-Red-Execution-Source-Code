@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="Cascada.png">
+<SubTexture name="Cascada Cascada insana0000" x="0" y="0" width="332" height="525" frameX="-309" frameY="0" frameWidth="1280" frameHeight="740" />
+<SubTexture name="Cascada Cascada insana0001" x="332" y="0" width="332" height="525" frameX="-309" frameY="0" frameWidth="1280" frameHeight="740" />
+<SubTexture name="Cascada Cascada insana0002" x="664" y="0" width="332" height="525" frameX="-309" frameY="0" frameWidth="1280" frameHeight="740" />
+</TextureAtlas>

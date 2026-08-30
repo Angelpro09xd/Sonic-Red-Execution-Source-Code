@@ -1,0 +1,78 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				-6,
+				55
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Tails-Happy up"
+		},
+		{
+			"offsets": [
+				-20,
+				10
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "Tails-Happy down"
+		},
+		{
+			"offsets": [
+				-75,
+				-6
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "Tails-Happy left"
+		},
+		{
+			"offsets": [
+				445,
+				160
+			],
+			"loop": true,
+			"fps": 20,
+			"anim": "idle",
+			"indices": [],
+			"name": "Tails-Happy idle"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				2,
+				-7
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "Tails-Happy right",
+			"indices": []
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/tails-happy",
+	"position": [
+		0,
+		350
+	],
+	"healthicon": "tails",
+	"flip_x": true,
+	"healthbar_colors": [
+		249,
+		202,
+		0
+	],
+	"camera_position": [
+		-600,
+		-190
+	],
+	"sing_duration": 4,
+	"scale": 1.5
+}

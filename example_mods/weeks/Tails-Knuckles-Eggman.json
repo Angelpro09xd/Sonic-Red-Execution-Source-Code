@@ -1,0 +1,59 @@
+{
+	"storyName": "Week 1",
+	"difficulties": "Hard",
+	"hideFreeplay": false,
+	"weekBackground": "week-1",
+	"weekBefore": "tutorial",
+	"freeplayColor": [
+		146,
+		113,
+		253
+	],
+	"startUnlocked": true,
+	"hideStoryMode": false,
+	"songs": [
+		[
+			"old friend",
+			"tails",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"one friend one enemy",
+			"tails",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"Fists and Tails",
+			"knuckleshappy",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"death egg",
+			"robotnik",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"",
+		""
+	],
+	"hiddenUntilUnlocked": false,
+	"weekName": "Custom Week"
+}

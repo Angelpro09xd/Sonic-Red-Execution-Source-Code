@@ -1,0 +1,59 @@
+{
+	"storyName": "freeplay",
+	"difficulties": "hard",
+	"hideFreeplay": false,
+	"weekBackground": "week-2",
+	"weekBefore": "tutorial",
+	"freeplayColor": [
+		146,
+		113,
+		253
+	],
+	"startUnlocked": true,
+	"hideStoryMode": true,
+	"songs": [
+				[
+			"old friend v1",
+			"tails",
+			[
+				146,
+				113,
+				253
+			]
+		],
+				[
+			"old friend v2",
+			"tails",
+			[
+				146,
+				113,
+				253
+			]
+		],
+				[
+			"one friend one enemy v1",
+			"tails",
+			[
+				146,
+				113,
+				253
+			]
+		],
+		[
+			"misery v2",
+			"sonic",
+			[
+				146,
+				113,
+				253
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"",
+		""
+	],
+	"hiddenUntilUnlocked": false,
+	"weekName": "Custom Week"
+}

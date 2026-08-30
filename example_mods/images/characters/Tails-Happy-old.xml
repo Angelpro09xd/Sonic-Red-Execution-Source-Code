@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="Tails-Happy.png">
+<SubTexture name="Tails-Happy idle0000" x="526" y="0" width="495" height="682" frameX="-366" frameY="-41" frameWidth="1280" frameHeight="740" />
+<SubTexture name="Tails-Happy up0000" x="0" y="0" width="526" height="721" frameX="-355" frameY="0" frameWidth="1280" frameHeight="740" />
+<SubTexture name="Tails-Happy down0000" x="492" y="721" width="494" height="624" frameX="-349" frameY="-97" frameWidth="1280" frameHeight="740" />
+<SubTexture name="Tails-Happy Right0000" x="1021" y="0" width="583" height="678" frameX="-399" frameY="-45" frameWidth="1280" frameHeight="740" />
+<SubTexture name="Tails-Happy left0000" x="0" y="721" width="492" height="664" frameX="-253" frameY="-56" frameWidth="1280" frameHeight="740" />
+</TextureAtlas>
