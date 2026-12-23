@@ -5,7 +5,6 @@ import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.FlxSubState;
 import flixel.addons.transition.FlxTransitionableState;
-import flixel.group.FlxGroup.FlxTypedGroup;
 import flixel.input.keyboard.FlxKey;
 import flixel.system.FlxSound;
 import flixel.text.FlxText;
@@ -14,10 +13,14 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import flixel.FlxCamera;
 import flixel.util.FlxStringUtil;
+import redui.*;
 
 class PauseSubState extends MusicBeatSubstate
 {
-	var grpMenuShit:FlxTypedGroup<Alphabet>;
+	var menuList:RedMenuList;
+	var spectrum:MusicSpectrum;
+	var ring:RingVisualizer;
+	var panel:FlxSprite;
 
 	var menuItems:Array<String> = [];
 	var menuItemsOG:Array<String> = ['Resume', 'Restart Song', 'Change Difficulty', 'Exit to menu'];
@@ -27,7 +30,6 @@ class PauseSubState extends MusicBeatSubstate
 	var pauseMusic:FlxSound;
 	var practiceText:FlxText;
 	var skipTimeText:FlxText;
-	var skipTimeTracker:Alphabet;
 	var curTime:Float = Math.max(0, Conductor.songPosition);
 	//var botplayText:FlxText;
 
@@ -72,64 +74,56 @@ class PauseSubState extends MusicBeatSubstate
 
 		FlxG.sound.list.add(pauseMusic);
 
+		FlxG.sound.play(Paths.sound('red/pause'), 0.6);
+
 		var bg:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 		bg.alpha = 0;
 		bg.scrollFactor.set();
 		add(bg);
 
-		var levelInfo:FlxText = new FlxText(20, 15, 0, "", 32);
-		levelInfo.text += PlayState.SONG.song;
-		levelInfo.scrollFactor.set();
-		levelInfo.setFormat(Paths.font("vcr.ttf"), 32);
+		// El anillo suena con la música de pausa, no con la canción detenida
+		spectrum = new MusicSpectrum(40, pauseMusic);
+		ring = new RingVisualizer(930, 380, 340, spectrum);
+		ring.reach = 130;
+		ring.alpha = 0;
+		add(ring);
+
+		panel = RedUI.image('panel', -700);
+		panel.color = RedUI.INK;
+		panel.alpha = 0.9;
+		add(panel);
+
+		add(new JawFrame(spectrum, 60, 60));
+
+		var levelInfo:FlxText = RedUI.text(40, 84, PlayState.SONG.song.toUpperCase(), 54);
 		levelInfo.updateHitbox();
+		if (levelInfo.width > 500) {
+			levelInfo.setGraphicSize(500);
+			levelInfo.updateHitbox();
+		}
 		add(levelInfo);
 
-		var levelDifficulty:FlxText = new FlxText(20, 15 + 32, 0, "", 32);
-		levelDifficulty.text += CoolUtil.difficultyString();
-		levelDifficulty.scrollFactor.set();
-		levelDifficulty.setFormat(Paths.font('vcr.ttf'), 32);
-		levelDifficulty.updateHitbox();
+		var levelDifficulty:FlxText = RedUI.text(42, 148, CoolUtil.difficultyString() + '     Blueballed: ' + PlayState.deathCounter, 26, false);
 		add(levelDifficulty);
 
-		var blueballedTxt:FlxText = new FlxText(20, 15 + 64, 0, "", 32);
-		blueballedTxt.text = "Blueballed: " + PlayState.deathCounter;
-		blueballedTxt.scrollFactor.set();
-		blueballedTxt.setFormat(Paths.font('vcr.ttf'), 32);
-		blueballedTxt.updateHitbox();
-		add(blueballedTxt);
-
-		practiceText = new FlxText(20, 15 + 101, 0, "PRACTICE MODE", 32);
-		practiceText.scrollFactor.set();
-		practiceText.setFormat(Paths.font('vcr.ttf'), 32);
-		practiceText.x = FlxG.width - (practiceText.width + 20);
-		practiceText.updateHitbox();
+		practiceText = RedUI.text(0, 70, 'PRACTICE MODE', 32, true, RedUI.EMBER);
+		practiceText.x = FlxG.width - (practiceText.width + 24);
 		practiceText.visible = PlayState.instance.practiceMode;
 		add(practiceText);
 
-		var chartingText:FlxText = new FlxText(20, 15 + 101, 0, "CHARTING MODE", 32);
-		chartingText.scrollFactor.set();
-		chartingText.setFormat(Paths.font('vcr.ttf'), 32);
-		chartingText.x = FlxG.width - (chartingText.width + 20);
-		chartingText.y = FlxG.height - (chartingText.height + 20);
-		chartingText.updateHitbox();
+		var chartingText:FlxText = RedUI.text(0, 606, 'CHARTING MODE', 32, true, RedUI.EMBER);
+		chartingText.x = FlxG.width - (chartingText.width + 24);
 		chartingText.visible = PlayState.chartingMode;
 		add(chartingText);
 
-		blueballedTxt.alpha = 0;
 		levelDifficulty.alpha = 0;
 		levelInfo.alpha = 0;
 
-		levelInfo.x = FlxG.width - (levelInfo.width + 20);
-		levelDifficulty.x = FlxG.width - (levelDifficulty.width + 20);
-		blueballedTxt.x = FlxG.width - (blueballedTxt.width + 20);
-
-		FlxTween.tween(bg, {alpha: 0.6}, 0.4, {ease: FlxEase.quartInOut});
-		FlxTween.tween(levelInfo, {alpha: 1, y: 20}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.3});
-		FlxTween.tween(levelDifficulty, {alpha: 1, y: levelDifficulty.y + 5}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.5});
-		FlxTween.tween(blueballedTxt, {alpha: 1, y: blueballedTxt.y + 5}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.7});
-
-		grpMenuShit = new FlxTypedGroup<Alphabet>();
-		add(grpMenuShit);
+		FlxTween.tween(bg, {alpha: 0.72}, 0.4, {ease: FlxEase.quartInOut});
+		FlxTween.tween(panel, {x: 0}, 0.35, {ease: FlxEase.quartOut});
+		FlxTween.tween(ring, {alpha: 1}, 0.5, {ease: FlxEase.quartOut, startDelay: 0.1});
+		FlxTween.tween(levelInfo, {alpha: 1}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.2});
+		FlxTween.tween(levelDifficulty, {alpha: 0.85}, 0.4, {ease: FlxEase.quartInOut, startDelay: 0.3});
 
 		regenMenu();
 		cameras = [FlxG.cameras.list[FlxG.cameras.list.length - 1]];
@@ -143,6 +137,7 @@ class PauseSubState extends MusicBeatSubstate
 		if (pauseMusic.volume < 0.5)
 			pauseMusic.volume += 0.01 * elapsed;
 
+		spectrum.update(elapsed);
 		super.update(elapsed);
 		updateSkipTextStuff();
 
@@ -165,13 +160,13 @@ class PauseSubState extends MusicBeatSubstate
 			case 'Skip Time':
 				if (controls.UI_LEFT_P)
 				{
-					FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+					FlxG.sound.play(Paths.sound('red/scroll'), 0.4);
 					curTime -= 1000;
 					holdTime = 0;
 				}
 				if (controls.UI_RIGHT_P)
 				{
-					FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+					FlxG.sound.play(Paths.sound('red/scroll'), 0.4);
 					curTime += 1000;
 					holdTime = 0;
 				}
@@ -278,7 +273,6 @@ class PauseSubState extends MusicBeatSubstate
 			skipTimeText.destroy();
 		}
 		skipTimeText = null;
-		skipTimeTracker = null;
 	}
 
 	public static function restartSong(noTrans:Bool = false)
@@ -309,63 +303,39 @@ class PauseSubState extends MusicBeatSubstate
 	{
 		curSelected += change;
 
-		FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+		if(change != 0) FlxG.sound.play(Paths.sound('red/scroll'), 0.4);
 
 		if (curSelected < 0)
 			curSelected = menuItems.length - 1;
 		if (curSelected >= menuItems.length)
 			curSelected = 0;
 
-		var bullShit:Int = 0;
-
-		for (item in grpMenuShit.members)
+		menuList.select(curSelected);
+		if(skipTimeText != null && menuItems[curSelected] == 'Skip Time')
 		{
-			item.targetY = bullShit - curSelected;
-			bullShit++;
-
-			item.alpha = 0.6;
-			// item.setGraphicSize(Std.int(item.width * 0.8));
-
-			if (item.targetY == 0)
-			{
-				item.alpha = 1;
-				// item.setGraphicSize(Std.int(item.width));
-
-				if(item == skipTimeTracker)
-				{
-					curTime = Math.max(0, Conductor.songPosition);
-					updateSkipTimeText();
-				}
-			}
+			curTime = Math.max(0, Conductor.songPosition);
+			updateSkipTimeText();
 		}
 	}
 
 	function regenMenu():Void {
-		for (i in 0...grpMenuShit.members.length) {
-			var obj = grpMenuShit.members[0];
-			obj.kill();
-			grpMenuShit.remove(obj, true);
-			obj.destroy();
+		if(menuList != null) {
+			remove(menuList, true);
+			menuList.destroy();
 		}
 
-		for (i in 0...menuItems.length) {
-			var item = new Alphabet(90, 320, menuItems[i], true);
-			item.isMenuItem = true;
-			item.targetY = i;
-			grpMenuShit.add(item);
+		// Con pocas opciones caben todas; con más (modo charting) la lista se desplaza
+		var scrolls:Bool = menuItems.length > 5;
+		menuList = new RedMenuList(scrolls ? 70 : 88, scrolls ? 400 : 264, menuItems, 58, 74, scrolls);
+		menuList.maxWidth = 380;
+		add(menuList);
 
-			if(menuItems[i] == 'Skip Time')
-			{
-				skipTimeText = new FlxText(0, 0, 0, '', 64);
-				skipTimeText.setFormat(Paths.font("vcr.ttf"), 64, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-				skipTimeText.scrollFactor.set();
-				skipTimeText.borderSize = 2;
-				skipTimeTracker = item;
-				add(skipTimeText);
-
-				updateSkipTextStuff();
-				updateSkipTimeText();
-			}
+		if(menuItems.contains('Skip Time'))
+		{
+			skipTimeText = RedUI.text(0, 0, '', 44);
+			add(skipTimeText);
+			updateSkipTimeText();
+			updateSkipTextStuff();
 		}
 		curSelected = 0;
 		changeSelection();
@@ -373,11 +343,12 @@ class PauseSubState extends MusicBeatSubstate
 	
 	function updateSkipTextStuff()
 	{
-		if(skipTimeText == null || skipTimeTracker == null) return;
+		if(skipTimeText == null) return;
 
-		skipTimeText.x = skipTimeTracker.x + skipTimeTracker.width + 60;
-		skipTimeText.y = skipTimeTracker.y;
-		skipTimeText.visible = (skipTimeTracker.alpha >= 1);
+		var chosen:FlxText = menuList.labelOf(curSelected);
+		skipTimeText.x = chosen.x + chosen.frameWidth + 130;
+		skipTimeText.y = chosen.y + (chosen.frameHeight - skipTimeText.height) / 2;
+		skipTimeText.visible = menuItems[curSelected] == 'Skip Time';
 	}
 
 	function updateSkipTimeText()

@@ -212,7 +212,7 @@ class CreditsState extends MusicBeatState
 				if(colorTween != null) {
 					colorTween.cancel();
 				}
-				FlxG.sound.play(Paths.sound('cancelMenu'));
+				FlxG.sound.play(Paths.sound('red/cancel'));
 				MusicBeatState.switchState(new MainMenuState());
 				quitting = true;
 			}
@@ -241,7 +241,7 @@ class CreditsState extends MusicBeatState
 	var moveTween:FlxTween = null;
 	function changeSelection(change:Int = 0)
 	{
-		FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+		FlxG.sound.play(Paths.sound('red/scroll'), 0.4);
 		do {
 			curSelected += change;
 			if (curSelected < 0)

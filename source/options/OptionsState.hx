@@ -60,7 +60,7 @@ class OptionsState extends MusicBeatState
 		#end
 
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
-		bg.color = 0xFFea71fd;
+		bg.color = redui.RedUI.BLOOD;
 		bg.updateHitbox();
 
 		bg.screenCenter();
@@ -105,7 +105,7 @@ class OptionsState extends MusicBeatState
 		}
 
 		if (controls.BACK) {
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			FlxG.sound.play(Paths.sound('red/cancel'));
 			MusicBeatState.switchState(new MainMenuState());
 		}
 
@@ -136,6 +136,6 @@ class OptionsState extends MusicBeatState
 				selectorRight.y = item.y;
 			}
 		}
-		FlxG.sound.play(Paths.sound('scrollMenu'));
+		FlxG.sound.play(Paths.sound('red/scroll'));
 	}
 }

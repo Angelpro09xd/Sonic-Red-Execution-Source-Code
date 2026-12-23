@@ -3967,6 +3967,12 @@ class PlayState extends MusicBeatState
 
 				storyPlaylist.remove(storyPlaylist[0]);
 
+				if (ForcedRestart.songEnded())
+				{
+					transitioning = true;
+					return;
+				}
+
 				if (storyPlaylist.length <= 0)
 				{
 					WeekData.loadTheFirstEnabledMod();
@@ -4031,7 +4037,7 @@ class PlayState extends MusicBeatState
 					}
 				}
 			}
-			else
+			else if (!ForcedRestart.songEnded())
 			{
 				trace('WENT BACK TO FREEPLAY??');
 				WeekData.loadTheFirstEnabledMod();

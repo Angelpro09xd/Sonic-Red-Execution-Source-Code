@@ -5,19 +5,14 @@ import Discord.DiscordClient;
 #end
 import flixel.FlxG;
 import flixel.FlxSprite;
-import flixel.FlxSubState;
 import flixel.addons.transition.FlxTransitionableState;
-import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.group.FlxGroup.FlxTypedGroup;
-import flixel.group.FlxGroup;
 import flixel.math.FlxMath;
 import flixel.text.FlxText;
-import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
-import lime.net.curl.CURLCode;
-import flixel.graphics.FlxGraphic;
 import WeekData;
+import redui.*;
 
 using StringTools;
 
@@ -36,16 +31,20 @@ class StoryMenuState extends MusicBeatState
 	private static var curWeek:Int = 0;
 
 	var txtTracklist:FlxText;
+	var tracksLabel:FlxText;
+	var diffText:FlxText;
+	var leftArrow:FlxText;
+	var rightArrow:FlxText;
+	var lockText:FlxText;
 
-	var grpWeekText:FlxTypedGroup<MenuItem>;
 	var grpWeekCharacters:FlxTypedGroup<MenuCharacter>;
+	/** Un anillo por semana; el de la elegida se enciende. **/
+	var weekRings:Array<FlxSprite> = [];
 
-	var grpLocks:FlxTypedGroup<FlxSprite>;
-
-	var difficultySelectors:FlxGroup;
-	var sprDifficulty:FlxSprite;
-	var leftArrow:FlxSprite;
-	var rightArrow:FlxSprite;
+	var spectrum:MusicSpectrum;
+	var titleSlab:FlxSprite;
+	var bgZoom:Float = 0;
+	var slide:Float = 1;
 
 	var loadedWeeks:Array<WeekData> = [];
 
@@ -59,92 +58,84 @@ class StoryMenuState extends MusicBeatState
 		if(curWeek >= WeekData.weeksList.length) curWeek = 0;
 		persistentUpdate = persistentDraw = true;
 
-		scoreText = new FlxText(10, 10, 0, "SCORE: 49324858", 36);
-		scoreText.setFormat("VCR OSD Mono", 32);
-
-		txtWeekTitle = new FlxText(FlxG.width * 0.7, 10, 0, "", 32);
-		txtWeekTitle.setFormat("VCR OSD Mono", 32, FlxColor.WHITE, RIGHT);
-		txtWeekTitle.alpha = 0.7;
-
-		var rankText:FlxText = new FlxText(0, 10);
-		rankText.text = 'RANK: GREAT';
-		rankText.setFormat(Paths.font("vcr.ttf"), 32);
-		rankText.size = scoreText.size;
-		rankText.screenCenter(X);
-
-		var ui_tex = Paths.getSparrowAtlas('campaign_menu_UI_assets');
-		var bgYellow:FlxSprite = new FlxSprite(0, 56).makeGraphic(FlxG.width, 386, 0xFFF9CF51);
-		bgSprite = new FlxSprite(0, 56);
-		bgSprite.antialiasing = ClientPrefs.globalAntialiasing;
-
-		grpWeekText = new FlxTypedGroup<MenuItem>();
-		add(grpWeekText);
-
-		var blackBarThingie:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, 56, FlxColor.BLACK);
-		add(blackBarThingie);
-
-		grpWeekCharacters = new FlxTypedGroup<MenuCharacter>();
-
-		grpLocks = new FlxTypedGroup<FlxSprite>();
-		add(grpLocks);
-
 		#if desktop
 		// Updating Discord Rich Presence
 		DiscordClient.changePresence("In the Menus", null);
 		#end
 
-		var num:Int = 0;
 		for (i in 0...WeekData.weeksList.length)
 		{
 			var weekFile:WeekData = WeekData.weeksLoaded.get(WeekData.weeksList[i]);
-			var isLocked:Bool = weekIsLocked(WeekData.weeksList[i]);
-			if(!isLocked || !weekFile.hiddenUntilUnlocked)
-			{
+			if(!weekIsLocked(WeekData.weeksList[i]) || !weekFile.hiddenUntilUnlocked)
 				loadedWeeks.push(weekFile);
-				WeekData.setDirectoryFromWeek(weekFile);
-				var weekThing:MenuItem = new MenuItem(0, bgSprite.y + 396, WeekData.weeksList[i]);
-				weekThing.y += ((weekThing.height + 20) * num);
-				weekThing.targetY = num;
-				grpWeekText.add(weekThing);
-
-				weekThing.screenCenter(X);
-				weekThing.antialiasing = ClientPrefs.globalAntialiasing;
-				// weekThing.updateHitbox();
-
-				// Needs an offset thingie
-				if (isLocked)
-				{
-					var lock:FlxSprite = new FlxSprite(weekThing.width + 10 + weekThing.x);
-					lock.frames = ui_tex;
-					lock.animation.addByPrefix('lock', 'lock');
-					lock.animation.play('lock');
-					lock.ID = i;
-					lock.antialiasing = ClientPrefs.globalAntialiasing;
-					grpLocks.add(lock);
-				}
-				num++;
-			}
 		}
+		if(curWeek >= loadedWeeks.length) curWeek = 0;
 
-		WeekData.setDirectoryFromWeek(loadedWeeks[0]);
-		var charArray:Array<String> = loadedWeeks[0].weekCharacters;
+		if(FlxG.sound.music == null || !FlxG.sound.music.playing)
+			RedUI.playMusic('freakyMenu2');
+		spectrum = new MusicSpectrum(40);
+
+		bgSprite = new FlxSprite();
+		bgSprite.antialiasing = ClientPrefs.globalAntialiasing;
+		bgSprite.scrollFactor.set();
+		add(bgSprite);
+
+		WeekData.setDirectoryFromWeek(loadedWeeks[curWeek]);
+		grpWeekCharacters = new FlxTypedGroup<MenuCharacter>();
+		var charArray:Array<String> = loadedWeeks[curWeek].weekCharacters;
 		for (char in 0...3)
 		{
-			var weekCharacterThing:MenuCharacter = new MenuCharacter((FlxG.width * 0.25) * (1 + char) - 150, charArray[char]);
-			weekCharacterThing.y += 70;
+			var weekCharacterThing:MenuCharacter = new MenuCharacter((FlxG.width * 0.25) * (1 + char) + 160, charArray[char]);
+			weekCharacterThing.y += 130;
 			grpWeekCharacters.add(weekCharacterThing);
 		}
+		add(grpWeekCharacters);
 
-		difficultySelectors = new FlxGroup();
-		add(difficultySelectors);
+		var strip:SpectrumStrip = new SpectrumStrip(FlxG.height - 40, spectrum);
+		strip.alpha = 0.85;
+		add(strip);
 
-		leftArrow = new FlxSprite(grpWeekText.members[0].x + grpWeekText.members[0].width + 10, grpWeekText.members[0].y + 10);
-		leftArrow.frames = ui_tex;
-		leftArrow.animation.addByPrefix('idle', "arrow left");
-		leftArrow.animation.addByPrefix('press', "arrow push left");
-		leftArrow.animation.play('idle');
-		leftArrow.antialiasing = ClientPrefs.globalAntialiasing;
-		difficultySelectors.add(leftArrow);
+		var panel:FlxSprite = RedUI.image('panel');
+		panel.color = RedUI.INK;
+		panel.alpha = 0.86;
+		add(panel);
+
+		titleSlab = RedUI.image('slab', 40, 124);
+		titleSlab.origin.set(0, 0);
+		titleSlab.color = RedUI.BLOOD;
+		add(titleSlab);
+		txtWeekTitle = RedUI.text(84, 122, '', 104);
+		add(txtWeekTitle);
+
+		scoreText = RedUI.text(74, 262, '', 30, false);
+		add(scoreText);
+
+		tracksLabel = RedUI.text(64, 322, 'TRACKS', 26, false, RedUI.EMBER);
+		add(tracksLabel);
+		txtTracklist = RedUI.text(60, 352, '', 34);
+		add(txtTracklist);
+
+		leftArrow = RedUI.text(0, 560, '<', 50, true, RedUI.EMBER);
+		add(leftArrow);
+		diffText = RedUI.text(0, 560, '', 50);
+		add(diffText);
+		rightArrow = RedUI.text(0, 560, '>', 50, true, RedUI.EMBER);
+		add(rightArrow);
+		lockText = RedUI.text(50, 560, 'LOCKED', 50, true, RedUI.EMBER);
+		add(lockText);
+
+		add(new JawFrame(spectrum, 66, 76));
+		add(RedUI.text(136, 6, 'STORY MODE', 40));
+
+		for (i in 0...loadedWeeks.length)
+		{
+			var pip:FlxSprite = RedUI.image('ring');
+			pip.setGraphicSize(46);
+			pip.updateHitbox();
+			pip.setPosition(FlxG.width - 78, 340 + (i - (loadedWeeks.length - 1) / 2) * Math.min(60, 480 / loadedWeeks.length));
+			weekRings.push(pip);
+			add(pip);
+		}
 
 		CoolUtil.difficulties = CoolUtil.defaultDifficulties.copy();
 		if(lastDifficultyName == '')
@@ -152,35 +143,6 @@ class StoryMenuState extends MusicBeatState
 			lastDifficultyName = CoolUtil.defaultDifficulty;
 		}
 		curDifficulty = Math.round(Math.max(0, CoolUtil.defaultDifficulties.indexOf(lastDifficultyName)));
-		
-		sprDifficulty = new FlxSprite(0, leftArrow.y);
-		sprDifficulty.antialiasing = ClientPrefs.globalAntialiasing;
-		difficultySelectors.add(sprDifficulty);
-
-		rightArrow = new FlxSprite(leftArrow.x + 376, leftArrow.y);
-		rightArrow.frames = ui_tex;
-		rightArrow.animation.addByPrefix('idle', 'arrow right');
-		rightArrow.animation.addByPrefix('press', "arrow push right", 24, false);
-		rightArrow.animation.play('idle');
-		rightArrow.antialiasing = ClientPrefs.globalAntialiasing;
-		difficultySelectors.add(rightArrow);
-
-		add(bgYellow);
-		add(bgSprite);
-		add(grpWeekCharacters);
-
-		var tracksSprite:FlxSprite = new FlxSprite(FlxG.width * 0.07, bgSprite.y + 225).loadGraphic(Paths.image('Menu_Tracks'));
-		tracksSprite.antialiasing = ClientPrefs.globalAntialiasing;
-		add(tracksSprite);
-
-		txtTracklist = new FlxText(FlxG.width * 0.05, tracksSprite.y + 60, 0, "", 32);
-		txtTracklist.alignment = CENTER;
-		txtTracklist.font = rankText.font;
-		txtTracklist.color = 0xff970000;
-		add(txtTracklist);
-		// add(rankText);
-		add(scoreText);
-		add(txtWeekTitle);
 
 		changeWeek();
 		changeDifficulty();
@@ -196,13 +158,13 @@ class StoryMenuState extends MusicBeatState
 
 	override function update(elapsed:Float)
 	{
-		// scoreText.setFormat('VCR OSD Mono', 32);
+		spectrum.update(elapsed);
+		if(FlxG.sound.music != null) Conductor.songPosition = FlxG.sound.music.time;
+
 		lerpScore = Math.floor(FlxMath.lerp(lerpScore, intendedScore, CoolUtil.boundTo(elapsed * 30, 0, 1)));
 		if(Math.abs(intendedScore - lerpScore) < 10) lerpScore = intendedScore;
 
-		scoreText.text = "WEEK SCORE:" + lerpScore;
-
-		// FlxG.watch.addQuick('font', scoreText.font);
+		scoreText.text = "WEEK SCORE   " + lerpScore;
 
 		if (!movedBack && !selectedWeek)
 		{
@@ -211,31 +173,24 @@ class StoryMenuState extends MusicBeatState
 			if (upP)
 			{
 				changeWeek(-1);
-				FlxG.sound.play(Paths.sound('scrollMenu'));
+				FlxG.sound.play(Paths.sound('red/scroll'));
 			}
 
 			if (downP)
 			{
 				changeWeek(1);
-				FlxG.sound.play(Paths.sound('scrollMenu'));
+				FlxG.sound.play(Paths.sound('red/scroll'));
 			}
 
 			if(FlxG.mouse.wheel != 0)
 			{
-				FlxG.sound.play(Paths.sound('scrollMenu'), 0.4);
+				FlxG.sound.play(Paths.sound('red/scroll'), 0.4);
 				changeWeek(-FlxG.mouse.wheel);
 				changeDifficulty();
 			}
 
-			if (controls.UI_RIGHT)
-				rightArrow.animation.play('press')
-			else
-				rightArrow.animation.play('idle');
-
-			if (controls.UI_LEFT)
-				leftArrow.animation.play('press');
-			else
-				leftArrow.animation.play('idle');
+			rightArrow.alpha = controls.UI_RIGHT ? 1 : 0.7;
+			leftArrow.alpha = controls.UI_LEFT ? 1 : 0.7;
 
 			if (controls.UI_RIGHT_P)
 				changeDifficulty(1);
@@ -253,7 +208,7 @@ class StoryMenuState extends MusicBeatState
 			{
 				persistentUpdate = false;
 				openSubState(new ResetScoreSubState('', curDifficulty, '', curWeek));
-				//FlxG.sound.play(Paths.sound('scrollMenu'));
+				//FlxG.sound.play(Paths.sound('red/scroll'));
 			}
 			else if (controls.ACCEPT)
 			{
@@ -263,18 +218,32 @@ class StoryMenuState extends MusicBeatState
 
 		if (controls.BACK && !movedBack && !selectedWeek)
 		{
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			FlxG.sound.play(Paths.sound('red/cancel'));
 			movedBack = true;
 			MusicBeatState.switchState(new MainMenuState());
 		}
 
 		super.update(elapsed);
 
-		grpLocks.forEach(function(lock:FlxSprite)
+		// Al cambiar de semana el texto entra deslizándose y el fondo da un golpe de zoom
+		slide += (0 - slide) * RedUI.ease(elapsed, 9);
+		bgZoom += ((selectedWeek ? 0.16 : 0) - bgZoom) * RedUI.ease(elapsed, selectedWeek ? 2.5 : 6);
+		titleSlab.x = 40 - slide * 520;
+		txtWeekTitle.x = 84 - slide * 700;
+		txtTracklist.x = 60 - slide * 380;
+		txtTracklist.alpha = 1 - slide;
+
+		var size:Float = 1.02 + bgZoom + spectrum.pulse * 0.012;
+		bgSprite.scale.set(size, size);
+		bgSprite.alpha += (1 - bgSprite.alpha) * RedUI.ease(elapsed, 6);
+
+		for (i in 0...weekRings.length)
 		{
-			lock.y = grpWeekText.members[lock.ID].y;
-			lock.visible = (lock.y > FlxG.height / 2);
-		});
+			var on:Bool = i == curWeek;
+			var ringSize:Float = 46 / weekRings[i].frameWidth * (on ? 1.2 + spectrum.pulse * 0.2 : 0.75);
+			weekRings[i].scale.set(ringSize, ringSize);
+			weekRings[i].alpha = on ? 1 : 0.4;
+		}
 	}
 
 	var movedBack:Bool = false;
@@ -287,9 +256,10 @@ class StoryMenuState extends MusicBeatState
 		{
 			if (stopspamming == false)
 			{
-				FlxG.sound.play(Paths.sound('confirmMenu'));
+				FlxG.sound.play(Paths.sound('red/confirm'));
 
-				grpWeekText.members[curWeek].startFlashing();
+				if(ClientPrefs.flashing) FlxG.camera.flash(0x88FF2A2A, 0.6);
+				titleSlab.color = RedUI.EMBER;
 
 				for (char in grpWeekCharacters.members)
 				{
@@ -327,13 +297,13 @@ class StoryMenuState extends MusicBeatState
 				FreeplayState.destroyFreeplayVocals();
 			});
 		} else {
-			FlxG.sound.play(Paths.sound('cancelMenu'));
+			FlxG.sound.play(Paths.sound('red/cancel'));
 		}
 	}
 
-	var tweenDifficulty:FlxTween;
 	function changeDifficulty(change:Int = 0):Void
 	{
+		if(change != 0 && CoolUtil.difficulties.length > 1) FlxG.sound.play(Paths.sound('red/tick'), 0.6);
 		curDifficulty += change;
 
 		if (curDifficulty < 0)
@@ -344,28 +314,26 @@ class StoryMenuState extends MusicBeatState
 		WeekData.setDirectoryFromWeek(loadedWeeks[curWeek]);
 
 		var diff:String = CoolUtil.difficulties[curDifficulty];
-		var newImage:FlxGraphic = Paths.image('menudifficulties/' + Paths.formatToSongPath(diff));
-		//trace(Paths.currentModDirectory + ', menudifficulties/' + Paths.formatToSongPath(diff));
-
-		if(sprDifficulty.graphic != newImage)
-		{
-			sprDifficulty.loadGraphic(newImage);
-			sprDifficulty.x = leftArrow.x + 60;
-			sprDifficulty.x += (308 - sprDifficulty.width) / 3;
-			sprDifficulty.alpha = 0;
-			sprDifficulty.y = leftArrow.y - 15;
-
-			if(tweenDifficulty != null) tweenDifficulty.cancel();
-			tweenDifficulty = FlxTween.tween(sprDifficulty, {y: leftArrow.y + 15, alpha: 1}, 0.07, {onComplete: function(twn:FlxTween)
-			{
-				tweenDifficulty = null;
-			}});
-		}
+		diffText.text = diff.toUpperCase();
+		placeDifficulty();
 		lastDifficultyName = diff;
 
 		#if !switch
 		intendedScore = Highscore.getWeekScore(loadedWeeks[curWeek].fileName, curDifficulty);
 		#end
+	}
+
+	function placeDifficulty()
+	{
+		var several:Bool = CoolUtil.difficulties.length > 1;
+		var unlocked:Bool = !weekIsLocked(loadedWeeks[curWeek].fileName);
+		leftArrow.visible = rightArrow.visible = several && unlocked;
+		diffText.visible = unlocked;
+		lockText.visible = !unlocked;
+
+		leftArrow.x = 50;
+		diffText.x = several ? leftArrow.x + leftArrow.width + 20 : 50;
+		rightArrow.x = diffText.x + diffText.width + 20;
 	}
 
 	var lerpScore:Int = 0;
@@ -383,36 +351,31 @@ class StoryMenuState extends MusicBeatState
 		var leWeek:WeekData = loadedWeeks[curWeek];
 		WeekData.setDirectoryFromWeek(leWeek);
 
-		var leName:String = leWeek.storyName;
-		txtWeekTitle.text = leName.toUpperCase();
-		txtWeekTitle.x = FlxG.width - (txtWeekTitle.width + 10);
+		txtWeekTitle.text = leWeek.storyName.toUpperCase();
+		txtWeekTitle.scale.set(1, 1);
+		txtWeekTitle.updateHitbox();
+		var fit:Float = Math.min(1, 440 / txtWeekTitle.width);
+		txtWeekTitle.scale.set(fit, fit);
+		txtWeekTitle.updateHitbox();
+		txtWeekTitle.y = 124 + (122 - txtWeekTitle.height) / 2;
+		titleSlab.setGraphicSize(Std.int(txtWeekTitle.width + 190), 122);
+		slide = 1;
 
-		var bullShit:Int = 0;
-
-		var unlocked:Bool = !weekIsLocked(leWeek.fileName);
-		for (item in grpWeekText.members)
-		{
-			item.targetY = bullShit - curWeek;
-			if (item.targetY == Std.int(0) && unlocked)
-				item.alpha = 1;
-			else
-				item.alpha = 0.6;
-			bullShit++;
-		}
-
-		bgSprite.visible = true;
 		var assetName:String = leWeek.weekBackground;
-		if(assetName == null || assetName.length < 1) {
-			bgSprite.visible = false;
-		} else {
+		bgSprite.visible = assetName != null && assetName.length > 0;
+		if(bgSprite.visible) {
 			bgSprite.loadGraphic(Paths.image('menubackgrounds/menu_' + assetName));
+			bgSprite.setPosition(0, bgSprite.height > 500 ? 0 : 56);
+			// el zoom sale del centro de la pantalla, no del de la imagen
+			bgSprite.origin.set(FlxG.width / 2, FlxG.height / 2);
+			bgSprite.alpha = 0;
+			bgZoom = 0.08;
 		}
 		PlayState.storyWeek = curWeek;
 
 		CoolUtil.difficulties = CoolUtil.defaultDifficulties.copy();
 		var diffStr:String = WeekData.getCurrentWeek().difficulties;
 		if(diffStr != null) diffStr = diffStr.trim(); //Fuck you HTML5
-		difficultySelectors.visible = unlocked;
 
 		if(diffStr != null && diffStr.length > 0)
 		{
@@ -470,6 +433,8 @@ class StoryMenuState extends MusicBeatState
 			stringThing.push(leWeek.songs[i][0]);
 		}
 
+		if(leWeek.songs.length > 6) stringThing = stringThing.slice(0, 5).concat(['+' + (leWeek.songs.length - 5)]);
+
 		txtTracklist.text = '';
 		for (i in 0...stringThing.length)
 		{
@@ -477,9 +442,6 @@ class StoryMenuState extends MusicBeatState
 		}
 
 		txtTracklist.text = txtTracklist.text.toUpperCase();
-
-		txtTracklist.screenCenter(X);
-		txtTracklist.x -= FlxG.width * 0.35;
 
 		#if !switch
 		intendedScore = Highscore.getWeekScore(loadedWeeks[curWeek].fileName, curDifficulty);
