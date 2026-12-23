@@ -200,3 +200,89 @@ class LenteShader extends FlxShader
 		}')
 	public function new() { super(); }
 }
+
+/** Cielo de la forja: reactor de plasma, planeta con atmósfera y luces de ciudad. Usa los mismos parámetros que CieloShader. **/
+class ForjaShader extends FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform float uTime;
+		uniform float uBeat;
+		uniform float uCorona;
+		uniform float uAurora;
+		uniform float uStars;
+		uniform float uWarp;
+		uniform float uReveal;
+		uniform float uNight;
+		uniform vec3 uTop;
+		uniform vec3 uHorizon;
+		uniform vec3 uNebula;
+		uniform vec3 uLight;
+
+		float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+		float noise(vec2 p) {
+			vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+			return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+		}
+		float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 5; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return v; }
+		float stars(vec2 p, float s, float th) {
+			vec2 g = p * s; vec2 id = floor(g); float h = hash(id); vec2 o = vec2(hash(id + 3.1), hash(id + 9.7)) * 0.6 + 0.2;
+			return step(th, h) * smoothstep(0.11, 0.0, length(fract(g) - o)) * (0.55 + 0.45 * sin(uTime * (1.0 + h * 4.0) + h * 60.0));
+		}
+		void main() {
+			vec2 uv = openfl_TextureCoordv;
+			vec2 p = (uv - 0.5) * vec2(1.7778, 1.0);
+			vec2 e = p - vec2(0.0, -0.17); float d = length(e); float ang = atan(e.y, e.x);
+			float w = fbm(p * 1.7 + vec2(uTime * 0.01, 3.0));
+			vec3 col = uTop + uNebula * pow(w, 2.4) * 1.5;
+			col += (stars(p, 30.0, 0.78) + stars(p + 5.0, 60.0, 0.82) * 0.7) * uStars * vec3(0.9, 0.95, 1.0);
+
+			// hiperespacio
+			float k = floor(ang * 40.0); float r1 = hash(vec2(k, 2.0));
+			float z = fract(0.4 / (d + 0.07) * (0.4 + r1) + uTime * (1.0 + r1 * 1.4) + r1 * 9.0);
+			col += smoothstep(0.8, 1.0, z) * smoothstep(0.5, 0.1, abs(fract(ang * 40.0) - 0.5)) * step(0.35, r1) * uWarp * smoothstep(0.1, 0.6, d) * mix(uLight, vec3(1.0), 0.4);
+
+			// planeta: curva del limbo abajo, con atmosfera y ciudades
+			vec2 q = p - vec2(0.0, 1.62); float R = 1.42; float dp = length(q);
+			float inside = smoothstep(R + 0.002, R - 0.002, dp);
+			float depth = clamp((R - dp) / 0.5, 0.0, 1.0);
+			vec2 m = vec2(atan(q.x, -q.y) * 3.0 + uTime * 0.012, depth * 2.2);
+			float land = smoothstep(0.46, 0.56, fbm(m * 2.4));
+			vec3 pl = mix(uHorizon * 0.22, uHorizon * 0.42, land) + uHorizon * smoothstep(0.52, 0.75, fbm(m * 4.0 + uTime * 0.02)) * 0.5;
+			float city = land * step(0.72, noise(m * 90.0)) * step(0.5, noise(m * 14.0));
+			pl += city * vec3(1.0, 0.72, 0.35) * 0.9 * (0.7 + 0.3 * uBeat);
+			pl += uLight * exp(-abs(q.x) * 2.2) * exp(-depth * 3.0) * 0.55 * uCorona * (0.7 + 0.5 * uBeat);
+			col = mix(col, pl, inside);
+			col += uHorizon * exp(-abs(dp - R) * 26.0) * 1.1 + vec3(1.0) * exp(-abs(dp - R) * 170.0) * 0.35;
+
+			// auroras del planeta
+			float au = exp(-max(R + 0.1 - dp, 0.0) * 14.0) * step(R, dp) * exp(-(dp - R) * 13.0);
+			col += mix(vec3(0.2, 1.0, 0.8), uLight, 0.4) * au * (0.4 + 0.6 * noise(vec2(q.x * 16.0 + uTime * 0.4, uTime * 0.3))) * uAurora * 1.3;
+
+			// reactor
+			float Rr = 0.15 + 0.008 * uBeat; float o = max(d - Rr, 0.0);
+			float ry = noise(vec2(cos(ang) * 4.0 + 9.0, sin(ang) * 4.0 + uTime * 0.7));
+			col += uLight * exp(-o * (13.0 - 6.0 * ry - 3.0 * uBeat)) * (0.7 + 0.6 * ry) * uCorona * (0.85 + 0.6 * uBeat);
+			float sph = sqrt(max(1.0 - d * d / (Rr * Rr), 0.0));
+			vec2 s = e / Rr / (0.55 + sph * 0.75);
+			float pz = fbm(s * 2.6 + vec2(uTime * 0.35, -uTime * 0.2) + fbm(s * 3.0 - uTime * 0.5) * 1.7);
+			float vein = pow(1.0 - abs(pz * 2.0 - 1.0), 5.0);
+			vec3 core = mix(uLight * 0.22, uLight * 1.1, pz) + vec3(1.0, 0.95, 0.85) * vein * (0.8 + 0.7 * uBeat) + uLight * pow(1.0 - sph, 3.0) * 1.4;
+			core = mix(core, vec3(1.0, 0.98, 0.92), uReveal * 0.8);
+			col = mix(col, core * (0.35 + 0.75 * min(uCorona, 1.2)), smoothstep(Rr, Rr - 0.004, d));
+
+			// aros de contencion
+			for (int i = 0; i < 3; i++) {
+				float fi = float(i); float tl = 0.32 + 0.16 * fi; float a = uTime * (0.35 + 0.2 * fi) * (i == 1 ? -1.0 : 1.0) + fi * 1.1;
+				vec2 c = mat2(cos(fi * 1.05 + 0.4), sin(fi * 1.05 + 0.4), -sin(fi * 1.05 + 0.4), cos(fi * 1.05 + 0.4)) * e; c.y /= tl;
+				float rr = 0.225 + 0.035 * fi; float rd = abs(length(c) - rr); float front = step(0.0, c.y) + step(Rr, d); front = min(front, 1.0);
+				float seg = smoothstep(0.1, 0.14, abs(fract((atan(c.y, c.x) + a) * 1.2732) - 0.5));
+				float body = smoothstep(0.013, 0.010, rd) * front * seg;
+				col = mix(col, uTop * 0.8 + vec3(0.05, 0.07, 0.1) + uLight * 0.35 * (0.6 + 0.4 * uBeat), body);
+				col += mix(uLight, vec3(1.0), 0.5) * smoothstep(0.004, 0.001, rd) * front * seg * (0.5 + 0.7 * uBeat) * min(uCorona, 1.0);
+			}
+			col *= uNight; col += (hash(uv * 913.0 + fract(uTime)) - 0.5) / 160.0;
+			gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+		}')
+	public function new() { super(); }
+}

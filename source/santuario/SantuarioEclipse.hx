@@ -15,15 +15,16 @@ import openfl.filters.ShaderFilter;
 import santuario.SantuarioShaders;
 
 /**
- * Escenario de "Fists and Tails": un santuario flotante bajo un eclipse.
+ * Escenario por capas con shaders: el santuario del eclipse o la forja orbital.
+ * Cada canción define sus ambientes y golpes en `data/<cancion>/escena.json` (en compases).
  * Todo se calcula a partir de la posición de la canción (en compases), así que
  * aguanta pausas, saltos de tiempo y reinicios sin desincronizarse.
  */
 @:access(PlayState)
 class SantuarioEclipse
 {
-	static inline var COMPAS:Float = 1200; // ms, 200 BPM en 4/4
-	static inline var DESFASE:Float = 50; // ms hasta el primer tiempo de la canción
+	var compas:Float = 1200; // ms que dura un compás de 4/4
+	var desfase:Float = 50; // ms hasta el primer tiempo de la canción
 	static inline var CAM_Y:Float = 330;
 	static inline var ZOOM_MIN:Float = 0.33;
 
@@ -40,19 +41,34 @@ class SantuarioEclipse
 	static var COSMOS= [.03,.01,.12, .30,.10,.60, .35,.20,.90, .75,.80,1., .55,.95,1.,  1.25,1.1,1.3,1.,0,1.,  1.,1.1,1.2,.6,.1,  1.,.37];
 	static var ALBA  = [.16,.24,.48, 1.,.60,.42, .50,.32,.36, 1.,.82,.55, 1.,.90,.60,  1.15,.25,.35,0,1.,1.,  1.,1.2,1.1,.45,0,  1.,.40];
 
-	var linea:Array<{b:Float, m:Array<Float>, d:Float}> = [
-		{b: 0, m: OCASO, d: 4.5}, {b: 20, m: VACIO, d: 3}, {b: 28, m: BRASA, d: 4}, {b: 32, m: ROJO, d: .12}, {b: 56, m: SUBE, d: 7},
-		{b: 64, m: CORO, d: .15}, {b: 80, m: SUENO, d: 1.5}, {b: 88, m: ROJO, d: .15}, {b: 104, m: GOLPE, d: .1}, {b: 112, m: SUBE, d: 6},
-		{b: 119, m: VACIO, d: .15}, {b: 120, m: COSMOS, d: .15}, {b: 136, m: ROJO, d: .5}, {b: 143, m: ALBA, d: 1.6}
+	static var ORBITA = [.02,.04,.12, .15,.42,.85, .12,.20,.50, 1.,.62,.25, 1.,.68,.32,  .55,1.,1.2,0,0,1.,  .7,.4,1.05,.6,0,  .74,.40];
+	static var ALARMA = [.08,.02,.03, .75,.20,.10, .50,.12,.08, 1.,.42,.12, 1.,.45,.18,  1.1,0,.5,0,0,1.,  .85,.8,1.1,.75,.35,  .92,.42];
+	static var FUNDIR = [.09,.03,.02, .95,.45,.12, .60,.28,.08, 1.,.70,.25, 1.,.75,.35,  1.2,.2,.8,.3,0,1.,  .9,1.,1.15,.6,.4,  1.,.39];
+	static var HIPER  = [.05,.02,.16, .45,.25,1., .40,.20,.80, .55,.85,1., .55,.92,1.,  1.3,1.,1.2,1.,0,1.,  1.,1.1,1.2,.6,.1,  1.,.37];
+
+	static var AMBIENTES:Map<String, Array<Float>> = [
+		'negro' => NEGRO, 'ocaso' => OCASO, 'vacio' => VACIO, 'brasa' => BRASA, 'rojo' => ROJO, 'sube' => SUBE, 'coro' => CORO, 'sueno' => SUENO,
+		'golpe' => GOLPE, 'cosmos' => COSMOS, 'alba' => ALBA, 'orbita' => ORBITA, 'alarma' => ALARMA, 'fundir' => FUNDIR, 'hiper' => HIPER
 	];
-	static var GRANDES:Array<Float> = [32, 64, 88, 104, 120, 136, 143];
-	static var MEDIANOS:Array<Float> = [4, 40, 48, 56, 72, 80, 96, 112, 128];
+
+	var linea:Array<{b:Float, m:Array<Float>, d:Float, n:String}> = [];
+	var grandes:Array<Float> = [];
+	var medianos:Array<Float> = [];
+	var golpes:Array<Float> = [];
+	var focos:Array<Array<Float>> = [];
+	var intro:Float = 4;
+	var fin:Float = 9999;
+	var despierta:Float = 0;
+	var asciende:Array<Float> = [];
+	var nombre:String = '';
+	var lema:String = '';
+	var carpeta:String = 'santuario';
 
 	public var fondo:FlxGroup = new FlxGroup();
 	public var frente:FlxGroup = new FlxGroup();
 
 	var game:PlayState;
-	var cielo:CieloShader;
+	var cielo:Dynamic;
 	var nubes:Array<NubesShader> = [];
 	var lente:LenteShader;
 	var luces:Array<FlxSprite> = [];
@@ -88,22 +104,24 @@ class SantuarioEclipse
 	{
 		this.game = game;
 		act = NEGRO.copy();
+		leerEscena(PlayState.curStage == 'forja-orbital');
 		var simple:Bool = ClientPrefs.lowQuality;
 
 		var c:FlxSprite = new FlxSprite();
 		if (ClientPrefs.shaders) {
 			c.makeGraphic(1280, 720, FlxColor.WHITE, false, 'santuario_cielo');
-			cielo = new CieloShader();
-			c.shader = cielo;
-		} else c.loadGraphic(Paths.image('santuario/cielo_fijo'));
+			if (carpeta == 'forja') { var f = new ForjaShader(); cielo = f; c.shader = f; }
+			else { var f = new CieloShader(); cielo = f; c.shader = f; }
+		} else c.loadGraphic(Paths.image(carpeta + '/cielo_fijo'));
 		c.scale.set(1 / ZOOM_MIN, 1 / ZOOM_MIN);
 		c.scrollFactor.set();
 		fondo.add(c);
 
 		capa(fondo, 'islas', 0, 90, 2.0, .14, 520);
-		if (!simple) nube(fondo, 760, .22, 520);
+		var forja:Bool = carpeta == 'forja';
+		if (!simple && !forja) nube(fondo, 760, .22, 520);
 		capa(fondo, 'cristales', 0, 60, 1.75, .32, 620);
-		nube(fondo, 1130, .5, 900);
+		if (!forja) nube(fondo, 1130, .5, 900);
 		if (!simple) capa(fondo, 'ruinas', 0, 140, 1.85, .72, 0);
 		if (!simple) for (i in 0...12) roca(fondo, i, false);
 		capa(fondo, 'arena', 0, 1205, 1.5, 1, 0);
@@ -111,7 +129,7 @@ class SantuarioEclipse
 		sombraDad = sombra(720, 960, 1.9);
 
 		for (i in 0...4) {
-			var s:FlxSprite = new FlxSprite().loadGraphic(Paths.image('santuario/impacto'));
+			var s:FlxSprite = new FlxSprite().loadGraphic(Paths.image(carpeta + '/impacto'));
 			s.blend = ADD; s.alpha = 0; s.antialiasing = ClientPrefs.globalAntialiasing;
 			impactos.push(s); frente.add(s);
 		}
@@ -120,9 +138,43 @@ class SantuarioEclipse
 		if (!simple) capa(frente, 'frente', 0, 520, 1.75, 1.35, 0);
 	}
 
+	function leerEscena(forja:Bool):Void
+	{
+		carpeta = forja ? 'forja' : 'santuario';
+		nombre = PlayState.SONG.song;
+		compas = 240000 / PlayState.SONG.bpm;
+		var d:Dynamic = null;
+		#if sys
+		var ruta:String = 'data/' + Paths.formatToSongPath(PlayState.SONG.song) + '/escena.json';
+		for (r in [#if MODS_ALLOWED Paths.modFolders(ruta), #end Paths.getPreloadPath(ruta)])
+			if (d == null && sys.FileSystem.exists(r)) {
+				try { d = haxe.Json.parse(sys.io.File.getContent(r)); }
+				catch (e:Dynamic) { trace('escena.json no válido: ' + e); }
+			}
+		#end
+		if (d == null) {
+			linea = [{b: 0, m: forja ? ORBITA : OCASO, d: 4, n: ''}, {b: 8, m: forja ? ALARMA : ROJO, d: 1, n: ''}];
+			return;
+		}
+		compas = 240000 / d.bpm;
+		desfase = d.desfase;
+		if (d.titulo != null) nombre = d.titulo;
+		if (d.lema != null) lema = d.lema;
+		if (d.intro != null) intro = d.intro;
+		if (d.fin != null) fin = d.fin;
+		if (d.despierta != null) despierta = d.despierta;
+		if (d.asciende != null) asciende = d.asciende;
+		if (d.grandes != null) grandes = d.grandes;
+		if (d.medianos != null) medianos = d.medianos;
+		if (d.golpes != null) golpes = d.golpes;
+		if (d.focos != null) focos = d.focos;
+		var l:Array<Dynamic> = d.linea;
+		for (e in l) if (AMBIENTES.exists(e[1])) linea.push({b: e[0], m: AMBIENTES.get(e[1]), d: Math.max(.05, e[2]), n: e[1]});
+	}
+
 	inline function img(s:FlxSprite, n:String):FlxSprite
 	{
-		s.loadGraphic(Paths.image('santuario/' + n));
+		s.loadGraphic(Paths.image(carpeta + '/' + n));
 		s.antialiasing = ClientPrefs.globalAntialiasing;
 		return s;
 	}
@@ -216,7 +268,7 @@ class SantuarioEclipse
 		tituloVisto = true;
 		titulo = new FlxGroup();
 		game.add(titulo);
-		var datos:Array<Dynamic> = [['FISTS AND TAILS', 92, 425, 0xFFFFFFFF], ['EL GUARDIAN DEL ECLIPSE', 32, 535, 0xFF5FF3E4]];
+		var datos:Array<Dynamic> = [[nombre.toUpperCase(), 92, 425, 0xFFFFFFFF], [lema.toUpperCase(), 32, 535, FlxColor.fromRGBFloat(act[12], act[13], act[14])]];
 		for (i in 0...datos.length) {
 			var t:FlxText = new FlxText(0, datos[i][2], FlxG.width, datos[i][0]);
 			t.setFormat(Paths.font('BarlowCondensed-BlackItalic.ttf'), datos[i][1], datos[i][3], CENTER, OUTLINE, 0xCC05020E);
@@ -261,26 +313,20 @@ class SantuarioEclipse
 	function eventos(ant:Float, bar:Float):Void
 	{
 		inline function cruza(p:Float):Bool return ant < p && bar >= p;
-		for (g in GRANDES) if (cruza(g)) { golpe(1.7); destello = ClientPrefs.flashing ? .85 : .12; }
-		for (m in MEDIANOS) if (cruza(m)) { golpe(.8); destello = Math.max(destello, ClientPrefs.flashing ? .28 : .05); }
-		if (!tituloVisto && bar >= 4 && bar < 7) mostrarTitulo();
-
-		// ruptura: cada mazazo de la guitarra sacude el santuario
-		if (bar >= 104 && bar < 112)
-			for (s in (Std.int(bar) % 2 == 0 ? [0, 6, 10, 12] : [4, 6, 8]))
-				if (cruza(Std.int(bar) + s / 16)) { golpe(.95, .68, .62); destello = Math.max(destello, ClientPrefs.flashing ? .2 : 0); }
-		// redoble antes del estribillo final
-		if (bar >= 118 && bar < 119)
-			for (s in 0...8) if (cruza(118 + s / 8)) golpe(.3 + s * .08);
-		if (bar >= 142 && bar < 143)
-			for (s in [0, 4, 8, 12, 14]) if (cruza(142 + s / 16)) golpe(.8);
+		for (g in grandes) if (cruza(g)) { golpe(1.7); destello = ClientPrefs.flashing ? .85 : .12; }
+		for (m in medianos) if (cruza(m)) { golpe(.8); destello = Math.max(destello, ClientPrefs.flashing ? .28 : .05); }
+		for (m in golpes) if (cruza(m)) { golpe(.9, .68, .62); destello = Math.max(destello, ClientPrefs.flashing ? .18 : 0); }
+		var t0T:Float = Math.min(4, intro * .35);
+		if (!tituloVisto && bar >= t0T && bar < t0T + 2) mostrarTitulo();
 
 		// latido
 		var t0 = Math.floor(ant * 4); var t1 = Math.floor(bar * 4);
 		if (t1 != t0 && bar >= 0) {
-			if (bar >= 24 && bar < 143) pulso = (t1 % 2 == 0 || bar >= 64 && bar < 80 || bar >= 120 && bar < 136) ? 1 : .45;
+			var fuerte:Bool = act[26] > .85;
+			var calma:Bool = act[26] < .8 || bar < intro;
+			if (!calma) pulso = (t1 % 2 == 0 || act[18] > .2) ? 1 : .45;
 			else if (t1 % 4 == 0) pulso = .5;
-			if (ClientPrefs.camZooms && t1 % 4 == 0 && bar >= 32 && bar < 143 && !(bar >= 80 && bar < 88)) {
+			if (ClientPrefs.camZooms && t1 % 4 == 0 && fuerte && bar >= intro && bar < fin) {
 				game.camGame.zoom += .010;
 				game.camHUD.zoom += .018;
 			}
@@ -291,7 +337,7 @@ class SantuarioEclipse
 	{
 		if (!listo) return;
 		tiempo += dt;
-		var bar:Float = (Conductor.songPosition - DESFASE) / COMPAS;
+		var bar:Float = (Conductor.songPosition - desfase) / compas;
 		ambiente(bar, dt);
 		if (bar > ultimo && bar - ultimo < 1.5) eventos(ultimo, bar);
 		ultimo = bar;
@@ -304,7 +350,7 @@ class SantuarioEclipse
 		empujeX *= Math.exp(-dt * 5);
 		empujeY *= Math.exp(-dt * 5);
 
-		var meta:Float = (bar >= 118.8 && bar < 137) ? 1 : 0;
+		var meta:Float = asciende.length > 1 && bar >= asciende[0] && bar < asciende[1] ? 1 : 0;
 		subida += (meta - subida) * (1 - Math.exp(-dt * 1.6));
 
 		camara(bar);
@@ -319,27 +365,29 @@ class SantuarioEclipse
 		var ahora = Conductor.songPosition;
 		var ambos:Bool = ahora - ultDad < 900 && ahora - ultBf < 900;
 		duo += ((ambos ? 1 : 0) - duo) * .04;
-		if (bar < 12) { // descenso desde el eclipse hasta la arena
-			var k = FlxEase.sineInOut(FlxMath.bound((bar - 1) / 10, 0, 1));
+		var foco:Array<Float> = null;
+		for (q in focos) if (bar >= q[0] && bar < q[1]) foco = q;
+		if (bar < intro) { // descenso desde el cielo hasta la arena
+			var k = FlxEase.sineInOut(FlxMath.bound((bar - 1) / Math.max(1, intro - 2), 0, 1));
 			y = -300 + (CAM_Y + 300) * k;
 			z = .60 + (.41 - .60) * k;
-		} else if (bar < 20) { x = -420; y = 400; z = .50; }
-		else if (bar < 24) { var k = FlxEase.quadInOut((bar - 20) / 4); x = -420 + 900 * k; y = 380; z = .50 + .06 * k; }
-		else if (bar >= 143) { y = 120; z = .40; }
+		} else if (foco != null) { // [desde, hasta, x, y, zoom, x final, zoom final]
+			var k = FlxEase.quadInOut(FlxMath.bound((bar - foco[0]) / (foco[1] - foco[0]), 0, 1));
+			x = foco[2] + (foco[5] - foco[2]) * k; y = foco[3]; z = foco[4] + (foco[6] - foco[4]) * k;
+		} else if (bar >= fin) { y = 120; z = .40; }
 		else {
 			x = (turnoDad ? 250 : -210) * (1 - duo);
 			y = CAM_Y + (turnoDad ? -20 : 50) * (1 - duo);
 			z += (turnoDad ? .012 : .02) * (1 - duo);
-			if (bar >= 116 && bar < 119) z += .02 * (bar - 116);
 		}
 		game.camFollow.set(x + empujeX, y + empujeY);
 		game.defaultCamZoom = Math.max(z, ZOOM_MIN + .02);
 		if (bar > -4) game.camZooming = true;
 
-		var hud:Float = bar < 9 ? 0 : FlxMath.bound((bar - 9) / 2, 0, 1);
-		if (bar >= 143) hud = 1 - FlxMath.bound((bar - 143) * 1.2, 0, 1);
+		var hud:Float = FlxMath.bound((bar - intro + 2) / 1.5, 0, 1);
+		if (bar >= fin) hud = 1 - FlxMath.bound((bar - fin) * 1.2, 0, 1);
 		game.camHUD.alpha = hud;
-		var cine:Float = (bar < 11 || bar >= 143 || (bar >= 80 && bar < 88) || (bar >= 20 && bar < 24)) ? 1 : 0;
+		var cine:Float = (bar < intro || bar >= fin || foco != null || act[26] > .7 && act[26] < .73) ? 1 : 0;
 		for (i in 0...bandas.length) {
 			var fuera:Float = i == 0 ? -86 : FlxG.height + 2;
 			var dentro:Float = i == 0 ? (hud > 0 ? -34 : 0) : FlxG.height - (hud > 0 ? 50 : 84);
@@ -352,17 +400,17 @@ class SantuarioEclipse
 		var dad = game.dad; var bf = game.boyfriend;
 		var luz = act[26];
 		// el guardián duerme hundido hasta que el riff lo despierta
-		var duerme:Float = bar < 32 ? 1 - FlxEase.quartInOut(FlxMath.bound((bar - 20) / 5, 0, 1)) : 0;
-		if (bar >= 143) duerme = FlxEase.sineInOut(FlxMath.bound((bar - 143) / 2.6, 0, 1)) * .35;
+		var duerme:Float = despierta > 0 ? 1 - FlxEase.quartInOut(FlxMath.bound((bar - despierta) / 5, 0, 1)) : 0;
+		if (bar >= fin) duerme = FlxEase.sineInOut(FlxMath.bound((bar - fin) / 2.6, 0, 1)) * .35;
 		dad.y = dadY + duerme * 420 + Math.sin(tiempo * 1.9) * 22;
 		dad.x = dadX + Math.sin(tiempo * 1.1) * 12;
-		dad.alpha = bar < 20 ? 0 : (bar < 24 ? (bar - 20) / 4 : 1);
+		dad.alpha = despierta > 0 ? FlxMath.bound((bar - despierta) / 4, 0, 1) : 1;
 		sombraDad.alpha = dad.alpha * .8;
 		sombraDad.scale.x = 1.9 - Math.sin(tiempo * 1.9) * .1;
 		var r = FlxMath.lerp(act[9], 1, .72); var g = FlxMath.lerp(act[10], 1, .72); var b = FlxMath.lerp(act[11], 1, .72);
 		var cb = FlxColor.fromRGBFloat(Math.min(1, r * luz), Math.min(1, g * luz), Math.min(1, b * luz));
 		bf.color = cb;
-		var ld = Math.max(luz, bar >= 24 && bar < 32 ? .34 + .2 * pulso : luz);
+		var ld = Math.max(luz, luz < .5 ? .34 + .2 * pulso : luz);
 		dad.color = FlxColor.fromRGBFloat(Math.min(1, r * ld), Math.min(1, g * ld), Math.min(1, b * ld));
 	}
 
@@ -455,6 +503,6 @@ class SantuarioEclipse
 		s.setPosition(720 + px - 256, 250 + py - 256);
 		s.scale.set(.35, .35);
 		s.alpha = .8;
-		s.color = 0xFF5FF3E4;
+		s.color = FlxColor.fromRGBFloat(act[12], act[13], act[14]);
 	}
 }
