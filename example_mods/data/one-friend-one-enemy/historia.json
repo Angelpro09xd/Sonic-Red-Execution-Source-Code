@@ -1,35 +1,27 @@
 {
  "antes": [
   {
-   "q": "tails",
-   "t": "Tú no respiras. Llevo un rato mirándote y no respiras."
-  },
-  {
-   "q": "sonic",
-   "t": "Antes respiraba."
+   "q": "",
+   "t": "En el claro hay dos sombras de erizo. Solo una está pegada a unos pies."
   },
   {
    "q": "tails",
-   "t": "¿Dónde está él?"
+   "t": "¿Cuál de los dos eres?"
   },
   {
    "q": "sonic",
-   "t": "Aquí. En la segunda voz. Escucha bien.",
-   "golpe": true
+   "t": "El que contestó cuando llamaste."
   }
  ],
  "despues": [
   {
    "q": "",
-   "t": "Tails huye. En la mano aprieta algo que se rompió al caer: una astilla roja, tibia, que late."
-  },
-  {
-   "q": "tails",
-   "t": "Late... al ritmo de la canción."
+   "t": "Tails cuenta las tumbas al volver. Ayer había una. Hoy hay dos."
   },
   {
    "q": "",
-   "t": "La astilla tira hacia el este. Hacia las ruinas bajo el eclipse."
+   "t": "La segunda está abierta, y es de su tamaño.",
+   "golpe": true
   }
  ]
 }

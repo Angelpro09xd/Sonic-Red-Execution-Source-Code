@@ -2,37 +2,42 @@
  "antes": [
   {
    "q": "",
-   "t": "Tres días sin noticias. Al cuarto, algo azul corre entre los árboles."
+   "t": "Enterraron a Sonic un martes. Tails no fue. Estaba en el taller, escuchando la misma cinta por novena vez."
+  },
+  {
+   "q": "",
+   "t": "Al tercer día, la cinta empezó a decir cosas que Sonic nunca había grabado."
   },
   {
    "q": "tails",
-   "t": "¡Sonic! ¡Te he buscado por todas partes!"
+   "t": "¿Sonic? Encontré tus huellas. Venían desde el cementerio."
   },
   {
    "q": "sonic",
-   "t": "..."
+   "t": "Hola, viejo amigo."
   },
   {
    "q": "tails",
-   "t": "¿Por qué no dices nada? Va, una canción. Como siempre."
+   "t": "Tienes tierra en la boca."
   },
   {
    "q": "sonic",
-   "t": "Como siempre."
+   "t": "Es para cantar mejor.",
+   "golpe": true
   }
  ],
  "despues": [
   {
    "q": "tails",
-   "t": "Oye... esa canción no la conocía."
+   "t": "Esa letra... yo no te la enseñé."
   },
   {
    "q": "sonic",
-   "t": "Claro que la conocías. La acabas de cantar."
+   "t": "No. Me la enseñaste a mí."
   },
   {
    "q": "",
-   "t": "Su sonrisa no se ha movido en toda la canción.",
+   "t": "Él sonríe. Los labios no se han movido en toda la canción.",
    "golpe": true
   }
  ]

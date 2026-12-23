@@ -1,0 +1,24 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "Alguien ha dibujado la misma cara en las paredes del taller. Cientos de veces. Con las uñas."
+  },
+  {
+   "q": "guardian",
+   "t": "Contesta rápido: ¿de quién es la sangre de tus guantes?",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "tails",
+   "t": "Es mía. Tiene que ser mía."
+  },
+  {
+   "q": "",
+   "t": "No tiene ninguna herida."
+  }
+ ],
+ "libre": true
+}

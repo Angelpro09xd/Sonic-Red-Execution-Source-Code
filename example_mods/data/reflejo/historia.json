@@ -2,90 +2,47 @@
  "antes": [
   {
    "q": "",
-   "t": "La tercera voz no estaba escondida. Estaba detrás de cada espejo, aprendiendo."
+   "t": "Tercera garganta. El último espejo está en el taller, tapado con una sábana. Siempre ha estado ahí."
   },
   {
    "q": "eco",
-   "t": "«¡Sonic! ¡Te he buscado por todas partes!»"
+   "t": "«Solo quiero traerlo de vuelta.»"
   },
   {
    "q": "tails",
-   "t": "Esa... esa es mi voz."
+   "t": "Deja de usar mi voz."
   },
   {
    "q": "eco",
-   "t": "Todas lo son. Me quedo con cada una que se rinde."
-  },
-  {
-   "q": "eco",
-   "t": "Y no hablo de él, hablo de ti. El que sostiene el mando. Has caído {caidas} veces. Yo las recuerdo todas.",
-   "t0": "Y no hablo de él, hablo de ti. El que sostiene el mando. Ni una sola caída todavía. Qué hambre tengo.",
+   "t": "¿Tuya? Tú moriste con él, Tails. Yo soy lo que siguió cantando. Tú eres lo que se refleja.",
    "golpe": true
   }
  ],
  "despues": [
   {
-   "q": "eco",
-   "t": "Repito... repito... ¿y si no queda nadie a quien repetir?"
-  },
-  {
-   "q": "tails",
-   "t": "Entonces di algo tuyo."
-  },
-  {
-   "q": "eco",
-   "t": "..."
-  },
-  {
-   "q": "eco",
-   "t": "Me da miedo el silencio."
-  },
-  {
    "q": "",
-   "t": "El espejo se vacía y todas las voces salen a la vez. La última, cansada, es azul."
+   "t": "El espejo se rompe hacia dentro. En el suelo del taller hay dos cuerpos pequeños y una cinta que gira."
   },
   {
    "q": "sonic",
-   "t": "Hey, colega. Has tardado."
+   "t": "Para la cinta, colega."
   },
   {
    "q": "tails",
-   "t": "...Como siempre.",
+   "t": "Si la paro, desaparecemos."
+  },
+  {
+   "q": "sonic",
+   "t": "Sí."
+  },
+  {
+   "q": "",
+   "t": "Clic."
+  },
+  {
+   "q": "",
+   "t": "...Tres días después, alguien encuentra la cinta. Le da al play. Has caído {caidas} veces, y todavía cantas.",
    "golpe": true
   }
- ],
- "voces": [
-  [
-   8,
-   "eco",
-   "Tú cantas. Yo repito.",
-   3
-  ],
-  [
-   44,
-   "eco",
-   "Ahora al revés",
-   3
-  ],
-  [
-   52,
-   "eco",
-   "¿Te suena esta?",
-   3
-  ],
-  [
-   80,
-   "eco",
-   "Corre. Voy justo detrás.",
-   4
-  ],
-  [
-   96,
-   "tails",
-   "¡Tú también tienes voz!",
-   4
-  ]
- ],
- "bpm": 190,
- "desfase": 50
+ ]
 }

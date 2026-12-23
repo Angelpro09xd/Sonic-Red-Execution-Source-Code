@@ -2,70 +2,26 @@
  "antes": [
   {
    "q": "",
-   "t": "La primera voz se hundió con su ciudad. En la catedral inundada, una campana sigue dando la misma nota."
+   "t": "Primera garganta. Nerea tocaba la campana para avisar de la marea. Una noche oyó una cinta flotando en el agua, y cantó."
+  },
+  {
+   "q": "",
+   "t": "Cuarenta personas bajaron a escucharla. Ninguna subió."
   },
   {
    "q": "nerea",
-   "t": "Shhh. No remuevas el agua."
-  },
-  {
-   "q": "tails",
-   "t": "¿Tú eres una de las tres voces?"
-  },
-  {
-   "q": "nerea",
-   "t": "Yo avisé de la marea. Toqué hasta romperme. Nadie subió a escuchar."
-  },
-  {
-   "q": "nerea",
-   "t": "Quédate. Aquí abajo ya no hace falta respirar.",
+   "t": "Baja, zorro. Están todos sentados. Te han guardado un sitio.",
    "golpe": true
   }
  ],
  "despues": [
   {
    "q": "nerea",
-   "t": "...Has escuchado hasta el final. Eres el primero."
-  },
-  {
-   "q": "tails",
-   "t": "Ahora ya puedes parar. La gente se salvó. Las barcas llegaron."
-  },
-  {
-   "q": "nerea",
-   "t": "¿Llegaron...?"
+   "t": "Llévatela. Llévate mi voz. Quiero dejar de oírlos tragar."
   },
   {
    "q": "",
-   "t": "La campana calla por primera vez en siglos. Dentro, envuelta en agua, hay una llave."
+   "t": "Tails la guarda en un frasco. Lo hace deprisa, como quien ya sabe."
   }
- ],
- "voces": [
-  [
-   8,
-   "nerea",
-   "Baja un poco más",
-   3
-  ],
-  [
-   32,
-   "nerea",
-   "Yo toqué hasta romperme",
-   4
-  ],
-  [
-   60,
-   "tails",
-   "¡Alguien te oyó!",
-   3
-  ],
-  [
-   80,
-   "nerea",
-   "Entonces... canta conmigo",
-   4
-  ]
- ],
- "bpm": 172,
- "desfase": 50
+ ]
 }

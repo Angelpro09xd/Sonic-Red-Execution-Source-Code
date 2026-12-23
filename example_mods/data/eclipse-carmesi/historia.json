@@ -1,68 +1,31 @@
 {
  "antes": [
   {
-   "q": "tails",
-   "t": "¡Guardián! ¡He traído la astilla, todavía podemos...!"
+   "q": "",
+   "t": "El sol se apaga a mediodía. En la isla, todos abren la boca al mismo tiempo."
   },
   {
    "q": "carmesi",
-   "t": "LLEGAS TARDE, PEQUEÑO. YA ME SÉ LA LETRA."
+   "t": "Dejé de cavar, zorro. Ya no caben."
   },
   {
    "q": "tails",
-   "t": "No la termines. ¡Por favor, no la termines!"
+   "t": "¿Guardián? ¿Qué te ha hecho?"
   },
   {
    "q": "carmesi",
-   "t": "PUES HAZME CALLAR.",
+   "t": "Me dejó oír el final. Es precioso. Sales tú, solo.",
    "golpe": true
   }
  ],
  "despues": [
   {
-   "q": "guardian",
-   "t": "...SILENCIO. HACÍA MIL AÑOS QUE NO LO OÍA."
+   "q": "carmesi",
+   "t": "Tenía hermanos. Ahora los tengo dentro."
   },
   {
-   "q": "tails",
-   "t": "Te tengo. Ya está. Se acabó."
-  },
-  {
-   "q": "guardian",
-   "t": "NO. EL SELLO SE PARTIÓ EN TRES. UNA VOZ SE HUNDIÓ. OTRA SE DETUVO. Y LA TERCERA..."
-  },
-  {
-   "q": "guardian",
-   "t": "LA TERCERA LLEVA TODO ESTE TIEMPO MIRÁNDOTE.",
-   "golpe": true
+   "q": "",
+   "t": "Cuando vuelve la luz, el Guardián sigue de pie. No hay nadie detrás de sus ojos."
   }
- ],
- "voces": [
-  [
-   16,
-   "carmesi",
-   "MÍRAME CUANDO CANTES",
-   3
-  ],
-  [
-   56,
-   "guardian",
-   "PEQUEÑO... AÚN ESTOY AQUÍ",
-   4
-  ],
-  [
-   64,
-   "carmesi",
-   "NO LE ESCUCHES",
-   3
-  ],
-  [
-   96,
-   "tails",
-   "¡Sé que me oyes!",
-   4
-  ]
- ],
- "bpm": 180,
- "desfase": 50
+ ]
 }

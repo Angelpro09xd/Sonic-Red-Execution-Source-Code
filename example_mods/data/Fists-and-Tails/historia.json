@@ -1,67 +1,35 @@
 {
  "antes": [
   {
+   "q": "",
+   "t": "El Guardián lleva semanas sin dormir. Cava de noche. Graba un nombre en cada piedra antes de que muera su dueño."
+  },
+  {
    "q": "guardian",
-   "t": "NI UN PASO MÁS. LO QUE LLEVAS EN LA MANO NO ENTRA AQUÍ."
+   "t": "No te acerques. Aquí abajo todavía respiran."
   },
   {
    "q": "tails",
-   "t": "¡Solo quiero saber qué es! ¡Se ha llevado a mi amigo!"
+   "t": "Solo quiero traerlo de vuelta."
   },
   {
    "q": "guardian",
-   "t": "ENTONCES YA SABES QUÉ ES."
-  },
-  {
-   "q": "guardian",
-   "t": "MIL AÑOS GUARDANDO EL SELLO. DEMUÉSTRAME QUE TU VOZ AÚN ES TUYA."
+   "t": "Eso dijiste la última vez.",
+   "golpe": true
   }
  ],
  "despues": [
   {
    "q": "guardian",
-   "t": "...ES TUYA. CASI NADIE LLEGA CON ELLA."
+   "t": "Mira las lápidas. La letra es tuya, zorro. Todas."
   },
   {
    "q": "tails",
-   "t": "¿Qué le ha pasado a Sonic?"
+   "t": "Yo nunca he estado aquí."
   },
   {
    "q": "guardian",
-   "t": "LA EJECUCIÓN. NO ES UNA BESTIA, ES UNA CANCIÓN. QUIEN LA TERMINA LE DEJA SU VOZ."
-  },
-  {
-   "q": "",
-   "t": "El cielo se enciende. Algo mecánico ha escuchado la palabra «voz».",
-   "golpe": true
+   "t": "Vienes cada noche."
   }
- ],
- "voces": [
-  [
-   12,
-   "guardian",
-   "¿QUIÉN DESPIERTA AL ECLIPSE?",
-   3
-  ],
-  [
-   48,
-   "tails",
-   "¡No he venido a pelear!",
-   3
-  ],
-  [
-   80,
-   "guardian",
-   "CANTAS CON MIEDO. BIEN. YO TAMBIÉN.",
-   4
-  ],
-  [
-   120,
-   "tails",
-   "¡Entonces cantemos los dos!",
-   4
-  ]
- ],
- "bpm": 200,
- "desfase": 50
+ ]
 }

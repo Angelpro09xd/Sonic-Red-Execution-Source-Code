@@ -1,0 +1,28 @@
+{
+ "antes": [
+  {
+   "q": "nucleo",
+   "t": "REPRODUCIENDO GRABACIÓN. TALLER. 03:13."
+  },
+  {
+   "q": "",
+   "t": "En la pantalla, Tails canta de pie junto a la cama de Sonic. Sonic todavía respira."
+  },
+  {
+   "q": "nucleo",
+   "t": "¿DESEA CONTINUAR?",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "",
+   "t": "La grabación termina. Sonic ya no respira. Tails sigue cantando."
+  },
+  {
+   "q": "nucleo",
+   "t": "LA HAS VISTO {caidas} VECES. SIEMPRE PREGUNTAS LO MISMO."
+  }
+ ],
+ "libre": true
+}

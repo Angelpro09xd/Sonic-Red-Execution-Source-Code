@@ -2,26 +2,31 @@
  "antes": [
   {
    "q": "",
-   "t": "La astilla deja de latir. Ya no hace falta: él ha venido solo."
+   "t": "Llueve. La cosa que lleva a Sonic puesto se sienta en el borde de su propia tumba."
   },
   {
    "q": "sonic",
-   "t": "Tails. Me quedan pocas palabras. Las guardo para ti."
+   "t": "Tails. Ahora soy yo. Solo tengo un minuto."
   },
   {
    "q": "sonic",
-   "t": "No me dejes terminar.",
+   "t": "No me salves otra vez. Duele.",
    "golpe": true
   }
  ],
  "despues": [
   {
-   "q": "",
-   "t": "Durante un segundo, la sonrisa se cae y debajo hay alguien cansado."
+   "q": "tails",
+   "t": "Puedo arreglarlo. Faltan tres voces y podrás hablar siempre."
   },
   {
    "q": "sonic",
-   "t": "Las tres voces... la mía está en la última."
+   "t": "Eso no lo has dicho tú."
+  },
+  {
+   "q": "",
+   "t": "Tiene razón. Tails no había abierto la boca.",
+   "golpe": true
   }
  ]
 }

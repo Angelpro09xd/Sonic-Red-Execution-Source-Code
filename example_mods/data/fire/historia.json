@@ -1,0 +1,20 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "Tails quema la cinta. El plástico chilla con voz de niño."
+  },
+  {
+   "q": "guardian",
+   "t": "El fuego no la mata. Solo la reparte.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "",
+   "t": "Por la mañana hay ceniza en todas las casas. Y en todas las casas, alguien tararea."
+  }
+ ],
+ "libre": true
+}

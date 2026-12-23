@@ -1,0 +1,24 @@
+{
+ "antes": [
+  {
+   "q": "carmesi",
+   "t": "Nadie te engañó. Pediste. Firmaste. Volviste a pedir."
+  },
+  {
+   "q": "tails",
+   "t": "Pedí que volviera."
+  },
+  {
+   "q": "carmesi",
+   "t": "Y volvió. No dijiste quién.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "carmesi",
+   "t": "Queda una firma en blanco. No hay prisa."
+  }
+ ],
+ "libre": true
+}

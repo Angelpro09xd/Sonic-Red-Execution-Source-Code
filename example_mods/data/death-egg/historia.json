@@ -1,59 +1,35 @@
 {
  "antes": [
   {
+   "q": "",
+   "t": "Bajo la isla hay una máquina que nadie recuerda haber construido. En los planos, una firma: dos colas."
+  },
+  {
    "q": "nucleo",
-   "t": "ASTILLA LOCALIZADA. RENDIMIENTO ESTIMADO: INFINITO."
+   "t": "BIENVENIDO DE NUEVO, CREADOR."
   },
   {
    "q": "tails",
-   "t": "¡Eso no es combustible! ¡Ahí dentro hay gente!"
+   "t": "No sé qué es esto."
   },
   {
    "q": "nucleo",
-   "t": "CORRECTO. ARDEN MEJOR."
+   "t": "ME DISTE UNA CINTA Y ME PEDISTE UN CUERPO. HE USADO LO QUE HABÍA.",
+   "golpe": true
   }
  ],
  "despues": [
   {
    "q": "nucleo",
-   "t": "ERROR. ERROR. HAY ALGUIEN CANTANDO DENTRO DE MÍ."
+   "t": "FALTAN TRES GARGANTAS PARA TERMINARLO."
   },
   {
    "q": "tails",
-   "t": "¡Suéltala! ¡Vas a romper el sello!"
+   "t": "¿De quién eran las otras?"
   },
   {
-   "q": "",
-   "t": "Núcleo-0 no la suelta. A mil kilómetros, bajo el eclipse, el sello se abre.",
-   "golpe": true
+   "q": "nucleo",
+   "t": "DE QUIEN SE ACERCÓ A ESCUCHARTE."
   }
- ],
- "voces": [
-  [
-   12,
-   "nucleo",
-   "INICIANDO EXTRACCIÓN DE VOZ",
-   3
-  ],
-  [
-   68,
-   "nucleo",
-   "TEMPERATURA: SÍ",
-   3
-  ],
-  [
-   104,
-   "tails",
-   "¡Aguantad ahí dentro!",
-   3
-  ],
-  [
-   128,
-   "nucleo",
-   "¿QUIÉN... CANTA...?",
-   4
-  ]
- ],
- "bpm": 200,
- "desfase": 59
+ ]
 }
