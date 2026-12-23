@@ -329,8 +329,8 @@ class PanicoShader extends FlxShader
 			float t = floor(uTime * 9.0); vec2 j = (vec2(hash(vec2(t, 1.0)), hash(vec2(t, 2.0))) - 0.5) * 0.010 * uFuerza * (1.0 + uBeat * 2.0); vec2 q = uv + j + (vec2(noise(uv * 22.0 + t), noise(uv * 22.0 + t + 40.0)) - 0.5) * 0.006;
 			vec2 e = vec2(1.6 / 1280.0, 1.6 / 720.0); float a = lum(cam(q + vec2(e.x, 0.0))); float b = lum(cam(q - vec2(e.x, 0.0))); float c1 = lum(cam(q + vec2(0.0, e.y))); float d = lum(cam(q - vec2(0.0, e.y)));
 			float bo = smoothstep(0.05, 0.28, length(vec2(a - b, c1 - d))); vec3 c = cam(q); float l = lum(c);
-			float r1 = sin((uv.x * 1.78 + uv.y) * 230.0 + noise(uv * 30.0 + t) * 5.0) * 0.5 + 0.5; float r2 = sin((uv.x * 1.78 - uv.y) * 210.0 + noise(uv * 26.0 + t) * 5.0) * 0.5 + 0.5;
-			float tr = 1.0 - smoothstep(0.50, 0.22, l) * 0.55 * r1 - smoothstep(0.28, 0.08, l) * 0.55 * r2; vec3 pa = vec3(0.86, 0.82, 0.76) * (0.88 + 0.16 * fbm(uv * 60.0)); vec3 dib = pa * tr * (1.0 - bo * 0.92);
+			vec2 h = uv * vec2(1.7778, 1.0) + (vec2(noise(uv * 9.0 + t), noise(uv * 9.0 - t)) - 0.5) * 0.030; float gr = noise(uv * vec2(420.0, 240.0) + t); float r1 = smoothstep(0.30, 0.80, sin((h.x * 0.55 + h.y) * 300.0) * 0.5 + 0.5 + (gr - 0.5) * 0.9); float r2 = smoothstep(0.35, 0.85, sin((h.x - h.y * 0.22) * 170.0) * 0.5 + 0.5 + (gr - 0.5) * 1.1);
+			float tr = 1.0 - smoothstep(0.52, 0.16, l) * (0.34 + 0.34 * r1) - smoothstep(0.20, 0.03, l) * 0.26 * r2; vec3 pa = vec3(0.86, 0.82, 0.76) * (0.88 + 0.16 * fbm(uv * 60.0)); vec3 dib = pa * tr * (1.0 - bo * 0.92);
 			float roj = smoothstep(0.10, 0.38, c.r - max(c.g, c.b) * 1.05); dib = mix(dib, vec3(0.72, 0.02, 0.03) * (0.45 + 0.8 * l), roj); col = mix(c, dib, 0.86 * uFuerza);
 			float ta = fbm(vec2(p.x * 3.0 + t * 0.3, p.y * 9.0)); col *= mix(1.0, 0.18, smoothstep(0.42, 0.95, length(p) + ta * 0.30));
 			// linterna: fuera del circulo no se ve nada
