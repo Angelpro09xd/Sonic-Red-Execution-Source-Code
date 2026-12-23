@@ -7,5 +7,8 @@ DNFX::DNFX::DNFX. Composer::https://www.youtube.com/channel/UCsrsEauRU68BDWMdxsI
 XieKPV::XieKPV::XieKPV. Composer::https://youtube.com/@xiekpv?si=mc4iQBJfXeUGHiYY::E7EA1B:
 Denot::Denot::Denot. Menu composer::https://www.google.com/::E7EA1B:
 
-
-
+Voces e instrumentos
+VocalSet::voces::Real singers. Wilkins, Seetharaman, Wahl and Pardo. CC BY 4.0, modified::https://zenodo.org/records/1442513::E71E2D:
+MuldjordKit::orquesta::Drums. Lars Muldjord. CC BY 4.0, modified::https://github.com/sfzinstruments/DrumGizmo.MuldjordKit::E71E2D:
+Versilian Studios::orquesta::VSCO 2 Community Edition orchestra. CC0::https://versilian-studios.com/vsco-community/::E71E2D:
+Karoryfer Samples::orquesta::Guitars, bass, percussion and growls. CC0::https://www.karoryfer.com/::E71E2D:
