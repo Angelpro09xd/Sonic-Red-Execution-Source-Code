@@ -1,0 +1,95 @@
+{
+ "titulo": "Hora trece",
+ "lema": "El que paró su propio reloj",
+ "bpm": 132,
+ "desfase": 50,
+ "intro": 4,
+ "fin": 76,
+ "despierta": 2,
+ "asciende": [
+  68,
+  76
+ ],
+ "linea": [
+  [
+   0,
+   "minutero",
+   3
+  ],
+  [
+   8,
+   "laton",
+   2
+  ],
+  [
+   24,
+   "feria",
+   0.15
+  ],
+  [
+   40,
+   "madrugada",
+   1
+  ],
+  [
+   48,
+   "minutero",
+   0.3
+  ],
+  [
+   52,
+   "feria",
+   0.1
+  ],
+  [
+   60,
+   "laton",
+   0.2
+  ],
+  [
+   68,
+   "feria",
+   0.1
+  ],
+  [
+   76,
+   "madrugada",
+   1
+  ]
+ ],
+ "grandes": [
+  24,
+  51,
+  52,
+  68
+ ],
+ "medianos": [
+  8,
+  16,
+  32,
+  40,
+  48,
+  49,
+  50,
+  60
+ ],
+ "golpes": [
+  20,
+  28,
+  36,
+  56,
+  64,
+  72
+ ],
+ "focos": [
+  [
+   48,
+   51.2,
+   250,
+   330,
+   0.46,
+   250,
+   0.62
+  ]
+ ]
+}

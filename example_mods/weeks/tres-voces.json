@@ -1,0 +1,50 @@
+{
+	"storyName": "Week 3",
+	"difficulties": "Hard",
+	"hideFreeplay": false,
+	"weekBackground": "week-3",
+	"weekBefore": "tutorial",
+	"freeplayColor": [
+		146,
+		113,
+		253
+	],
+	"startUnlocked": true,
+	"hideStoryMode": false,
+	"songs": [
+		[
+			"marea muerta",
+			"nerea",
+			[
+				79,
+				227,
+				192
+			]
+		],
+		[
+			"hora trece",
+			"trece",
+			[
+				232,
+				193,
+				90
+			]
+		],
+		[
+			"reflejo",
+			"eco",
+			[
+				255,
+				59,
+				107
+			]
+		]
+	],
+	"weekCharacters": [
+		"",
+		"",
+		""
+	],
+	"hiddenUntilUnlocked": false,
+	"weekName": "Las tres voces"
+}

@@ -1,0 +1,77 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "La segunda voz se detuvo. En su torre, el reloj tiene una hora que no existe."
+  },
+  {
+   "q": "trece",
+   "t": "Llegas a las trece en punto. Qué puntual. O qué tarde."
+  },
+  {
+   "q": "tails",
+   "t": "No tengo tiempo para juegos."
+  },
+  {
+   "q": "trece",
+   "t": "¡Exacto! Nadie lo tiene. Por eso me lo quedé todo."
+  },
+  {
+   "q": "trece",
+   "t": "Mientras no den las trece, ella no se habrá ido. Y yo no pienso dejar que den.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "trece",
+   "t": "Trece campanadas... Las has dejado sonar."
+  },
+  {
+   "q": "tails",
+   "t": "Lo siento. Sé lo que es querer parar el reloj antes de perder a alguien."
+  },
+  {
+   "q": "trece",
+   "t": "Ella siempre decía que yo bailaba a destiempo."
+  },
+  {
+   "q": "",
+   "t": "Las agujas se mueven. Trece sonríe, da cuerda a la segunda llave y se la entrega."
+  }
+ ],
+ "voces": [
+  [
+   4,
+   "trece",
+   "¿Bailas?",
+   3
+  ],
+  [
+   24,
+   "trece",
+   "¡Y un, dos, trece!",
+   3
+  ],
+  [
+   40,
+   "trece",
+   "Ella se fue a las doce y cincuenta y nueve",
+   4
+  ],
+  [
+   48,
+   "trece",
+   "No... no dejes que suene",
+   3
+  ],
+  [
+   68,
+   "tails",
+   "¡Deja que pase el tiempo!",
+   4
+  ]
+ ],
+ "bpm": 132,
+ "desfase": 50
+}
