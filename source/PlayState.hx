@@ -65,6 +65,7 @@ import Conductor.Rating;
 import flixel.addons.display.FlxRuntimeShader;
 import santuario.SantuarioEclipse;
 import redui.Cronica;
+import terror.Terror;
 import openfl.filters.ShaderFilter;
 #end
 
@@ -143,6 +144,7 @@ class PlayState extends MusicBeatState
 	public var gfGroup:FlxSpriteGroup;
 	public static var curStage:String = '';
 	var escenario:SantuarioEclipse = null; //Escenarios con shaders
+	var terror:Terror = null; //Filtro, pausas cantadas y mecánicas de miedo
 	public var redHud:redui.BattleHud = null;
 	public static var isPixelStage:Bool = false;
 	public static var SONG:SwagSong = null;
@@ -1288,9 +1290,15 @@ class PlayState extends MusicBeatState
 		#end
 
 		var daSong:String = Paths.formatToSongPath(curSong);
+		var pesadilla = Terror.leer(curSong);
+		if (pesadilla != null) {
+			terror = new Terror(this, pesadilla);
+			add(terror);
+			terror.empezar();
+		}
 		cronica = Cronica.leer(curSong);
 		if (cronica != null && cronica.voces != null && cronica.voces.length > 0) add(new Voces(cronica, SONG.bpm, camOther));
-		if (isStoryMode && !seenCutscene)
+		if ((isStoryMode || (cronica != null && cronica.libre && !cpuControlled)) && !seenCutscene)
 		{
 			if (cronica != null && cronica.antes != null) contar(cronica.antes, startCountdown);
 			else switch (daSong)
@@ -3968,7 +3976,7 @@ class PlayState extends MusicBeatState
 		inCutscene = false;
 		updateTime = false;
 
-		if (isStoryMode && !chartingMode && !epilogoVisto && cronica != null && cronica.despues != null)
+		if (cronica != null && (isStoryMode || (cronica.libre && !cpuControlled)) && !chartingMode && !epilogoVisto && cronica.despues != null)
 		{
 			epilogoVisto = true;
 			contar(cronica.despues, endSong);
@@ -4612,6 +4620,7 @@ class PlayState extends MusicBeatState
 
 	function noteMissPress(direction:Int = 1):Void //You pressed a key when there was no notes to press for this key
 	{
+		if(terror != null) terror.ruido();
 		if(ClientPrefs.ghostTapping) return; //fuck it
 
 		if (!boyfriend.stunned)

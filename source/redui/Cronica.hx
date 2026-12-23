@@ -11,7 +11,7 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 
 typedef Linea = {q:String, t:String, ?t0:String, ?golpe:Bool}
-typedef Historia = {?antes:Array<Linea>, ?despues:Array<Linea>, ?voces:Array<Array<Dynamic>>, ?bpm:Float, ?desfase:Float}
+typedef Historia = {?antes:Array<Linea>, ?despues:Array<Linea>, ?voces:Array<Array<Dynamic>>, ?bpm:Float, ?desfase:Float, ?libre:Bool}
 
 /**
  * La historia del mod. Cada canción la cuenta en `data/<cancion>/historia.json`:
