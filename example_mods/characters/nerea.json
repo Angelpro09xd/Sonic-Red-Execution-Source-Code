@@ -58,10 +58,7 @@
 	],
 	"no_antialiasing": false,
 	"image": "characters/nerea",
-	"position": [
-		0,
-		130
-	],
+	"position": [117, 473],
 	"healthicon": "nerea",
 	"flip_x": false,
 	"healthbar_colors": [
@@ -74,5 +71,5 @@
 		0
 	],
 	"sing_duration": 4,
-	"scale": 1.65
+	"scale": 1.32
 }

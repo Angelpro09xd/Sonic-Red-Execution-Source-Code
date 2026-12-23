@@ -58,10 +58,7 @@
 	],
 	"no_antialiasing": false,
 	"image": "characters/trece",
-	"position": [
-		0,
-		40
-	],
+	"position": [103, 362],
 	"healthicon": "trece",
 	"flip_x": false,
 	"healthbar_colors": [
@@ -74,5 +71,5 @@
 		0
 	],
 	"sing_duration": 4,
-	"scale": 1.55
+	"scale": 1.24
 }
