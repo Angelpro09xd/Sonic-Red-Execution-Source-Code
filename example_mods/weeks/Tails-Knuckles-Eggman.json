@@ -32,20 +32,29 @@
 		],
 		[
 			"Fists and Tails",
-			"knuckleshappy",
+			"guardian",
 			[
-				146,
-				113,
-				253
+				53,
+				190,
+				214
 			]
 		],
 		[
 			"death egg",
-			"robotnik",
+			"nucleo",
 			[
-				146,
-				113,
-				253
+				255,
+				154,
+				46
+			]
+		],
+		[
+			"eclipse carmesi",
+			"guardian-carmesi",
+			[
+				214,
+				40,
+				44
 			]
 		]
 	],
