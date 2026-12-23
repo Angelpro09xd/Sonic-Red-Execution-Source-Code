@@ -46,9 +46,31 @@ class SantuarioEclipse
 	static var FUNDIR = [.09,.03,.02, .95,.45,.12, .60,.28,.08, 1.,.70,.25, 1.,.75,.35,  1.2,.2,.8,.3,0,1.,  .9,1.,1.15,.6,.4,  1.,.39];
 	static var HIPER  = [.05,.02,.16, .45,.25,1., .40,.20,.80, .55,.85,1., .55,.92,1.,  1.3,1.,1.2,1.,0,1.,  1.,1.1,1.2,.6,.1,  1.,.37];
 
+	static var HONDO  = [.00,.05,.10, .02,.20,.28, .05,.22,.30, .55,.95,.90, .30,1.,.86,  .6,.7,.9,0,0,1.,  .8,.6,1.05,.75,.05,  .66,.42];
+	static var MAREA  = [.00,.07,.18, .02,.38,.52, .05,.40,.55, .45,1.,.95, .35,1.,.90,  1.1,1.15,1.2,.55,0,1.,  .95,.9,1.15,.6,.12,  .96,.385];
+	static var CORAL  = [.10,.03,.20, .45,.16,.42, .60,.18,.45, 1.,.62,.72, 1.,.60,.75,  1.2,1.2,1.2,.35,1.,1.,  1.,1.,1.18,.55,.05,  1.,.37];
+	static var FOSA   = [.00,.01,.04, .01,.05,.12, .02,.06,.14, .30,.55,.85, .25,.90,1.,  .22,.25,.9,0,.6,.8,  .9,.25,.75,1.,.15,  .34,.46];
+	static var MINUTERO=[.05,.03,.09, .22,.13,.22, .16,.09,.18, 1.,.80,.45, 1.,.80,.40,  .55,.2,.8,0,0,1.,  .75,.5,1.,.8,0,  .66,.43];
+	static var LATON  = [.10,.04,.12, .50,.24,.16, .36,.15,.20, 1.,.78,.36, 1.,.80,.36,  .95,.5,.6,0,0,1.,  .85,.75,1.1,.65,.05,  .92,.41];
+	static var FERIA  = [.18,.02,.14, .78,.20,.16, .55,.10,.22, 1.,.74,.32, 1.,.76,.30,  1.2,.9,.7,1.,0,1.,  1.,1.,1.18,.6,.10,  1.,.38];
+	static var MADRUGADA=[.02,.04,.14, .14,.18,.40, .10,.12,.30, .72,.82,1., .75,.85,1.,  .6,.3,1.2,0,1.,1.,  .85,.6,.85,.75,0,  .68,.45];
+	static var CRISTAL= [.03,.03,.10, .14,.15,.38, .20,.14,.40, .62,.72,1., .70,.80,1.,  .7,.7,1.1,.1,0,1.,  .85,.55,1.,.75,0,  .74,.42];
+	static var ROTO   = [.10,.00,.05, .48,.03,.16, .50,.04,.24, 1.,.24,.40, 1.,.30,.46,  1.15,1.1,.8,.7,1.,1.,  1.,.85,1.12,.7,.3,  .94,.385];
+	static var DOBLE  = [.01,.05,.12, .05,.30,.42, .10,.26,.44, .32,.95,1., .40,.95,1.,  1.05,1.2,1.,.35,0,1.,  .95,.75,1.1,.65,.15,  .92,.41];
+	static var INFINITO=[.08,.02,.16, .50,.12,.55, .50,.12,.60, 1.,.45,.85, 1.,.55,.90,  1.3,1.3,1.3,1.,.5,1.,  1.05,1.1,1.25,.5,.12,  1.,.365];
+
+	/** Escenario de cada `curStage`: carpeta de imágenes. **/
+	static var MUNDOS:Map<String, String> = [
+		'santuario-eclipse' => 'santuario', 'forja-orbital' => 'forja', 'catedral-hundida' => 'hundida', 'torre-trece' => 'torre', 'sala-espejos' => 'espejo'
+	];
+
+	public static function existe(stage:String):Bool return MUNDOS.exists(stage);
+
 	static var AMBIENTES:Map<String, Array<Float>> = [
 		'negro' => NEGRO, 'ocaso' => OCASO, 'vacio' => VACIO, 'brasa' => BRASA, 'rojo' => ROJO, 'sube' => SUBE, 'coro' => CORO, 'sueno' => SUENO,
-		'golpe' => GOLPE, 'cosmos' => COSMOS, 'alba' => ALBA, 'orbita' => ORBITA, 'alarma' => ALARMA, 'fundir' => FUNDIR, 'hiper' => HIPER
+		'golpe' => GOLPE, 'cosmos' => COSMOS, 'alba' => ALBA, 'orbita' => ORBITA, 'alarma' => ALARMA, 'fundir' => FUNDIR, 'hiper' => HIPER,
+		'hondo' => HONDO, 'marea' => MAREA, 'coral' => CORAL, 'fosa' => FOSA, 'minutero' => MINUTERO, 'laton' => LATON, 'feria' => FERIA, 'madrugada' => MADRUGADA,
+		'cristal' => CRISTAL, 'roto' => ROTO, 'doble' => DOBLE, 'infinito' => INFINITO
 	];
 
 	var linea:Array<{b:Float, m:Array<Float>, d:Float, n:String}> = [];
@@ -104,24 +126,30 @@ class SantuarioEclipse
 	{
 		this.game = game;
 		act = NEGRO.copy();
-		leerEscena(PlayState.curStage == 'forja-orbital');
+		leerEscena(MUNDOS.exists(PlayState.curStage) ? MUNDOS.get(PlayState.curStage) : 'santuario');
 		var simple:Bool = ClientPrefs.lowQuality;
 
 		var c:FlxSprite = new FlxSprite();
 		if (ClientPrefs.shaders) {
 			c.makeGraphic(1280, 720, FlxColor.WHITE, false, 'santuario_cielo');
-			if (carpeta == 'forja') { var f = new ForjaShader(); cielo = f; c.shader = f; }
-			else { var f = new CieloShader(); cielo = f; c.shader = f; }
+			var f:flixel.system.FlxAssets.FlxShader = switch (carpeta) {
+				case 'forja': new ForjaShader();
+				case 'hundida': new HundidaShader();
+				case 'torre': new TorreShader();
+				case 'espejo': new EspejoShader();
+				default: new CieloShader();
+			};
+			cielo = f; c.shader = f;
 		} else c.loadGraphic(Paths.image(carpeta + '/cielo_fijo'));
 		c.scale.set(1 / ZOOM_MIN, 1 / ZOOM_MIN);
 		c.scrollFactor.set();
 		fondo.add(c);
 
 		capa(fondo, 'islas', 0, 90, 2.0, .14, 520);
-		var forja:Bool = carpeta == 'forja';
-		if (!simple && !forja) nube(fondo, 760, .22, 520);
+		var niebla:Bool = carpeta == 'santuario';
+		if (!simple && niebla) nube(fondo, 760, .22, 520);
 		capa(fondo, 'cristales', 0, 60, 1.75, .32, 620);
-		if (!forja) nube(fondo, 1130, .5, 900);
+		if (niebla) nube(fondo, 1130, .5, 900);
 		if (!simple) capa(fondo, 'ruinas', 0, 140, 1.85, .72, 0);
 		if (!simple) for (i in 0...12) roca(fondo, i, false);
 		capa(fondo, 'arena', 0, 1205, 1.5, 1, 0);
@@ -138,9 +166,9 @@ class SantuarioEclipse
 		if (!simple) capa(frente, 'frente', 0, 520, 1.75, 1.35, 0);
 	}
 
-	function leerEscena(forja:Bool):Void
+	function leerEscena(mundo:String):Void
 	{
-		carpeta = forja ? 'forja' : 'santuario';
+		carpeta = mundo;
 		nombre = PlayState.SONG.song;
 		compas = 240000 / PlayState.SONG.bpm;
 		var d:Dynamic = null;
@@ -153,7 +181,14 @@ class SantuarioEclipse
 			}
 		#end
 		if (d == null) {
-			linea = [{b: 0, m: forja ? ORBITA : OCASO, d: 4, n: ''}, {b: 8, m: forja ? ALARMA : ROJO, d: 1, n: ''}];
+			var base:Array<Array<Float>> = switch (mundo) {
+				case 'forja': [ORBITA, ALARMA];
+				case 'hundida': [HONDO, MAREA];
+				case 'torre': [MINUTERO, FERIA];
+				case 'espejo': [CRISTAL, ROTO];
+				default: [OCASO, ROJO];
+			};
+			linea = [{b: 0, m: base[0], d: 4, n: ''}, {b: 8, m: base[1], d: 1, n: ''}];
 			return;
 		}
 		compas = 240000 / d.bpm;

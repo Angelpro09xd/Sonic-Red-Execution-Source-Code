@@ -142,7 +142,7 @@ class Cronica extends FlxGroup
 					retrato.updateHitbox();
 					retrato.scrollFactor.set();
 					retrato.flipX = izquierda;
-					retrato.y = 500 - retrato.height + 34;
+					retrato.y = 500 - retrato.height + 4;
 					var fin:Float = izquierda ? 40 : FlxG.width - retrato.width - 40;
 					retrato.x = fin + (izquierda ? -160 : 160);
 					retrato.alpha = 0;

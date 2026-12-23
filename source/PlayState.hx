@@ -511,12 +511,14 @@ class PlayState extends MusicBeatState
 		dadGroup = new FlxSpriteGroup(DAD_X, DAD_Y);
 		gfGroup = new FlxSpriteGroup(GF_X, GF_Y);
 
+		if (SantuarioEclipse.existe(curStage)) //Escenarios con shaders
+		{
+			escenario = new SantuarioEclipse(this);
+			add(escenario.fondo);
+		}
+
 		switch (curStage)
 		{
-			case 'santuario-eclipse' | 'forja-orbital': //Fists and Tails
-				escenario = new SantuarioEclipse(this);
-				add(escenario.fondo);
-
 			case 'stage': //Week 1
 				var bg:BGSprite = new BGSprite('stageback', -600, -200, 0.9, 0.9);
 				add(bg);
@@ -860,12 +862,11 @@ class PlayState extends MusicBeatState
 		add(dadGroup);
 		add(boyfriendGroup);
 
+		if (escenario != null) add(escenario.frente);
 		switch(curStage)
 		{
 			case 'spooky':
 				add(halloweenWhite);
-			case 'santuario-eclipse' | 'forja-orbital':
-				add(escenario.frente);
 			case 'tank':
 				add(foregroundSprites);
 		}
