@@ -63,6 +63,7 @@ import Conductor.Rating;
 
 #if !flash 
 import flixel.addons.display.FlxRuntimeShader;
+import santuario.SantuarioEclipse;
 import openfl.filters.ShaderFilter;
 #end
 
@@ -140,6 +141,7 @@ class PlayState extends MusicBeatState
 	public var dadGroup:FlxSpriteGroup;
 	public var gfGroup:FlxSpriteGroup;
 	public static var curStage:String = '';
+	var escenario:SantuarioEclipse = null; //Fists and Tails
 	public static var isPixelStage:Bool = false;
 	public static var SONG:SwagSong = null;
 	public static var isStoryMode:Bool = false;
@@ -509,6 +511,10 @@ class PlayState extends MusicBeatState
 
 		switch (curStage)
 		{
+			case 'santuario-eclipse': //Fists and Tails
+				escenario = new SantuarioEclipse(this);
+				add(escenario.fondo);
+
 			case 'stage': //Week 1
 				var bg:BGSprite = new BGSprite('stageback', -600, -200, 0.9, 0.9);
 				add(bg);
@@ -856,6 +862,8 @@ class PlayState extends MusicBeatState
 		{
 			case 'spooky':
 				add(halloweenWhite);
+			case 'santuario-eclipse':
+				add(escenario.frente);
 			case 'tank':
 				add(foregroundSprites);
 		}
@@ -1107,6 +1115,7 @@ class PlayState extends MusicBeatState
 		FlxG.camera.follow(camFollowPos, LOCKON, 1);
 		// FlxG.camera.setScrollBounds(0, FlxG.width, 0, FlxG.height);
 		FlxG.camera.zoom = defaultCamZoom;
+		if(escenario != null) escenario.empezar();
 		FlxG.camera.focusOn(camFollow);
 
 		FlxG.worldBounds.set(0, 0, FlxG.width, FlxG.height);
@@ -3023,6 +3032,7 @@ class PlayState extends MusicBeatState
 		}
 
 		super.update(elapsed);
+		if(escenario != null) escenario.update(elapsed);
 
 		setOnLuas('curDecStep', curDecStep);
 		setOnLuas('curDecBeat', curDecBeat);
@@ -3836,6 +3846,7 @@ class PlayState extends MusicBeatState
 	var cameraTwn:FlxTween;
 	public function moveCamera(isDad:Bool)
 	{
+		if(escenario != null) escenario.turno(isDad);
 		if(isDad)
 		{
 			camFollow.set(dad.getMidpoint().x + 150, dad.getMidpoint().y - 100);
@@ -4635,6 +4646,8 @@ class PlayState extends MusicBeatState
 		if (SONG.needsVoices)
 			vocals.volume = 1;
 
+		if(escenario != null) escenario.nota(true, Std.int(Math.abs(note.noteData)), note.isSustainNote);
+
 		var time:Float = 0.15;
 		if(note.isSustainNote && !note.animation.curAnim.name.endsWith('end')) {
 			time += 0.15;
@@ -4697,6 +4710,7 @@ class PlayState extends MusicBeatState
 				popUpScore(note);
 			}
 			health += note.hitHealth * healthGain;
+			if(escenario != null) escenario.nota(false, Std.int(Math.abs(note.noteData)), note.isSustainNote);
 
 			if(!note.noAnimation) {
 				var animToPlay:String = singAnimations[Std.int(Math.abs(note.noteData))];
