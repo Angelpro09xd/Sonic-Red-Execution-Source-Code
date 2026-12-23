@@ -326,6 +326,7 @@ class FreeplayState extends MusicBeatState
 		else if (accepted)
 		{
 			persistentUpdate = false;
+			redui.RedBackdrop.estalla();
 			FlxG.sound.play(Paths.sound('red/confirm'), 0.7);
 			var songLowercase:String = Paths.formatToSongPath(songs[curSelected].songName);
 			var poop:String = Highscore.formatSong(songLowercase, curDifficulty);

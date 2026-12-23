@@ -256,6 +256,7 @@ class StoryMenuState extends MusicBeatState
 		{
 			if (stopspamming == false)
 			{
+				redui.RedBackdrop.estalla();
 				FlxG.sound.play(Paths.sound('red/confirm'));
 
 				if(ClientPrefs.flashing) FlxG.camera.flash(0x88FF2A2A, 0.6);

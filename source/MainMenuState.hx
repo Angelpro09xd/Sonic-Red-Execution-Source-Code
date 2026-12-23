@@ -145,6 +145,7 @@ class MainMenuState extends MusicBeatState
 	// Unlocks "Freaky on a Friday Night" achievement
 	function giveAchievement() {
 		add(new AchievementObject('friday_night_play', camAchievement));
+		redui.RedBackdrop.estalla();
 		FlxG.sound.play(Paths.sound('red/confirm'), 0.7);
 		trace('Giving achievement "friday_night_play"');
 	}
@@ -230,6 +231,7 @@ class MainMenuState extends MusicBeatState
 	function selectItem()
 	{
 		selectedSomethin = true;
+		redui.RedBackdrop.estalla();
 		FlxG.sound.play(Paths.sound('red/confirm'));
 		menuItems.confirm();
 		if(ClientPrefs.flashing) FlxG.camera.flash(0x66FF2A2A, 0.5);

@@ -273,6 +273,7 @@ class TitleState extends MusicBeatState
 		transitioning = true;
 		titleText.alpha = 1;
 		titleText.visible = true;
+		redui.RedBackdrop.estalla();
 		FlxG.sound.play(Paths.sound('red/confirm'), 0.7);
 		FlxG.camera.flash(ClientPrefs.flashing ? 0xCCFF2A2A : 0x33FFFFFF, 0.8);
 

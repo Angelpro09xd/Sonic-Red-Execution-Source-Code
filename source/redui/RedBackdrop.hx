@@ -11,7 +11,11 @@ class RedBackdrop extends FlxGroup
 	public var lookX:Float = 0;
 	public var lookY:Float = 0;
 
+	static var actual:RedBackdrop = null;
+
 	var spectrum:MusicSpectrum;
+	var fuego:RedShaders.FuegoShader = null;
+	var golpe:Float = 0;
 	var layers:Array<{spr:FlxSprite, x:Float, y:Float, depth:Float}> = [];
 	var fog:Array<FlxSprite> = [];
 	var embers:Array<{spr:FlxSprite, speed:Float, phase:Float}> = [];
@@ -31,6 +35,17 @@ class RedBackdrop extends FlxGroup
 		layer('trees', 20);
 		layer('ground', 32);
 
+		actual = this;
+		if (ClientPrefs.shaders)
+		{
+			fuego = new RedShaders.FuegoShader();
+			var llamas:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFFFFFFFF, false, 'red-fuego');
+			llamas.scrollFactor.set();
+			llamas.shader = fuego;
+			quemar();
+			add(llamas);
+		}
+
 		if (!ClientPrefs.lowQuality)
 		{
 			addFog(330, 0.38, -44);
@@ -46,6 +61,26 @@ class RedBackdrop extends FlxGroup
 				add(spr);
 			}
 		}
+	}
+
+	/** Onda de fuego por todo el menú al confirmar. **/
+	public static function estalla():Void
+	{
+		if (actual != null) actual.golpe = 1;
+	}
+
+	override function destroy():Void
+	{
+		if (actual == this) actual = null;
+		super.destroy();
+	}
+
+	function quemar():Void
+	{
+		fuego.uTime.value = [time];
+		fuego.uBass.value = [spectrum.bass];
+		fuego.uPulse.value = [spectrum.pulse];
+		fuego.uGolpe.value = [golpe];
 	}
 
 	/** Capa del primer plano; se añade aparte para que quede por delante del contenido. **/
@@ -89,6 +124,8 @@ class RedBackdrop extends FlxGroup
 	{
 		super.update(elapsed);
 		time += elapsed;
+		golpe = Math.max(0, golpe - elapsed * 1.5);
+		if (fuego != null) quemar();
 
 		curX += (lookX - curX) * RedUI.ease(elapsed, 4);
 		curY += (lookY - curY) * RedUI.ease(elapsed, 4);

@@ -141,7 +141,8 @@ class PlayState extends MusicBeatState
 	public var dadGroup:FlxSpriteGroup;
 	public var gfGroup:FlxSpriteGroup;
 	public static var curStage:String = '';
-	var escenario:SantuarioEclipse = null; //Fists and Tails
+	var escenario:SantuarioEclipse = null; //Escenarios con shaders
+	public var redHud:redui.BattleHud = null;
 	public static var isPixelStage:Bool = false;
 	public static var SONG:SwagSong = null;
 	public static var isStoryMode:Bool = false;
@@ -511,7 +512,7 @@ class PlayState extends MusicBeatState
 
 		switch (curStage)
 		{
-			case 'santuario-eclipse': //Fists and Tails
+			case 'santuario-eclipse' | 'forja-orbital': //Fists and Tails
 				escenario = new SantuarioEclipse(this);
 				add(escenario.fondo);
 
@@ -862,7 +863,7 @@ class PlayState extends MusicBeatState
 		{
 			case 'spooky':
 				add(halloweenWhite);
-			case 'santuario-eclipse':
+			case 'santuario-eclipse' | 'forja-orbital':
 				add(escenario.frente);
 			case 'tank':
 				add(foregroundSprites);
@@ -1036,8 +1037,8 @@ class PlayState extends MusicBeatState
 		strumLine.scrollFactor.set();
 
 		var showTime:Bool = (ClientPrefs.timeBarType != 'Disabled');
-		timeTxt = new FlxText(STRUM_X + (FlxG.width / 2) - 248, 19, 400, "", 32);
-		timeTxt.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		timeTxt = new FlxText(STRUM_X + (FlxG.width / 2) - 248, 12, 400, "", 32);
+		timeTxt.setFormat(Paths.font("BarlowCondensed-BlackItalic.ttf"), 38, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		timeTxt.scrollFactor.set();
 		timeTxt.alpha = 0;
 		timeTxt.borderSize = 2;
@@ -1064,7 +1065,7 @@ class PlayState extends MusicBeatState
 		timeBar = new FlxBar(timeBarBG.x + 4, timeBarBG.y + 4, LEFT_TO_RIGHT, Std.int(timeBarBG.width - 8), Std.int(timeBarBG.height - 8), this,
 			'songPercent', 0, 1);
 		timeBar.scrollFactor.set();
-		timeBar.createFilledBar(0xFF000000, 0xFFFFFFFF);
+		timeBar.createFilledBar(0xFF1A0508, redui.RedUI.BLOOD);
 		timeBar.numDivisions = 800; //How much lag this causes?? Should i tone it down to idk, 400 or 200?
 		timeBar.alpha = 0;
 		timeBar.visible = showTime;
@@ -1139,8 +1140,13 @@ class PlayState extends MusicBeatState
 		// healthBar
 		healthBar.visible = !ClientPrefs.hideHud;
 		healthBar.alpha = ClientPrefs.healthBarAlpha;
-		add(healthBar);
 		healthBarBG.sprTracker = healthBar;
+		redHud = new redui.BattleHud(this);
+		if(redHud.barra != null) {
+			remove(healthBarBG, true);
+			add(redHud.barra);
+		}
+		else add(healthBar);
 
 		iconP1 = new HealthIcon(boyfriend.healthIcon, true);
 		iconP1.y = healthBar.y - 75;
@@ -1155,19 +1161,20 @@ class PlayState extends MusicBeatState
 		add(iconP2);
 		reloadHealthBarColors();
 
-		scoreTxt = new FlxText(0, healthBarBG.y + 36, FlxG.width, "", 20);
-		scoreTxt.setFormat(Paths.font("vcr.ttf"), 20, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		scoreTxt = new FlxText(0, healthBarBG.y + 34, FlxG.width, "", 20);
+		scoreTxt.setFormat(Paths.font("BarlowCondensed-BlackItalic.ttf"), 26, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		scoreTxt.scrollFactor.set();
-		scoreTxt.borderSize = 1.25;
+		scoreTxt.borderSize = 2;
 		scoreTxt.visible = !ClientPrefs.hideHud;
 		add(scoreTxt);
 
 		botplayTxt = new FlxText(400, timeBarBG.y + 55, FlxG.width - 800, "BOTPLAY", 32);
-		botplayTxt.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+		botplayTxt.setFormat(Paths.font("BarlowCondensed-BlackItalic.ttf"), 40, FlxColor.WHITE, CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		botplayTxt.scrollFactor.set();
-		botplayTxt.borderSize = 1.25;
+		botplayTxt.borderSize = 2;
 		botplayTxt.visible = cpuControlled;
 		add(botplayTxt);
+		add(redHud);
 		if(ClientPrefs.downScroll) {
 			botplayTxt.y = timeBarBG.y - 78;
 		}
@@ -1522,6 +1529,7 @@ class PlayState extends MusicBeatState
 			FlxColor.fromRGB(boyfriend.healthColorArray[0], boyfriend.healthColorArray[1], boyfriend.healthColorArray[2]));
 
 		healthBar.updateBar();
+		if(redHud != null) redHud.colores();
 	}
 
 	public function addCharacterToList(newCharacter:String, type:Int) {
@@ -2087,10 +2095,10 @@ class PlayState extends MusicBeatState
 		for (asset in introAlts)
 			Paths.image(asset);
 		
-		Paths.sound('intro3' + introSoundsSuffix);
-		Paths.sound('intro2' + introSoundsSuffix);
-		Paths.sound('intro1' + introSoundsSuffix);
-		Paths.sound('introGo' + introSoundsSuffix);
+		Paths.sound(sonidoCuenta('3'));
+		Paths.sound(sonidoCuenta('2'));
+		Paths.sound(sonidoCuenta('1'));
+		Paths.sound(sonidoCuenta('Go'));
 	}
 
 	public function startCountdown():Void
@@ -2175,7 +2183,7 @@ class PlayState extends MusicBeatState
 				switch (swagCounter)
 				{
 					case 0:
-						FlxG.sound.play(Paths.sound('intro3' + introSoundsSuffix), 0.6);
+						FlxG.sound.play(Paths.sound(sonidoCuenta('3')), 0.6);
 					case 1:
 						countdownReady = new FlxSprite().loadGraphic(Paths.image(introAlts[0]));
 						countdownReady.cameras = [camHUD];
@@ -2188,6 +2196,7 @@ class PlayState extends MusicBeatState
 						countdownReady.screenCenter();
 						countdownReady.antialiasing = antialias;
 						insert(members.indexOf(notes), countdownReady);
+						redHud.cuenta(countdownReady, .3);
 						FlxTween.tween(countdownReady, {/*y: countdownReady.y + 100,*/ alpha: 0}, Conductor.crochet / 1000, {
 							ease: FlxEase.cubeInOut,
 							onComplete: function(twn:FlxTween)
@@ -2196,7 +2205,7 @@ class PlayState extends MusicBeatState
 								countdownReady.destroy();
 							}
 						});
-						FlxG.sound.play(Paths.sound('intro2' + introSoundsSuffix), 0.6);
+						FlxG.sound.play(Paths.sound(sonidoCuenta('2')), 0.6);
 					case 2:
 						countdownSet = new FlxSprite().loadGraphic(Paths.image(introAlts[1]));
 						countdownSet.cameras = [camHUD];
@@ -2208,6 +2217,7 @@ class PlayState extends MusicBeatState
 						countdownSet.screenCenter();
 						countdownSet.antialiasing = antialias;
 						insert(members.indexOf(notes), countdownSet);
+						redHud.cuenta(countdownSet, .6);
 						FlxTween.tween(countdownSet, {/*y: countdownSet.y + 100,*/ alpha: 0}, Conductor.crochet / 1000, {
 							ease: FlxEase.cubeInOut,
 							onComplete: function(twn:FlxTween)
@@ -2216,7 +2226,7 @@ class PlayState extends MusicBeatState
 								countdownSet.destroy();
 							}
 						});
-						FlxG.sound.play(Paths.sound('intro1' + introSoundsSuffix), 0.6);
+						FlxG.sound.play(Paths.sound(sonidoCuenta('1')), 0.6);
 					case 3:
 						countdownGo = new FlxSprite().loadGraphic(Paths.image(introAlts[2]));
 						countdownGo.cameras = [camHUD];
@@ -2230,6 +2240,7 @@ class PlayState extends MusicBeatState
 						countdownGo.screenCenter();
 						countdownGo.antialiasing = antialias;
 						insert(members.indexOf(notes), countdownGo);
+						redHud.cuenta(countdownGo, 1);
 						FlxTween.tween(countdownGo, {/*y: countdownGo.y + 100,*/ alpha: 0}, Conductor.crochet / 1000, {
 							ease: FlxEase.cubeInOut,
 							onComplete: function(twn:FlxTween)
@@ -2238,7 +2249,7 @@ class PlayState extends MusicBeatState
 								countdownGo.destroy();
 							}
 						});
-						FlxG.sound.play(Paths.sound('introGo' + introSoundsSuffix), 0.6);
+						FlxG.sound.play(Paths.sound(sonidoCuenta('Go')), 0.6);
 					case 4:
 				}
 
@@ -2259,6 +2270,10 @@ class PlayState extends MusicBeatState
 			}, 5);
 		}
 	}
+
+	/** Los escenarios píxel conservan sus voces; el resto usa los golpes del mod. **/
+	inline function sonidoCuenta(paso:String):String
+		return introSoundsSuffix == '' ? 'red/cuenta' + paso : 'intro' + paso + introSoundsSuffix;
 
 	public function addBehindGF(obj:FlxObject)
 	{
@@ -2310,10 +2325,9 @@ class PlayState extends MusicBeatState
 
 	public function updateScore(miss:Bool = false)
 	{
-		scoreTxt.text = 'Score: ' + songScore
-		+ ' | Misses: ' + songMisses
-		+ ' | Rating: ' + ratingName
-		+ (ratingName != '?' ? ' (${Highscore.floorDecimal(ratingPercent * 100, 2)}%) - $ratingFC' : '');
+		scoreTxt.text = 'SCORE ' + songScore
+		+ '   |   MISSES ' + songMisses
+		+ '   |   ' + (ratingName != '?' ? '${Highscore.floorDecimal(ratingPercent * 100, 2)}%  ${ratingName.toUpperCase()}  $ratingFC' : 'RATING ?');
 
 		if(ClientPrefs.scoreZoom && !miss && !cpuControlled)
 		{
@@ -4135,7 +4149,7 @@ class PlayState extends MusicBeatState
 
 		var coolText:FlxText = new FlxText(0, 0, 0, placement, 32);
 		coolText.screenCenter();
-		coolText.x = FlxG.width * 0.35;
+		coolText.x = FlxG.width * (escenario != null ? 0.46 : 0.35); //en el centro, sin tapar a nadie
 		//
 
 		var rating:FlxSprite = new FlxSprite();
@@ -4221,6 +4235,10 @@ class PlayState extends MusicBeatState
 
 		comboSpr.updateHitbox();
 		rating.updateHitbox();
+		var ratingEscala:Float = rating.scale.x;
+		rating.scale.set(ratingEscala * 1.35, ratingEscala * 1.35);
+		FlxTween.tween(rating.scale, {x: ratingEscala, y: ratingEscala}, 0.16 / playbackRate, {ease: FlxEase.backOut});
+		redHud.combo(combo);
 
 		var seperatedScore:Array<Int> = [];
 
@@ -4533,6 +4551,7 @@ class PlayState extends MusicBeatState
 				note.destroy();
 			}
 		});
+		redHud.fallo();
 		combo = 0;
 		health -= daNote.missHealth * healthLoss;
 		
@@ -4582,6 +4601,7 @@ class PlayState extends MusicBeatState
 			{
 				gf.playAnim('sad');
 			}
+			redHud.fallo();
 			combo = 0;
 
 			if(!practiceMode) songScore -= 10;
@@ -4647,6 +4667,7 @@ class PlayState extends MusicBeatState
 			vocals.volume = 1;
 
 		if(escenario != null) escenario.nota(true, Std.int(Math.abs(note.noteData)), note.isSustainNote);
+		if(!note.isSustainNote) redHud.nota(opponentStrums.members[Std.int(Math.abs(note.noteData))], note.noteData, .6);
 
 		var time:Float = 0.15;
 		if(note.isSustainNote && !note.animation.curAnim.name.endsWith('end')) {
@@ -4711,6 +4732,7 @@ class PlayState extends MusicBeatState
 			}
 			health += note.hitHealth * healthGain;
 			if(escenario != null) escenario.nota(false, Std.int(Math.abs(note.noteData)), note.isSustainNote);
+			if(!note.isSustainNote) redHud.nota(playerStrums.members[Std.int(Math.abs(note.noteData))], note.noteData, 1);
 
 			if(!note.noAnimation) {
 				var animToPlay:String = singAnimations[Std.int(Math.abs(note.noteData))];
@@ -5050,6 +5072,7 @@ class PlayState extends MusicBeatState
 			notes.sort(FlxSort.byY, ClientPrefs.downScroll ? FlxSort.ASCENDING : FlxSort.DESCENDING);
 		}
 
+		redHud.beat();
 		iconP1.scale.set(1.2, 1.2);
 		iconP2.scale.set(1.2, 1.2);
 
