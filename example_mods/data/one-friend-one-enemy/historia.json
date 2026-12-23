@@ -1,0 +1,35 @@
+{
+ "antes": [
+  {
+   "q": "tails",
+   "t": "Tú no respiras. Llevo un rato mirándote y no respiras."
+  },
+  {
+   "q": "sonic",
+   "t": "Antes respiraba."
+  },
+  {
+   "q": "tails",
+   "t": "¿Dónde está él?"
+  },
+  {
+   "q": "sonic",
+   "t": "Aquí. En la segunda voz. Escucha bien.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "",
+   "t": "Tails huye. En la mano aprieta algo que se rompió al caer: una astilla roja, tibia, que late."
+  },
+  {
+   "q": "tails",
+   "t": "Late... al ritmo de la canción."
+  },
+  {
+   "q": "",
+   "t": "La astilla tira hacia el este. Hacia las ruinas bajo el eclipse."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "Tres días sin noticias. Al cuarto, algo azul corre entre los árboles."
+  },
+  {
+   "q": "tails",
+   "t": "¡Sonic! ¡Te he buscado por todas partes!"
+  },
+  {
+   "q": "sonic",
+   "t": "..."
+  },
+  {
+   "q": "tails",
+   "t": "¿Por qué no dices nada? Va, una canción. Como siempre."
+  },
+  {
+   "q": "sonic",
+   "t": "Como siempre."
+  }
+ ],
+ "despues": [
+  {
+   "q": "tails",
+   "t": "Oye... esa canción no la conocía."
+  },
+  {
+   "q": "sonic",
+   "t": "Claro que la conocías. La acabas de cantar."
+  },
+  {
+   "q": "",
+   "t": "Su sonrisa no se ha movido en toda la canción.",
+   "golpe": true
+  }
+ ]
+}

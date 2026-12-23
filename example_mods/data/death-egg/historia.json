@@ -1,0 +1,59 @@
+{
+ "antes": [
+  {
+   "q": "nucleo",
+   "t": "ASTILLA LOCALIZADA. RENDIMIENTO ESTIMADO: INFINITO."
+  },
+  {
+   "q": "tails",
+   "t": "¡Eso no es combustible! ¡Ahí dentro hay gente!"
+  },
+  {
+   "q": "nucleo",
+   "t": "CORRECTO. ARDEN MEJOR."
+  }
+ ],
+ "despues": [
+  {
+   "q": "nucleo",
+   "t": "ERROR. ERROR. HAY ALGUIEN CANTANDO DENTRO DE MÍ."
+  },
+  {
+   "q": "tails",
+   "t": "¡Suéltala! ¡Vas a romper el sello!"
+  },
+  {
+   "q": "",
+   "t": "Núcleo-0 no la suelta. A mil kilómetros, bajo el eclipse, el sello se abre.",
+   "golpe": true
+  }
+ ],
+ "voces": [
+  [
+   12,
+   "nucleo",
+   "INICIANDO EXTRACCIÓN DE VOZ",
+   3
+  ],
+  [
+   68,
+   "nucleo",
+   "TEMPERATURA: SÍ",
+   3
+  ],
+  [
+   104,
+   "tails",
+   "¡Aguantad ahí dentro!",
+   3
+  ],
+  [
+   128,
+   "nucleo",
+   "¿QUIÉN... CANTA...?",
+   4
+  ]
+ ],
+ "bpm": 200,
+ "desfase": 59
+}

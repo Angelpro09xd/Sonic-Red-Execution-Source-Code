@@ -64,6 +64,7 @@ import Conductor.Rating;
 #if !flash 
 import flixel.addons.display.FlxRuntimeShader;
 import santuario.SantuarioEclipse;
+import redui.Cronica;
 import openfl.filters.ShaderFilter;
 #end
 
@@ -1286,9 +1287,12 @@ class PlayState extends MusicBeatState
 		#end
 
 		var daSong:String = Paths.formatToSongPath(curSong);
+		cronica = Cronica.leer(curSong);
+		if (cronica != null && cronica.voces != null && cronica.voces.length > 0) add(new Voces(cronica, SONG.bpm, camOther));
 		if (isStoryMode && !seenCutscene)
 		{
-			switch (daSong)
+			if (cronica != null && cronica.antes != null) contar(cronica.antes, startCountdown);
+			else switch (daSong)
 			{
 				case "monster":
 					var whiteScreen:FlxSprite = new FlxSprite(0, 0).makeGraphic(Std.int(FlxG.width * 2), Std.int(FlxG.height * 2), FlxColor.WHITE);
@@ -1646,6 +1650,19 @@ class PlayState extends MusicBeatState
 		startAndEnd();
 		return;
 		#end
+	}
+
+	var cronica:Historia = null;
+	var epilogoVisto:Bool = false;
+
+	/** Abre una conversación de la historia y sigue con `luego` al terminar. **/
+	function contar(lineas:Array<Linea>, luego:Void->Void):Void
+	{
+		inCutscene = true;
+		add(new Cronica(lineas, camOther, function() {
+			inCutscene = false;
+			luego();
+		}));
 	}
 
 	function startAndEnd()
@@ -3395,6 +3412,7 @@ class PlayState extends MusicBeatState
 			if(ret != FunkinLua.Function_Stop) {
 				boyfriend.stunned = true;
 				deathCounter++;
+				Cronica.anotarCaida();
 
 				paused = true;
 
@@ -3948,6 +3966,13 @@ class PlayState extends MusicBeatState
 		camZooming = false;
 		inCutscene = false;
 		updateTime = false;
+
+		if (isStoryMode && !chartingMode && !epilogoVisto && cronica != null && cronica.despues != null)
+		{
+			epilogoVisto = true;
+			contar(cronica.despues, endSong);
+			return;
+		}
 
 		deathCounter = 0;
 		seenCutscene = false;

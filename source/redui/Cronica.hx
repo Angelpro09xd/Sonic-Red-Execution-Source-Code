@@ -1,0 +1,248 @@
+package redui;
+
+import flixel.FlxCamera;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.group.FlxGroup;
+import flixel.math.FlxMath;
+import flixel.text.FlxText;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxColor;
+
+typedef Linea = {q:String, t:String, ?t0:String, ?golpe:Bool}
+typedef Historia = {?antes:Array<Linea>, ?despues:Array<Linea>, ?voces:Array<Array<Dynamic>>, ?bpm:Float, ?desfase:Float}
+
+/**
+ * La historia del mod. Cada canción la cuenta en `data/<cancion>/historia.json`:
+ * `antes` y `despues` son conversaciones del modo historia; `voces`, frases durante la canción
+ * ([compás, quién, texto, compases que dura]).
+ * ACEPTAR avanza, ATRÁS salta la escena.
+ */
+class Cronica extends FlxGroup
+{
+	/** Nombre en pantalla, icono y color de cada voz. **/
+	static var REPARTO:Map<String, Array<Dynamic>> = [
+		'tails' => ['TAILS', 'tails', 0xFFFFC83A],
+		'sonic' => ['SONIC', 'sonic', 0xFF4F7DFF],
+		'guardian' => ['EL GUARDIÁN', 'guardian', 0xFF35BED6],
+		'carmesi' => ['EL GUARDIÁN CARMESÍ', 'guardian-carmesi', 0xFFFF4A3C],
+		'nucleo' => ['NÚCLEO-0', 'nucleo', 0xFFFF9A2E],
+		'nerea' => ['NEREA', 'nerea', 0xFF4FE3C0],
+		'trece' => ['TRECE', 'trece', 0xFFE8C15A],
+		'eco' => ['ECO', 'eco', 0xFFFF3B6B],
+		'' => ['', '', 0xFFF1E6DA]
+	];
+
+	public static function leer(cancion:String):Historia
+	{
+		#if sys
+		var ruta:String = 'data/' + Paths.formatToSongPath(cancion) + '/historia.json';
+		for (r in [#if MODS_ALLOWED Paths.modFolders(ruta), #end Paths.getPreloadPath(ruta)])
+			if (sys.FileSystem.exists(r)) {
+				try { return haxe.Json.parse(sys.io.File.getContent(r)); }
+				catch (e:Dynamic) { trace('historia.json no válido: ' + e); }
+			}
+		#end
+		return null;
+	}
+
+	/** Derrotas de toda la partida guardada: hay quien las recuerda. **/
+	public static function caidas():Int
+		return FlxG.save.data.caidas == null ? 0 : FlxG.save.data.caidas;
+
+	public static function anotarCaida():Void
+	{
+		FlxG.save.data.caidas = caidas() + 1;
+		FlxG.save.flush();
+	}
+
+	var lineas:Array<Linea>;
+	var alAcabar:Void->Void;
+	var i:Int = -1;
+	var letras:Float = 0;
+	var texto:String = '';
+	var cerrando:Bool = false;
+	var tiempo:Float = 0;
+	var temblor:Float = 0;
+
+	var velo:FlxSprite;
+	var caja:FlxSprite;
+	var filo:FlxSprite;
+	var retrato:FlxSprite;
+	var nombre:FlxText;
+	var cuerpo:FlxText;
+	var ayuda:FlxText;
+	var quien:String = null;
+	var izquierda:Bool = true;
+
+	public function new(lineas:Array<Linea>, cam:FlxCamera, alAcabar:Void->Void)
+	{
+		super();
+		this.lineas = lineas;
+		this.alAcabar = alAcabar;
+		velo = panel(0, 0, FlxG.width, FlxG.height, RedUI.INK);
+		caja = panel(0, 500, FlxG.width, 220, 0xFF12040A);
+		filo = panel(0, 497, FlxG.width, 3, FlxColor.WHITE);
+		velo.alpha = caja.alpha = filo.alpha = 0;
+		filo.origin.x = 0;
+		filo.scale.x = 0;
+		retrato = new FlxSprite();
+		retrato.visible = false;
+		add(retrato);
+		nombre = RedUI.text(0, 514, '', 34);
+		cuerpo = RedUI.text(0, 562, '', 32, false);
+		ayuda = RedUI.text(0, 690, 'ENTER  SEGUIR      ESC  SALTAR', 18, false);
+		ayuda.x = FlxG.width - ayuda.width - 26;
+		ayuda.alpha = .55;
+		for (t in [nombre, cuerpo, ayuda]) add(t);
+		for (m in members) m.cameras = [cam];
+		FlxTween.tween(velo, {alpha: .74}, .5);
+		FlxTween.tween(caja, {alpha: .93}, .4);
+		FlxTween.tween(filo, {alpha: 1, 'scale.x': 1}, .7, {ease: FlxEase.quartOut});
+		siguiente();
+	}
+
+	function panel(x:Float, y:Float, w:Int, h:Int, c:FlxColor):FlxSprite
+	{
+		var s = new FlxSprite(x, y).makeGraphic(w, h, c);
+		s.scrollFactor.set();
+		add(s);
+		return s;
+	}
+
+	function siguiente():Void
+	{
+		i++;
+		if (i >= lineas.length) { cerrar(); return; }
+		var l = lineas[i];
+		var q:Array<Dynamic> = REPARTO.exists(l.q) ? REPARTO.get(l.q) : REPARTO.get('');
+		texto = caidas() == 0 && l.t0 != null ? l.t0 : l.t;
+		texto = StringTools.replace(texto, '{caidas}', Std.string(caidas()));
+		letras = 0;
+		cuerpo.text = '';
+		var color:FlxColor = q[2];
+		nombre.text = q[0];
+		nombre.color = color;
+		filo.color = color;
+		var hay:Bool = q[1] != '';
+		izquierda = l.q == 'tails';
+		if (l.q != quien) {
+			quien = l.q;
+			retrato.visible = hay;
+			if (hay) {
+				var g = Paths.image('icons/icon-' + q[1]);
+				if (g == null) retrato.visible = false;
+				else {
+					retrato.loadGraphic(g, true, Std.int(g.width / 2), g.height);
+					retrato.animation.add('a', [0], 0, false);
+					retrato.animation.play('a');
+					retrato.antialiasing = ClientPrefs.globalAntialiasing;
+					retrato.scale.set(2, 2);
+					retrato.updateHitbox();
+					retrato.scrollFactor.set();
+					retrato.flipX = izquierda;
+					retrato.y = 500 - retrato.height + 34;
+					var fin:Float = izquierda ? 40 : FlxG.width - retrato.width - 40;
+					retrato.x = fin + (izquierda ? -160 : 160);
+					retrato.alpha = 0;
+					FlxTween.cancelTweensOf(retrato);
+					FlxTween.tween(retrato, {x: fin, alpha: 1}, .4, {ease: FlxEase.quartOut});
+				}
+			}
+		}
+		// el narrador va centrado y sin retrato
+		nombre.fieldWidth = cuerpo.fieldWidth = 1120;
+		nombre.x = cuerpo.x = 80;
+		nombre.alignment = !hay ? CENTER : izquierda ? LEFT : RIGHT;
+		cuerpo.alignment = nombre.alignment;
+		if (l.golpe == true) { temblor = 1; FlxG.sound.play(Paths.sound('red/latido'), .9); }
+	}
+
+	function cerrar():Void
+	{
+		if (cerrando) return;
+		cerrando = true;
+		for (m in members) {
+			var s:FlxSprite = cast m;
+			FlxTween.cancelTweensOf(s);
+			FlxTween.tween(s, {alpha: 0}, .35);
+		}
+		// un poco después, para que la misma pulsación no abra el menú de pausa
+		new flixel.util.FlxTimer().start(.4, function(_) {
+			kill();
+			if (alAcabar != null) alAcabar();
+		});
+	}
+
+	override function update(dt:Float):Void
+	{
+		super.update(dt);
+		if (cerrando) return;
+		tiempo += dt;
+		temblor *= Math.exp(-dt * 5);
+		retrato.offset.y = Math.sin(tiempo * 2.2) * 5 - (retrato.height - retrato.frameHeight) * .5;
+		cuerpo.offset.set(FlxG.random.float(-6, 6) * temblor, FlxG.random.float(-5, 5) * temblor);
+		var antes:Int = Std.int(letras);
+		letras = Math.min(texto.length, letras + dt * 46);
+		var n:Int = Std.int(letras);
+		if (n != antes) {
+			cuerpo.text = texto.substr(0, n);
+			if (n % 3 == 0) FlxG.sound.play(Paths.sound('dialogue'), .28);
+		}
+		ayuda.alpha = n >= texto.length ? .55 + .35 * Math.sin(tiempo * 5) : .3;
+
+		var c = PlayerSettings.player1.controls;
+		if (c.BACK) cerrar();
+		else if (c.ACCEPT) {
+			if (n < texto.length) { letras = texto.length; cuerpo.text = texto; }
+			else siguiente();
+		}
+	}
+}
+
+/** Frases que los personajes sueltan durante la canción. **/
+class Voces extends FlxGroup
+{
+	var frases:Array<Array<Dynamic>>;
+	var compas:Float;
+	var desfase:Float;
+	var fondo:FlxSprite;
+	var txt:FlxText;
+	var actual:Int = -1;
+
+	public function new(h:Historia, bpm:Float, cam:FlxCamera)
+	{
+		super();
+		frases = h.voces;
+		compas = 240000 / (h.bpm != null ? h.bpm : bpm);
+		desfase = h.desfase != null ? h.desfase : 0;
+		fondo = new FlxSprite(0, 540).makeGraphic(1, 46, RedUI.INK);
+		txt = RedUI.text(0, 543, '', 30, false);
+		txt.setBorderStyle(OUTLINE, 0xE0070204, 2);
+		for (s in [fondo, cast(txt, FlxSprite)]) { s.scrollFactor.set(); s.cameras = [cam]; s.alpha = 0; add(s); }
+	}
+
+	override function update(dt:Float):Void
+	{
+		super.update(dt);
+		var b:Float = (Conductor.songPosition - desfase) / compas;
+		var toca:Int = -1;
+		for (i in 0...frases.length) if (b >= frases[i][0] && b < frases[i][0] + frases[i][3]) toca = i;
+		if (toca != actual && toca >= 0) {
+			var q = @:privateAccess Cronica.REPARTO.get(frases[toca][1]);
+			txt.text = frases[toca][2];
+			txt.color = q == null ? RedUI.BONE : q[2];
+			txt.screenCenter(X);
+			fondo.setGraphicSize(Std.int(txt.width) + 44, 46);
+			fondo.updateHitbox();
+			fondo.screenCenter(X);
+			txt.y = 553;
+		}
+		actual = toca;
+		var k = RedUI.ease(dt, 11);
+		txt.alpha += ((toca >= 0 ? 1 : 0) - txt.alpha) * k;
+		fondo.alpha += ((toca >= 0 ? .62 : 0) - fondo.alpha) * k;
+		txt.y += (543 - txt.y) * k;
+	}
+}

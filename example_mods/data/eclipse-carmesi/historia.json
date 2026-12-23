@@ -1,0 +1,68 @@
+{
+ "antes": [
+  {
+   "q": "tails",
+   "t": "¡Guardián! ¡He traído la astilla, todavía podemos...!"
+  },
+  {
+   "q": "carmesi",
+   "t": "LLEGAS TARDE, PEQUEÑO. YA ME SÉ LA LETRA."
+  },
+  {
+   "q": "tails",
+   "t": "No la termines. ¡Por favor, no la termines!"
+  },
+  {
+   "q": "carmesi",
+   "t": "PUES HAZME CALLAR.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "guardian",
+   "t": "...SILENCIO. HACÍA MIL AÑOS QUE NO LO OÍA."
+  },
+  {
+   "q": "tails",
+   "t": "Te tengo. Ya está. Se acabó."
+  },
+  {
+   "q": "guardian",
+   "t": "NO. EL SELLO SE PARTIÓ EN TRES. UNA VOZ SE HUNDIÓ. OTRA SE DETUVO. Y LA TERCERA..."
+  },
+  {
+   "q": "guardian",
+   "t": "LA TERCERA LLEVA TODO ESTE TIEMPO MIRÁNDOTE.",
+   "golpe": true
+  }
+ ],
+ "voces": [
+  [
+   16,
+   "carmesi",
+   "MÍRAME CUANDO CANTES",
+   3
+  ],
+  [
+   56,
+   "guardian",
+   "PEQUEÑO... AÚN ESTOY AQUÍ",
+   4
+  ],
+  [
+   64,
+   "carmesi",
+   "NO LE ESCUCHES",
+   3
+  ],
+  [
+   96,
+   "tails",
+   "¡Sé que me oyes!",
+   4
+  ]
+ ],
+ "bpm": 180,
+ "desfase": 50
+}

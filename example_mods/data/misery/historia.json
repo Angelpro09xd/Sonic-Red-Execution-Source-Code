@@ -1,0 +1,27 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "La astilla deja de latir. Ya no hace falta: él ha venido solo."
+  },
+  {
+   "q": "sonic",
+   "t": "Tails. Me quedan pocas palabras. Las guardo para ti."
+  },
+  {
+   "q": "sonic",
+   "t": "No me dejes terminar.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "",
+   "t": "Durante un segundo, la sonrisa se cae y debajo hay alguien cansado."
+  },
+  {
+   "q": "sonic",
+   "t": "Las tres voces... la mía está en la última."
+  }
+ ]
+}
