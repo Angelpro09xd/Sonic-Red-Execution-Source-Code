@@ -66,6 +66,18 @@ import flixel.addons.display.FlxRuntimeShader;
 import santuario.SantuarioEclipse;
 import redui.Cronica;
 import terror.Terror;
+import redui.Cine;
+import redui.Versos;
+import terror.Terror;
+import redui.Cine;
+import redui.Versos;
+import terror.Terror;
+import redui.Cine;
+import redui.Versos;
+import terror.Terror;
+import redui.Cine;
+import redui.Versos;
+import terror.Terror;
 import openfl.filters.ShaderFilter;
 #end
 
@@ -1298,9 +1310,15 @@ class PlayState extends MusicBeatState
 		}
 		cronica = Cronica.leer(curSong);
 		if (cronica != null && cronica.voces != null && cronica.voces.length > 0) add(new Voces(cronica, SONG.bpm, camOther));
+		var libreto = Versos.leer(curSong);
+		if (libreto != null && ClientPrefs.karaoke) add(new Versos(libreto, camOther));
 		if ((isStoryMode || (cronica != null && cronica.libre && !cpuControlled)) && !seenCutscene)
 		{
-			if (cronica != null && cronica.antes != null) contar(cronica.antes, startCountdown);
+			var cine = isStoryMode ? Cine.leer(curSong) : null;
+			// en automático no hay quien pase los diálogos: solo se ve la cinemática
+			var hablar = cronica != null && cronica.antes != null && !cpuControlled ? function() contar(cronica.antes, startCountdown) : startCountdown;
+			if (cine != null && cine.antes != null) proyectar(cine.antes, hablar);
+			else if (cronica != null && cronica.antes != null) contar(cronica.antes, startCountdown);
 			else switch (daSong)
 			{
 				case "monster":
@@ -1669,6 +1687,16 @@ class PlayState extends MusicBeatState
 	{
 		inCutscene = true;
 		add(new Cronica(lineas, camOther, function() {
+			inCutscene = false;
+			luego();
+		}));
+	}
+
+	/** Pone una cinemática y sigue con `luego` al terminar. **/
+	function proyectar(p:Pelicula, luego:Void->Void):Void
+	{
+		inCutscene = true;
+		add(new Cine(p, function() {
 			inCutscene = false;
 			luego();
 		}));
@@ -3979,7 +4007,10 @@ class PlayState extends MusicBeatState
 		if (cronica != null && (isStoryMode || (cronica.libre && !cpuControlled)) && !chartingMode && !epilogoVisto && cronica.despues != null)
 		{
 			epilogoVisto = true;
-			contar(cronica.despues, endSong);
+			var cine = isStoryMode ? Cine.leer(curSong) : null;
+			var hablar = cpuControlled ? endSong : function() contar(cronica.despues, endSong);
+			if (cine != null && cine.despues != null) proyectar(cine.despues, hablar);
+			else contar(cronica.despues, endSong);
 			return;
 		}
 

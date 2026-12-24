@@ -57,10 +57,10 @@ class VisualsUISubState extends BaseOptionsMenu
 		addOption(option);
 
 		var option:Option = new Option('Sung Lyrics',
-			"If checked, shows the words on screen while an enemy sings its story.",
-			'letras',
+			"If checked, the words light up on screen as they are sung.",
+			'karaoke',
 			'bool',
-			false);
+			true);
 		addOption(option);
 
 		var option:Option = new Option('Flashing Lights',

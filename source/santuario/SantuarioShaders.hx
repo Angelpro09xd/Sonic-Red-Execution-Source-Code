@@ -533,3 +533,312 @@ class EspejoShader extends FlxShader
 		}')
 	public function new() { super(); }
 }
+
+/** Orfanato: noche de lluvia, una luna que respira y caras dormidas en las nubes. **/
+class OrfanatoShader extends FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform float uTime;
+		uniform float uBeat;
+		uniform float uCorona;
+		uniform float uAurora;
+		uniform float uStars;
+		uniform float uWarp;
+		uniform float uReveal;
+		uniform float uNight;
+		uniform vec3 uTop;
+		uniform vec3 uHorizon;
+		uniform vec3 uNebula;
+		uniform vec3 uLight;
+
+		float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+		float noise(vec2 p) {
+			vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+			return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+		}
+		float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return v; }
+
+		float cara(vec2 q, float ab) {
+			float o = smoothstep(0.030, 0.018, length((q - vec2(-0.075, -0.03)) * vec2(0.8, 1.6))) + smoothstep(0.030, 0.018, length((q - vec2(0.075, -0.03)) * vec2(0.8, 1.6)));
+			return o + smoothstep(0.05, 0.03, length((q - vec2(0.0, 0.10)) * vec2(1.3, 1.0 / (0.25 + ab))));
+		}
+		void main() {
+			vec2 uv = openfl_TextureCoordv;
+			vec2 p = (uv - 0.5) * vec2(1.7778, 1.0);
+			vec2 e = p - vec2(0.0, -0.17); float d = length(e); float an = atan(e.y, e.x);
+			vec3 col = mix(uTop, uHorizon, smoothstep(-0.5, 0.5, p.y));
+
+			float res = 0.5 + 0.5 * sin(uTime * 0.9);
+			float n = fbm(p * 2.0 + vec2(uTime * 0.03, 0.0) + fbm(p * 3.0 - uTime * 0.02) * 0.6);
+			col += uNebula * smoothstep(0.3, 0.8, n) * 0.9;
+			// luna-cara: abre los ojos cuando se revela
+			float R = 0.17 + 0.008 * res + 0.01 * uBeat;
+			vec3 luna = mix(uLight, vec3(1.0), 0.55) * (0.70 + 0.35 * fbm(e * 10.0));
+			luna = mix(luna, uTop * 0.4, clamp(cara(e, uReveal + 0.4 * uBeat), 0.0, 1.0) * (0.35 + 0.65 * uReveal));
+			col = mix(col, luna, smoothstep(R + 0.004, R - 0.004, d) * min(uCorona, 1.0));
+			col += uLight * exp(-max(d - R, 0.0) * 7.5) * uCorona * (0.35 + 0.35 * res + 0.3 * uBeat);
+			// un movil de cuna gigante gira delante
+			for (int i = 0; i < 6; i++) {
+				float a = float(i) * 1.0472 + uTime * (0.22 + uWarp * 1.4); vec2 c = vec2(cos(a) * 0.52, -0.30 + sin(a) * 0.05); float z = 0.75 + 0.25 * sin(a);
+				float h = smoothstep(0.0022, 0.0008, abs(p.x - c.x)) * step(p.y, c.y + 0.15 * z) * step(c.y, p.y);
+				vec2 q = p - c - vec2(0.0, 0.18 * z); float es = smoothstep(0.036 * z, 0.032 * z, length(q)) * step(0.030 * z, length(q - vec2(0.018 * z, -0.006)));
+				col = mix(col, uTop * 0.25 + uLight * 0.25 * z, max(h, es) * uAurora);
+			}
+			// nubes que son caras dormidas
+			for (int i = 0; i < 4; i++) { float f = float(i); vec2 c = vec2(mod(f * 0.83 + uTime * 0.012, 2.4) - 1.2, 0.02 + 0.10 * sin(f * 2.3)); float en = smoothstep(0.24, 0.05, length((p - c) * vec2(0.85, 1.0))); col = mix(col, uNebula * 1.3 + uLight * 0.06, en * 0.35 * uAurora); col = mix(col, uTop * 0.3, clamp(cara((p - c) * 0.95, 0.3 + 0.7 * uWarp), 0.0, 1.0) * 0.55 * uAurora); }
+			// lluvia
+			for (int i = 0; i < 3; i++) { float f = float(i); vec2 g = vec2(p.x + p.y * 0.12, p.y) * vec2(38.0 + f * 22.0, 3.2); g.y -= uTime * (5.0 + f * 1.6); vec2 id = floor(g); vec2 q = fract(g) - vec2(hash(id), 0.5); col += uLight * smoothstep(0.06, 0.0, abs(q.x)) * smoothstep(0.5, 0.0, abs(q.y)) * step(0.62, hash(id + 5.0)) * 0.16 * uStars; }
+			col *= uNight; col += (hash(uv * 913.0 + fract(uTime)) - 0.5) / 160.0;
+			gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+		}')
+	public function new() { super(); }
+}
+
+/** Teatro: focos que barren el humo y un patio de butacas infinito que parpadea. **/
+class TeatroShader extends FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform float uTime;
+		uniform float uBeat;
+		uniform float uCorona;
+		uniform float uAurora;
+		uniform float uStars;
+		uniform float uWarp;
+		uniform float uReveal;
+		uniform float uNight;
+		uniform vec3 uTop;
+		uniform vec3 uHorizon;
+		uniform vec3 uNebula;
+		uniform vec3 uLight;
+
+		float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+		float noise(vec2 p) {
+			vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+			return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+		}
+		float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return v; }
+
+		void main() {
+			vec2 uv = openfl_TextureCoordv;
+			vec2 p = (uv - 0.5) * vec2(1.7778, 1.0);
+			vec2 e = p - vec2(0.0, -0.17); float d = length(e); float an = atan(e.y, e.x);
+			vec3 col = mix(uTop, uHorizon, smoothstep(-0.5, 0.5, p.y));
+
+			float hu = fbm(p * 2.4 + vec2(uTime * 0.06, -uTime * 0.03));
+			col += uNebula * pow(hu, 2.0) * 0.8;
+			// lampara de araña: anillos de velas
+			for (int k = 0; k < 3; k++) { float f = float(k); float r = 0.30 - f * 0.085; float y = -0.30 + f * 0.055;
+				for (int i = 0; i < 12; i++) { float a = float(i) * 0.5236 + uTime * 0.10 * (1.0 - f * 0.4) * (1.0 + uWarp * 5.0); vec2 c = vec2(cos(a) * r, y + sin(a) * r * 0.16); float q = length((p - c) * vec2(1.0, 0.55)); col += uLight * (0.00042 / (q * q + 0.0006)) * uCorona * (0.6 + 0.25 * noise(vec2(uTime * 7.0, float(i) + f * 9.0)) + 0.6 * uBeat); }
+				float el = abs(length(vec2(p.x, (p.y - y) / 0.16)) - r); col = mix(col, uTop * 0.3 + uLight * 0.16, smoothstep(0.007, 0.002, el)); }
+			// focos
+			for (int i = 0; i < 4; i++) { float f = float(i); vec2 o = vec2(-0.95 + f * 0.633, -0.62); float a = (sin(uTime * (0.35 + f * 0.09) * (1.0 + uWarp * 2.0) + f * 1.9) * 0.55 - o.x * 0.45); vec2 q = p - o; float g = atan(q.x, q.y) - a; float cono = smoothstep(0.11, 0.02, abs(g)); col += mix(uLight, vec3(1.0, 0.2, 0.15), uReveal * step(0.5, fract(f * 0.5))) * cono * (0.30 + 0.5 * hu) * uAurora * exp(-length(q) * 0.9) * (0.75 + 0.5 * uBeat); }
+			// ojos en la oscuridad
+			vec2 g = p * vec2(15.0, 24.0); g.x += step(1.0, mod(floor(g.y), 2.0)) * 0.5; vec2 id = floor(g); vec2 q = fract(g) - 0.5; float h = hash(id);
+			float ab = smoothstep(0.10, 0.3, abs(sin(uTime * (0.3 + h * 0.6) + h * 60.0))); q.x = abs(q.x) - 0.17; float ojo = smoothstep(0.075, 0.03, length(q * vec2(1.0, 0.75 / (ab + 0.05))));
+			col += mix(vec3(1.0, 0.85, 0.55), vec3(1.0, 0.08, 0.05), max(uReveal, uBeat * 0.4)) * ojo * step(0.38, h) * uStars * smoothstep(-0.32, 0.05, p.y) * 0.75;
+			col *= uNight; col += (hash(uv * 913.0 + fract(uTime)) - 0.5) / 160.0;
+			gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+		}')
+	public function new() { super(); }
+}
+
+/** Trigal: un sol podrido que no termina de ponerse y miles de cuervos girando alrededor. **/
+class TrigalShader extends FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform float uTime;
+		uniform float uBeat;
+		uniform float uCorona;
+		uniform float uAurora;
+		uniform float uStars;
+		uniform float uWarp;
+		uniform float uReveal;
+		uniform float uNight;
+		uniform vec3 uTop;
+		uniform vec3 uHorizon;
+		uniform vec3 uNebula;
+		uniform vec3 uLight;
+
+		float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+		float noise(vec2 p) {
+			vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+			return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+		}
+		float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return v; }
+
+		void main() {
+			vec2 uv = openfl_TextureCoordv;
+			vec2 p = (uv - 0.5) * vec2(1.7778, 1.0);
+			vec2 e = p - vec2(0.0, -0.17); float d = length(e); float an = atan(e.y, e.x);
+			vec3 col = mix(uTop, uHorizon, smoothstep(-0.5, 0.5, p.y));
+
+			vec2 w = vec2(p.x * 1.2 + uTime * 0.05, p.y * 4.5); float n = fbm(w + fbm(w * 0.7 + uTime * 0.03) * 1.4);
+			col = mix(col, uNebula, smoothstep(0.35, 0.75, n) * 0.85); col += uLight * pow(smoothstep(0.45, 0.85, n), 2.0) * 0.30 * smoothstep(0.7, 0.0, d);
+			float R = 0.20 + 0.014 * uBeat; vec2 m = e; m.x += (noise(vec2(e.y * 26.0 - uTime * 2.0, 1.0)) - 0.5) * 0.030 * smoothstep(-0.05, 0.2, e.y);
+			float dm = length(m); vec3 sol = mix(uLight, vec3(1.0, 0.88, 0.55), smoothstep(0.2, 0.0, dm)) * (0.85 + 0.35 * noise(m * 24.0 + uTime * 0.3));
+			float mancha = smoothstep(0.50, 0.62, fbm(m * 9.0 + vec2(0.0, uTime * 0.05))); sol = mix(sol, uTop * 0.5, mancha * (0.35 + 0.6 * uReveal));
+			col = mix(col, sol, smoothstep(R + 0.004, R - 0.004, dm) * min(uCorona, 1.0)); col += uLight * exp(-max(dm - R, 0.0) * 6.0) * uCorona * (0.42 + 0.4 * uBeat);
+			// gotas de sol que caen
+			for (int i = 0; i < 5; i++) { float f = float(i); float x = -0.14 + f * 0.07; float y = fract(uTime * 0.12 + f * 0.37); float g = smoothstep(0.010, 0.004, abs(m.x - x)) * step(sqrt(max(0.0, R * R - x * x)) - 0.02, m.y) * step(m.y, 0.12 + 0.34 * y); col = mix(col, uLight * 0.9, g * 0.8 * uAurora); }
+			// remolino de cuervos
+			for (int k = 0; k < 4; k++) { float f = float(k); float r0 = d * (5.0 + f * 2.0) ; float an2 = an + uTime * (0.30 - f * 0.05) * (1.0 + uWarp * 2.5) + d * 2.2; vec2 g = vec2(an2 * (5.0 + f * 3.0) / 3.14159 * 3.0, r0 * 2.0); vec2 id = floor(g); vec2 q = fract(g) - 0.5 - (vec2(hash(id), hash(id + 9.0)) - 0.5) * 0.4;
+				float al = 0.10 + 0.16 * abs(sin(uTime * 9.0 + hash(id) * 40.0)); float ave = smoothstep(0.075, 0.03, abs(q.y + abs(q.x) * al * 3.0 - 0.05)) * step(abs(q.x), 0.30); col = mix(col, vec3(0.03, 0.01, 0.01), ave * step(0.55 - 0.25 * uWarp, hash(id + 3.0)) * uStars * smoothstep(0.16, 0.30, d)); }
+			col *= uNight; col += (hash(uv * 913.0 + fract(uTime)) - 0.5) / 160.0;
+			gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+		}')
+	public function new() { super(); }
+}
+
+/** Canal muerto: la señal sale de una antena gigante y la nieve dibuja una cara. **/
+class CanalShader extends FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform float uTime;
+		uniform float uBeat;
+		uniform float uCorona;
+		uniform float uAurora;
+		uniform float uStars;
+		uniform float uWarp;
+		uniform float uReveal;
+		uniform float uNight;
+		uniform vec3 uTop;
+		uniform vec3 uHorizon;
+		uniform vec3 uNebula;
+		uniform vec3 uLight;
+
+		float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+		float noise(vec2 p) {
+			vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+			return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+		}
+		float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return v; }
+
+		void main() {
+			vec2 uv = openfl_TextureCoordv;
+			vec2 p = (uv - 0.5) * vec2(1.7778, 1.0);
+			vec2 e = p - vec2(0.0, -0.17); float d = length(e); float an = atan(e.y, e.x);
+			vec3 col = mix(uTop, uHorizon, smoothstep(-0.5, 0.5, p.y));
+
+			float li = floor(p.y * 130.0); float gl = step(0.93 - 0.20 * uWarp, hash(vec2(li * 0.13, floor(uTime * 9.0)))); vec2 q = p; q.x += (hash(vec2(li, floor(uTime * 18.0))) - 0.5) * 0.10 * gl * uAurora;
+			// barras de ajuste desvaidas
+			float b = floor((q.x + 0.889) / 1.778 * 7.0); vec3 bar = vec3(step(0.5, mod(b, 2.0) + step(b, 1.0)), step(b, 3.0), step(0.5, mod(b + 1.0, 2.0))); col = mix(col, bar * uLight * 0.45, uReveal * 0.55 * smoothstep(0.15, -0.35, p.y));
+			// ondas de emision
+			vec2 c = q - vec2(0.0, -0.17); float dc = length(c); float on = pow(0.5 + 0.5 * sin(dc * 60.0 - uTime * 6.0 * (1.0 + uWarp)), 9.0); col += uLight * on * exp(-dc * 2.6) * uCorona * (0.35 + 0.6 * uBeat);
+			// tubo: cara hecha de nieve
+			float gr = hash(floor(q * 210.0) + floor(uTime * 24.0)); float R = 0.23; vec2 v = abs(c) / vec2(1.25, 1.0); float caja = max(v.x, v.y); float dentro = smoothstep(R, R - 0.006, caja);
+			float ca = smoothstep(0.045, 0.035, length((c - vec2(-0.10, -0.06)) * vec2(1.0, 0.8))) + smoothstep(0.045, 0.035, length((c - vec2(0.10, -0.06)) * vec2(1.0, 0.8)));
+			float bo = 0.018 + 0.055 * uBeat + 0.03 * sin(uTime * 7.0) * uWarp; ca += smoothstep(1.05, 0.95, length((c - vec2(0.0, 0.10)) / vec2(0.15, bo)));
+			vec3 tv = uLight * (0.25 + 0.85 * gr) * (0.72 + 0.28 * sin(p.y * 700.0)); tv = mix(tv, vec3(0.0, 0.01, 0.02), clamp(ca, 0.0, 1.0) * (0.35 + 0.6 * max(uReveal, uBeat))); float ba = smoothstep(0.05, 0.0, abs(fract(c.y * 1.6 + uTime * 0.25) - 0.5)); tv += uLight * ba * 0.4;
+			col = mix(col, tv * (0.5 + 0.5 * min(uCorona, 1.2)), dentro); col = mix(col, uTop * 0.2, smoothstep(R + 0.016, R + 0.012, caja) * (1.0 - dentro)); col += uLight * exp(-max(caja - R, 0.0) * 9.0) * 0.45 * uCorona * (1.0 - dentro);
+			// lluvia de datos
+			vec2 g = p * vec2(46.0, 26.0); g.y -= uTime * (2.0 + 5.0 * hash(vec2(floor(g.x), 1.0))) * (0.5 + uWarp); vec2 id = floor(g); vec2 k = fract(g); col += uLight * step(0.80, hash(id)) * step(0.45, hash(floor(k * vec2(3.0, 4.0)) + id)) * uStars * 0.22 * (1.0 - dentro);
+			col *= uNight; col += (hash(uv * 913.0 + fract(uTime)) - 0.5) / 160.0;
+			gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+		}')
+	public function new() { super(); }
+}
+
+/** Osario: una cúpula de costillas sobre un pozo de almas que suben gritando. **/
+class OsarioShader extends FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform float uTime;
+		uniform float uBeat;
+		uniform float uCorona;
+		uniform float uAurora;
+		uniform float uStars;
+		uniform float uWarp;
+		uniform float uReveal;
+		uniform float uNight;
+		uniform vec3 uTop;
+		uniform vec3 uHorizon;
+		uniform vec3 uNebula;
+		uniform vec3 uLight;
+
+		float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+		float noise(vec2 p) {
+			vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+			return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+		}
+		float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return v; }
+
+		void main() {
+			vec2 uv = openfl_TextureCoordv;
+			vec2 p = (uv - 0.5) * vec2(1.7778, 1.0);
+			vec2 e = p - vec2(0.0, -0.17); float d = length(e); float an = atan(e.y, e.x);
+			vec3 col = mix(uTop, uHorizon, smoothstep(-0.5, 0.5, p.y));
+
+			float r = max(d, 0.02); float tu = 0.32 / r; float hu = fbm(vec2(an * 1.6 + tu * 0.5, tu * 1.3 - uTime * 0.35));
+			col = mix(col, uNebula, smoothstep(0.35, 0.8, hu) * 0.8);
+			// costillas de la cupula
+			float s = fract(an / 6.28318 * 16.0 + 0.06 * sin(tu * 3.0) + 0.5) - 0.5; float gro = 0.11 + 0.05 * sin(tu * 5.0); float co = smoothstep(gro, gro - 0.05, abs(s)) * smoothstep(0.17, 0.26, d); float vol = 0.35 + 0.65 * smoothstep(gro, -gro * 0.4, s);
+			col = mix(col, mix(uHorizon, uLight, 0.35) * vol * (0.45 + 0.35 * uBeat * uAurora), co * 0.85);
+			float an2 = smoothstep(0.06, 0.02, abs(fract(tu * 1.4) - 0.5)) * smoothstep(0.17, 0.3, d); col = mix(col, uTop * 0.35, an2 * 0.6);
+			// pozo de luz
+			float R = 0.15 + 0.012 * uBeat; col += uLight * exp(-max(d - R, 0.0) * 6.5) * uCorona * (0.55 + 0.5 * uBeat); float f1 = fbm(vec2(an * 3.0, d * 14.0 - uTime * 1.6)); col = mix(col, mix(uLight, vec3(1.0, 0.95, 0.8), f1) * (0.7 + 0.6 * f1), smoothstep(R, R - 0.03, d) * min(uCorona, 1.0));
+			// al revelarse, el pozo es una boca
+			float di = smoothstep(0.0, 0.03, d - R * 0.55 - 0.045 * abs(sin(an * 9.0))) * smoothstep(R, R - 0.006, d); col = mix(col, vec3(0.02, 0.0, 0.0), smoothstep(R * 0.8, R * 0.5, d) * uReveal); col = mix(col, vec3(1.0, 0.94, 0.78), di * uReveal * step(0.02, abs(sin(an * 9.0)) - 0.12));
+			// almas
+			for (int i = 0; i < 9; i++) { float f = float(i); float a = f * 2.399 + sin(uTime * 0.3 + f) * 0.4; float t = fract(uTime * (0.10 + 0.02 * mod(f, 3.0)) * (1.0 + uWarp * 1.8) + f * 0.271); vec2 c = vec2(cos(a), sin(a)) * (0.12 + t * 0.95); vec2 q = p - vec2(0.0, -0.17) - c; float e1 = 0.030 + 0.05 * t; float cu = smoothstep(e1, e1 * 0.4, length(q * vec2(1.0, 0.72))); float oj = smoothstep(e1 * 0.24, e1 * 0.14, length(vec2(abs(q.x) - e1 * 0.34, q.y + e1 * 0.2))) + smoothstep(e1 * 0.34, e1 * 0.2, length((q - vec2(0.0, e1 * 0.5)) * vec2(1.3, 0.75))); float al = sin(t * 3.1416) * uStars; col += uLight * cu * al * 0.42 * (1.0 - clamp(oj, 0.0, 1.0)); }
+			col *= uNight; col += (hash(uv * 913.0 + fract(uTime)) - 0.5) / 160.0;
+			gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+		}')
+	public function new() { super(); }
+}
+
+/** Dentro de la cinta: un túnel de bobinas con la forma de onda de lo que estás cantando. **/
+class CintaShader extends FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform float uTime;
+		uniform float uBeat;
+		uniform float uCorona;
+		uniform float uAurora;
+		uniform float uStars;
+		uniform float uWarp;
+		uniform float uReveal;
+		uniform float uNight;
+		uniform vec3 uTop;
+		uniform vec3 uHorizon;
+		uniform vec3 uNebula;
+		uniform vec3 uLight;
+
+		float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+		float noise(vec2 p) {
+			vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+			return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+		}
+		float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; a *= 0.5; } return v; }
+
+		void main() {
+			vec2 uv = openfl_TextureCoordv;
+			vec2 p = (uv - 0.5) * vec2(1.7778, 1.0);
+			vec2 e = p - vec2(0.0, -0.17); float d = length(e); float an = atan(e.y, e.x);
+			vec3 col = mix(uTop, uHorizon, smoothstep(-0.5, 0.5, p.y));
+
+			float r = max(d, 0.015); float tu = 0.22 / r + uTime * (0.35 + 1.5 * uWarp); float es = an / 6.28318; float n = fbm(vec2(es * 8.0 + sin(tu), tu * 1.2));
+			// cinta en espiral
+			float sp = fract(tu * 2.0 + es * 2.0); float ci = smoothstep(0.08, 0.13, sp) * smoothstep(0.92, 0.87, sp); vec3 ti = mix(uTop, uHorizon, 0.35 + 0.65 * n) * (0.45 + 0.75 * smoothstep(0.1, 0.6, d)); ti += uLight * smoothstep(0.05, 0.0, abs(sp - 0.25)) * 0.20; col = mix(uTop * 0.25, ti, ci);
+			// agujeros de arrastre
+			float ho = fract(es * 26.0 + floor(tu * 2.0 + es * 2.0) * 0.37) - 0.5; col = mix(col, vec3(0.0), smoothstep(0.20, 0.14, abs(ho)) * smoothstep(0.07, 0.04, abs(sp - 0.80)) * 0.8);
+			col += uNebula * pow(n, 2.0) * 0.6;
+			// caras estiradas en la cinta
+			vec2 ce = vec2(es * 10.0, tu * 1.0); vec2 id = floor(ce); vec2 q = fract(ce) - 0.5; float h = hash(id); float bo = smoothstep(0.10, 0.05, length(vec2(abs(q.x) - 0.15, (q.y + 0.10) * 1.4))) + smoothstep(0.13, 0.08, length((q - vec2(0.0, 0.18)) * vec2(1.2, 0.8 - 0.4 * uBeat))); col = mix(col, uTop * 0.1, clamp(bo, 0.0, 1.0) * step(0.55, h) * uAurora * 0.75 * smoothstep(0.12, 0.4, d));
+			// onda circular
+			float on = 0.0; for (int i = 0; i < 3; i++) { float f = float(i); float am = (0.010 + 0.045 * uBeat) * (noise(vec2(an * (6.0 + f * 5.0), uTime * (5.0 + f * 2.0))) - 0.5) * 2.0; on += smoothstep(0.006, 0.0, abs(d - 0.215 - f * 0.012 - am)); }
+			col += mix(uLight, vec3(1.0), 0.35) * on * uCorona * 0.75; col += uLight * exp(-abs(d - 0.20) * 11.0) * uCorona * (0.25 + 0.4 * uBeat);
+			// eje de la bobina: ojo cuando se revela
+			float R = 0.165; vec3 ej = mix(vec3(0.05, 0.02, 0.03), uLight * 0.5, smoothstep(R, 0.0, d)); float a3 = an + uTime * (0.8 + 3.0 * uWarp); float k3 = cos(3.0 * a3); ej = mix(ej, vec3(0.0), smoothstep(0.35, 0.55, k3) * smoothstep(0.125, 0.115, d) * smoothstep(0.045, 0.055, d) * (1.0 - uReveal));
+			vec3 iris = mix(uLight, vec3(1.0, 0.9, 0.7), noise(vec2(an * 16.0, d * 30.0))) * smoothstep(R, 0.05, d); iris = mix(iris, vec3(0.0), smoothstep(0.004, -0.004, length(e / vec2(0.32, 1.0)) - 0.105)); ej = mix(ej, iris, uReveal);
+			col = mix(col, ej, smoothstep(R, R - 0.005, d)); vec2 g = p * 30.0; vec2 ig = floor(g); col += uLight * step(0.90, hash(ig + floor(uTime * 8.0))) * smoothstep(0.12, 0.0, length(fract(g) - 0.5)) * uStars * 0.5;
+			col *= uNight; col += (hash(uv * 913.0 + fract(uTime)) - 0.5) / 160.0;
+			gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+		}')
+	public function new() { super(); }
+}

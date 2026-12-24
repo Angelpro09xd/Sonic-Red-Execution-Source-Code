@@ -61,6 +61,13 @@ class Paths
 		'assets/shared/music/breakfast.$SOUND_EXT',
 		'assets/shared/music/tea-time.$SOUND_EXT',
 	];
+	/** OpenFL suelta el BitmapData pero no borra su textura: sin esto, cada canción deja la suya en la gráfica. **/
+	static function soltar(g:FlxGraphic):Void {
+		@:privateAccess
+		if (g.bitmap != null && g.bitmap.__texture != null) g.bitmap.__texture.dispose();
+		g.destroy();
+	}
+
 	/// haya I love you for the base cache dump I took to the max
 	public static function clearUnusedMemory() {
 		// clear non local assets in the tracked assets list
@@ -74,7 +81,7 @@ class Paths
 				if (obj != null) {
 					openfl.Assets.cache.removeBitmapData(key);
 					FlxG.bitmap._cache.remove(key);
-					obj.destroy();
+					soltar(obj);
 					currentTrackedAssets.remove(key);
 				}
 			}
@@ -94,7 +101,7 @@ class Paths
 			if (obj != null && !currentTrackedAssets.exists(key)) {
 				openfl.Assets.cache.removeBitmapData(key);
 				FlxG.bitmap._cache.remove(key);
-				obj.destroy();
+				soltar(obj);
 			}
 		}
 

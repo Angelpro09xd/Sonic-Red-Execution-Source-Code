@@ -31,6 +31,12 @@ class Cronica extends FlxGroup
 		'nerea' => ['NEREA', 'nerea', 0xFF4FE3C0],
 		'trece' => ['TRECE', 'trece', 0xFFE8C15A],
 		'eco' => ['ECO', 'eco', 0xFFFF3B6B],
+		'nana' => ['NANA', 'nana', 0xFFF2A7C3],
+		'maestro' => ['EL MAESTRO', 'maestro', 0xFFE9D27A],
+		'espantajo' => ['EL ESPANTAJO', 'espantajo', 0xFFFF8A2B],
+		'locutor' => ['EL LOCUTOR', 'locutor', 0xFF7FE9FF],
+		'rey' => ['EL REY HUECO', 'rey', 0xFFE6DDBE],
+		'legion' => ['LEGIÓN', 'legion', 0xFFFF3B3B],
 		'' => ['', '', 0xFFF1E6DA]
 	];
 

@@ -12,7 +12,7 @@ class ClientPrefs {
 	public static var opponentStrums:Bool = true;
 	public static var showFPS:Bool = true;
 	public static var flashing:Bool = true;
-	public static var letras:Bool = false; //Letra en pantalla en las partes cantadas
+	public static var karaoke:Bool = true; //La letra se lee en pantalla mientras se canta
 	public static var globalAntialiasing:Bool = true;
 	public static var noteSplashes:Bool = true;
 	public static var lowQuality:Bool = false;
@@ -100,7 +100,7 @@ class ClientPrefs {
 		FlxG.save.data.opponentStrums = opponentStrums;
 		FlxG.save.data.showFPS = showFPS;
 		FlxG.save.data.flashing = flashing;
-		FlxG.save.data.letras = letras;
+		FlxG.save.data.karaoke = karaoke;
 		FlxG.save.data.globalAntialiasing = globalAntialiasing;
 		FlxG.save.data.noteSplashes = noteSplashes;
 		FlxG.save.data.lowQuality = lowQuality;
@@ -158,8 +158,8 @@ class ClientPrefs {
 				Main.fpsVar.visible = showFPS;
 			}
 		}
-		if(FlxG.save.data.letras != null) {
-			letras = FlxG.save.data.letras;
+		if(FlxG.save.data.karaoke != null) {
+			karaoke = FlxG.save.data.karaoke;
 		}
 		if(FlxG.save.data.flashing != null) {
 			flashing = FlxG.save.data.flashing;

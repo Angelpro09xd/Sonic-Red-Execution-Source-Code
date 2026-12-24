@@ -61,7 +61,8 @@ class SantuarioEclipse
 
 	/** Escenario de cada `curStage`: carpeta de imágenes. **/
 	static var MUNDOS:Map<String, String> = [
-		'santuario-eclipse' => 'santuario', 'forja-orbital' => 'forja', 'catedral-hundida' => 'hundida', 'torre-trece' => 'torre', 'sala-espejos' => 'espejo'
+		'santuario-eclipse' => 'santuario', 'forja-orbital' => 'forja', 'catedral-hundida' => 'hundida', 'torre-trece' => 'torre', 'sala-espejos' => 'espejo',
+		'orfanato' => 'orfanato', 'teatro' => 'teatro', 'trigal' => 'trigal', 'canal' => 'canal', 'osario' => 'osario', 'cinta' => 'cinta'
 	];
 
 	public static function existe(stage:String):Bool return MUNDOS.exists(stage);
@@ -70,7 +71,33 @@ class SantuarioEclipse
 		'negro' => NEGRO, 'ocaso' => OCASO, 'vacio' => VACIO, 'brasa' => BRASA, 'rojo' => ROJO, 'sube' => SUBE, 'coro' => CORO, 'sueno' => SUENO,
 		'golpe' => GOLPE, 'cosmos' => COSMOS, 'alba' => ALBA, 'orbita' => ORBITA, 'alarma' => ALARMA, 'fundir' => FUNDIR, 'hiper' => HIPER,
 		'hondo' => HONDO, 'marea' => MAREA, 'coral' => CORAL, 'fosa' => FOSA, 'minutero' => MINUTERO, 'laton' => LATON, 'feria' => FERIA, 'madrugada' => MADRUGADA,
-		'cristal' => CRISTAL, 'roto' => ROTO, 'doble' => DOBLE, 'infinito' => INFINITO
+		'cristal' => CRISTAL, 'roto' => ROTO, 'doble' => DOBLE, 'infinito' => INFINITO,
+		// Cara B: cada mundo tiene sus intensidades, de calma (0) a clímax (3)
+		'orfanato0' => [0.028, 0.022, 0.055, 0.11, 0.065, 0.12, 0.1, 0.055, 0.11, 0.833, 0.612, 0.697, 1., 0.6, 0.74, 0.42, 0.35, 0.9, 0., 0., 0.92, 0.7, 0.25, 0.85, 0.95, 0.02, 0.58, 0.45],
+		'orfanato1' => [0.05, 0.04, 0.1, 0.22, 0.13, 0.24, 0.2, 0.11, 0.22, 0.98, 0.72, 0.82, 1., 0.6, 0.74, 0.8, 0.75, 0.9, 0.08, 0., 1., 0.82, 0.6, 1., 0.75, 0.05, 0.78, 0.42],
+		'orfanato2' => [0.06, 0.048, 0.12, 0.275, 0.163, 0.3, 0.24, 0.132, 0.264, 0.98, 0.72, 0.82, 1., 0.6, 0.74, 1.1, 1.05, 1., 0.45, 0.25, 1., 0.95, 0.9, 1.12, 0.6, 0.12, 0.94, 0.395],
+		'orfanato3' => [0.16, 0.01, 0.07, 0.55, 0.08, 0.22, 0.45, 0.05, 0.2, 1., 0.5, 0.62, 1., 0.35, 0.52, 1.3, 1.25, 1.2, 1., 1., 1., 1.03, 1.1, 1.2, 0.55, 0.22, 1., 0.37],
+		'teatro0' => [0.039, 0.011, 0.017, 0.15, 0.045, 0.035, 0.13, 0.05, 0.035, 0.85, 0.68, 0.391, 1., 0.8, 0.42, 0.42, 0.35, 0.9, 0., 0., 0.92, 0.7, 0.25, 0.85, 0.95, 0.02, 0.58, 0.45],
+		'teatro1' => [0.07, 0.02, 0.03, 0.3, 0.09, 0.07, 0.26, 0.1, 0.07, 1., 0.8, 0.46, 1., 0.8, 0.42, 0.8, 0.75, 0.9, 0.08, 0., 1., 0.82, 0.6, 1., 0.75, 0.05, 0.78, 0.42],
+		'teatro2' => [0.084, 0.024, 0.036, 0.375, 0.112, 0.088, 0.312, 0.12, 0.084, 1., 0.8, 0.46, 1., 0.8, 0.42, 1.1, 1.05, 1., 0.45, 0.25, 1., 0.95, 0.9, 1.12, 0.6, 0.12, 0.94, 0.395],
+		'teatro3' => [0.2, 0.01, 0.02, 0.66, 0.07, 0.05, 0.55, 0.08, 0.06, 1., 0.62, 0.34, 1., 0.52, 0.28, 1.3, 1.25, 1.2, 1., 1., 1., 1.03, 1.1, 1.2, 0.55, 0.22, 1., 0.37],
+		'trigal0' => [0.066, 0.017, 0.017, 0.28, 0.1, 0.035, 0.18, 0.05, 0.025, 0.85, 0.476, 0.17, 1., 0.52, 0.18, 0.42, 0.35, 0.9, 0., 0., 0.92, 0.7, 0.25, 0.85, 0.95, 0.02, 0.58, 0.45],
+		'trigal1' => [0.12, 0.03, 0.03, 0.56, 0.2, 0.07, 0.36, 0.1, 0.05, 1., 0.56, 0.2, 1., 0.52, 0.18, 0.8, 0.75, 0.9, 0.08, 0., 1., 0.82, 0.6, 1., 0.75, 0.05, 0.78, 0.42],
+		'trigal2' => [0.144, 0.036, 0.036, 0.7, 0.25, 0.088, 0.432, 0.12, 0.06, 1., 0.56, 0.2, 1., 0.52, 0.18, 1.1, 1.05, 1., 0.45, 0.25, 1., 0.95, 0.9, 1.12, 0.6, 0.12, 0.94, 0.395],
+		'trigal3' => [0.22, 0.01, 0.01, 0.8, 0.16, 0.03, 0.6, 0.07, 0.03, 1., 0.36, 0.12, 1., 0.32, 0.12, 1.3, 1.25, 1.2, 1., 1., 1., 1.03, 1.1, 1.2, 0.55, 0.22, 1., 0.37],
+		'canal0' => [0.006, 0.017, 0.044, 0.025, 0.08, 0.14, 0.03, 0.08, 0.14, 0.408, 0.748, 0.85, 0.46, 0.9, 1., 0.42, 0.35, 0.9, 0., 0., 0.92, 0.7, 0.25, 0.85, 0.95, 0.02, 0.58, 0.45],
+		'canal1' => [0.01, 0.03, 0.08, 0.05, 0.16, 0.28, 0.06, 0.16, 0.28, 0.48, 0.88, 1., 0.46, 0.9, 1., 0.8, 0.75, 0.9, 0.08, 0., 1., 0.82, 0.6, 1., 0.75, 0.05, 0.78, 0.42],
+		'canal2' => [0.012, 0.036, 0.096, 0.062, 0.2, 0.35, 0.072, 0.192, 0.336, 0.48, 0.88, 1., 0.46, 0.9, 1., 1.1, 1.05, 1., 0.45, 0.25, 1., 0.95, 0.9, 1.12, 0.6, 0.12, 0.94, 0.395],
+		'canal3' => [0.08, 0.01, 0.12, 0.1, 0.22, 0.5, 0.42, 0.05, 0.32, 0.55, 0.95, 1., 1., 0.28, 0.55, 1.3, 1.25, 1.2, 1., 1., 1., 1.03, 1.1, 1.2, 0.55, 0.22, 1., 0.37],
+		'osario0' => [0.028, 0.022, 0.022, 0.12, 0.085, 0.06, 0.1, 0.065, 0.05, 0.85, 0.629, 0.34, 1., 0.72, 0.36, 0.42, 0.35, 0.9, 0., 0., 0.92, 0.7, 0.25, 0.85, 0.95, 0.02, 0.58, 0.45],
+		'osario1' => [0.05, 0.04, 0.04, 0.24, 0.17, 0.12, 0.2, 0.13, 0.1, 1., 0.74, 0.4, 1., 0.72, 0.36, 0.8, 0.75, 0.9, 0.08, 0., 1., 0.82, 0.6, 1., 0.75, 0.05, 0.78, 0.42],
+		'osario2' => [0.06, 0.048, 0.048, 0.3, 0.213, 0.15, 0.24, 0.156, 0.12, 1., 0.74, 0.4, 1., 0.72, 0.36, 1.1, 1.05, 1., 0.45, 0.25, 1., 0.95, 0.9, 1.12, 0.6, 0.12, 0.94, 0.395],
+		'osario3' => [0.14, 0.03, 0.01, 0.55, 0.22, 0.08, 0.45, 0.12, 0.05, 1., 0.6, 0.24, 1., 0.46, 0.2, 1.3, 1.25, 1.2, 1., 1., 1., 1.03, 1.1, 1.2, 0.55, 0.22, 1., 0.37],
+		'cinta0' => [0.033, 0.006, 0.017, 0.16, 0.025, 0.04, 0.13, 0.02, 0.04, 0.85, 0.255, 0.238, 1., 0.28, 0.26, 0.42, 0.35, 0.9, 0., 0., 0.92, 0.7, 0.25, 0.85, 0.95, 0.02, 0.58, 0.45],
+		'cinta1' => [0.06, 0.01, 0.03, 0.32, 0.05, 0.08, 0.26, 0.04, 0.08, 1., 0.3, 0.28, 1., 0.28, 0.26, 0.8, 0.75, 0.9, 0.08, 0., 1., 0.82, 0.6, 1., 0.75, 0.05, 0.78, 0.42],
+		'cinta2' => [0.072, 0.012, 0.036, 0.4, 0.062, 0.1, 0.312, 0.048, 0.096, 1., 0.3, 0.28, 1., 0.28, 0.26, 1.1, 1.05, 1., 0.45, 0.25, 1., 0.95, 0.9, 1.12, 0.6, 0.12, 0.94, 0.395],
+		'cinta3' => [0.05, 0., 0.06, 0.26, 0.01, 0.1, 0.22, 0.01, 0.16, 1., 0.34, 0.34, 1., 0.22, 0.3, 1.3, 1.25, 1.2, 1., 1., 1., 1.03, 1.1, 1.2, 0.55, 0.22, 1., 0.37],
+		'cinta4' => [0.26, 0.34, 0.62, 1., 0.7, 0.5, 0.95, 0.62, 0.6, 1., 0.9, 0.7, 1., 0.88, 0.62, 1., 0.35, 0.5, 0.05, 0., 1.05, 0.95, 0.9, 1.08, 0.35, 0.02, 1., 0.4]
 	];
 
 	var linea:Array<{b:Float, m:Array<Float>, d:Float, n:String}> = [];
@@ -88,6 +115,11 @@ class SantuarioEclipse
 
 	public var fondo:FlxGroup = new FlxGroup();
 	public var frente:FlxGroup = new FlxGroup();
+
+	/** Quien canta sin ser rival ni jugador: `invitado` en escena.json, y sus versos en versos.json. **/
+	var invitado:Character;
+	var inv:Dynamic;
+	var invVersos:Array<redui.Versos.Verso> = [];
 
 	var game:PlayState;
 	var cielo:Dynamic;
@@ -132,13 +164,7 @@ class SantuarioEclipse
 		var c:FlxSprite = new FlxSprite();
 		if (ClientPrefs.shaders) {
 			c.makeGraphic(1280, 720, FlxColor.WHITE, false, 'santuario_cielo');
-			var f:flixel.system.FlxAssets.FlxShader = switch (carpeta) {
-				case 'forja': new ForjaShader();
-				case 'hundida': new HundidaShader();
-				case 'torre': new TorreShader();
-				case 'espejo': new EspejoShader();
-				default: new CieloShader();
-			};
+			var f = nuevoCielo(carpeta);
 			cielo = f; c.shader = f;
 		} else c.loadGraphic(Paths.image(carpeta + '/cielo_fijo'));
 		c.scale.set(1 / ZOOM_MIN, 1 / ZOOM_MIN);
@@ -153,6 +179,17 @@ class SantuarioEclipse
 		if (!simple) capa(fondo, 'ruinas', 0, 140, 1.85, .72, 0);
 		if (!simple) for (i in 0...12) roca(fondo, i, false);
 		capa(fondo, 'arena', 0, 1205, 1.5, 1, 0);
+		if (inv != null) {
+			var lib = redui.Versos.leer(PlayState.SONG.song);
+			if (lib != null) invVersos = lib.versos.filter(function(v) return v.q == inv.voz);
+			sombra(inv.x, 935, 1.1);
+			invitado = new Character(0, 0, inv.quien);
+			if (inv.escala != null) invitado.scale.scale(inv.escala);
+			invitado.x = inv.x - invitado.frameWidth / 2; // sin updateHitbox: la escala sale del centro
+			invitado.y = inv.pies - invitado.frameHeight * (1 + invitado.scale.y) / 2;
+			invitado.alpha = 0;
+			frente.add(invitado);
+		}
 		sombraBf = sombra(-800, 935, 1.25);
 		sombraDad = sombra(720, 960, 1.9);
 
@@ -164,6 +201,24 @@ class SantuarioEclipse
 		if (!simple) for (i in 0...5) roca(frente, i + 20, true);
 		for (i in 0...(simple ? 20 : 64)) chispa(i);
 		if (!simple) capa(frente, 'frente', 0, 520, 1.75, 1.35, 0);
+	}
+
+	/** El shader de cielo de cada mundo. **/
+	public static function nuevoCielo(mundo:String):flixel.system.FlxAssets.FlxShader
+	{
+		return switch (mundo) {
+			case 'forja': new ForjaShader();
+			case 'hundida': new HundidaShader();
+			case 'torre': new TorreShader();
+			case 'espejo': new EspejoShader();
+			case 'orfanato': new OrfanatoShader();
+			case 'teatro': new TeatroShader();
+			case 'trigal': new TrigalShader();
+			case 'canal': new CanalShader();
+			case 'osario': new OsarioShader();
+			case 'cinta': new CintaShader();
+			default: new CieloShader();
+		};
 	}
 
 	function leerEscena(mundo:String):Void
@@ -186,7 +241,7 @@ class SantuarioEclipse
 				case 'hundida': [HONDO, MAREA];
 				case 'torre': [MINUTERO, FERIA];
 				case 'espejo': [CRISTAL, ROTO];
-				default: [OCASO, ROJO];
+				default: AMBIENTES.exists(mundo + '1') ? [AMBIENTES.get(mundo + '0'), AMBIENTES.get(mundo + '1')] : [OCASO, ROJO];
 			};
 			linea = [{b: 0, m: base[0], d: 4, n: ''}, {b: 8, m: base[1], d: 1, n: ''}];
 			return;
@@ -203,6 +258,7 @@ class SantuarioEclipse
 		if (d.medianos != null) medianos = d.medianos;
 		if (d.golpes != null) golpes = d.golpes;
 		if (d.focos != null) focos = d.focos;
+		inv = d.invitado;
 		var l:Array<Dynamic> = d.linea;
 		for (e in l) if (AMBIENTES.exists(e[1])) linea.push({b: e[0], m: AMBIENTES.get(e[1]), d: Math.max(.05, e[2]), n: e[1]});
 	}
@@ -277,6 +333,7 @@ class SantuarioEclipse
 	/** Se llama cuando los personajes y las cámaras ya existen. **/
 	public function empezar():Void
 	{
+		if (inv != null && inv.rival != null) game.dad.x += inv.rival; // le hace sitio
 		dadX = game.dad.x;
 		dadY = game.dad.y;
 		if (ClientPrefs.shaders) {
@@ -391,8 +448,24 @@ class SantuarioEclipse
 		camara(bar);
 		personajes(bar, dt);
 		decorado(dt);
+		if (invitado != null) acompanar(bar);
 		sombreadores();
 	}
+
+	function acompanar(bar:Float):Void
+	{
+		invitado.alpha = FlxMath.bound((bar - inv.desde) / 1.5, 0, 1);
+		invitado.color = game.boyfriend.color;
+		var canta:Bool = false;
+		for (v in invVersos) if (bar >= v.b && bar < v.f) {
+			canta = true;
+			for (i in 0...v.p.length) if (invUlt < v.p[i] && bar >= v.p[i]) invitado.playAnim(['singLEFT', 'singUP', 'singRIGHT', 'singDOWN'][(i + Std.int(v.b)) % 4], true);
+		}
+		if (!canta && Math.floor(bar * 2) != Math.floor(invUlt * 2)) invitado.dance();
+		invUlt = bar;
+	}
+
+	var invUlt:Float = 0;
 
 	function camara(bar:Float):Void
 	{

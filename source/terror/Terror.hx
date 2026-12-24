@@ -13,14 +13,15 @@ import openfl.filters.ShaderFilter;
 import redui.RedUI;
 
 typedef Pausa = {de:Float, a:Float, ?color:String, lineas:Array<{b:Float, t:String, p:Array<Float>, f:Float}>}
-typedef Mecanica = {tipo:String, de:Float, a:Float, ?en:Array<Float>}
+typedef Mecanica = {tipo:String, de:Float, a:Float, ?en:Array<Float>, ?modo:String, ?fuerza:Float}
 typedef Pesadilla = {filtro:String, bpm:Float, desfase:Float, ?pausas:Array<Pausa>, ?mecanicas:Array<Mecanica>, ?sustos:Array<Float>}
 
 /**
  * La capa de terror de cada canción, descrita en `data/<cancion>/terror.json` (tiempos en compases).
  * - `filtro`: el shader de pantalla propio de la canción.
  * - `pausas`: la música se aparta y el enemigo canta su historia. Si te mueves, te oye.
- * - `mecanicas`: `oxigeno`, `esquiva`, `oscuridad`.
+ * - `mecanicas`: `oxigeno`, `esquiva`, `oscuridad`, `silencio` (pulsar sin nota hace daño),
+ *   `interferencia` (las notas lejanas se pierden) y `baile` (las flechas se mueven: `ola`, `cuna`, `cruce`, `giro`, `temblor`).
  */
 @:access(PlayState)
 class Terror extends FlxGroup
@@ -67,6 +68,10 @@ class Terror extends FlxGroup
 	var diana:FlxSprite;
 	var tecla:FlxText;
 	var esquivado:Map<Int, Bool> = new Map();
+	var callar:Bool = false;
+	var nieve:Float = 0;
+	var bases:Array<Array<Float>> = null;
+	var pasos:Map<String, Float> = new Map();
 
 	public function new(game:PlayState, d:Pesadilla)
 	{
@@ -147,7 +152,7 @@ class Terror extends FlxGroup
 	/** Una pulsación sin nota mientras canta: te ha oído. **/
 	public function ruido():Void
 	{
-		if (pausa < .6 || castigo > 0 || game.cpuControlled) return;
+		if ((pausa < .6 && !callar) || castigo > 0 || game.cpuControlled) return;
 		castigo = .8;
 		dolor(.22, 'IT HEARD YOU');
 	}
@@ -182,17 +187,23 @@ class Terror extends FlxGroup
 		aviso.alpha *= Math.exp(-dt * 1.6);
 		if (ultimo < b && b - ultimo < 1.5) for (s in d.sustos) if (ultimo < s && b >= s) asustar(.8);
 
-		var hayAire:Bool = false; var os:Float = 0;
+		var hayAire:Bool = false; var os:Float = 0; var ni:Float = 0; var antesCallar = callar;
+		callar = false;
 		var espacio:Bool = FlxG.keys.justPressed.SPACE && !game.paused && !game.endingSong;
 		var mostrarAnillo:Bool = false;
 		for (m in d.mecanicas) {
 			var dentro:Bool = b >= m.de && b < m.a;
 			switch (m.tipo) {
 				case 'oscuridad': if (dentro) os = 1;
+				case 'silencio': if (dentro) callar = true;
+				case 'interferencia': if (dentro) ni = 1;
 				case 'oxigeno': if (dentro) { hayAire = true; respira(dt, espacio); }
 				case 'esquiva': for (i in 0...m.en.length) if (esquiva(b, m.en[i], Std.int(m.de * 100) + i, espacio)) mostrarAnillo = true;
 			}
 		}
+		if (callar && !antesCallar) avisar('DO NOT MAKE A SOUND', 0xFFF1E6DA);
+		nieve += (ni - nieve) * RedUI.ease(dt, 4);
+		bailar(b, dt);
 		oscuro += (os - oscuro) * RedUI.ease(dt, 2.5);
 		if (!hayAire) { aire = 1; nivel += (.16 - nivel) * RedUI.ease(dt, 1.5); }
 		var k = RedUI.ease(dt, 6);
@@ -202,12 +213,61 @@ class Terror extends FlxGroup
 		for (s in [anillo, diana, cast(tecla, FlxSprite)]) s.alpha += ((mostrarAnillo ? 1 : 0) - s.alpha) * ka;
 
 		cantar(b, dt);
-		if (oscuro > .02 || pausa > .02) for (n in game.notes) {
+		if (oscuro > .02 || pausa > .02 || nieve > .02) for (n in game.notes) {
 			var lejos = Math.abs(n.y - game.playerStrums.members[0].y);
 			n.multAlpha = (n.isSustainNote ? .6 : 1) * FlxMath.lerp(1, FlxMath.bound(1.25 - lejos / 330, 0, 1), oscuro);
+			// la señal se corta a ratos, pero nunca cerca de la línea
+			if (nieve > .02 && lejos > 210 && Math.sin(Math.floor(tiempo * 9) * 12.9 + Math.floor(lejos / 120) * 4.1) > .15) n.multAlpha *= 1 - .85 * nieve;
 		}
 		ultimo = b;
 		mandar();
+	}
+
+	function avisar(t:String, c:FlxColor):Void
+	{
+		FlxG.sound.play(Paths.sound('terror/aviso'), .6);
+		aviso.text = t;
+		aviso.color = c;
+		aviso.screenCenter(X);
+		aviso.alpha = 1.8;
+	}
+
+	/** Mueve las flechas. Las notas siguen a su flecha, así que el ritmo no cambia. **/
+	function bailar(b:Float, dt:Float):Void
+	{
+		var hay:Bool = false;
+		for (m in d.mecanicas) if (m.tipo == 'baile') {
+			var k = pasos.exists(m.modo) ? pasos.get(m.modo) : 0;
+			var otro:Bool = false;
+			for (o in d.mecanicas) if (o.tipo == 'baile' && o.modo == m.modo && b >= o.de && b < o.a) otro = true;
+			if (m == primera(m.modo)) pasos.set(m.modo, Math.abs(k) < .001 && !otro ? 0 : k + ((otro ? 1 : 0) - k) * RedUI.ease(dt, 3.2));
+			if (pasos.get(m.modo) > 0) hay = true;
+		}
+		if (!hay && bases == null) return;
+		var fl = game.strumLineNotes.members;
+		if (bases == null) { if (fl.length < 8) return; bases = [for (s in fl) [s.x, s.y]]; }
+		for (i in 0...fl.length) {
+			var x = bases[i][0]; var y = bases[i][1]; var lado = i < 4 ? 0 : 4;
+			for (modo in pasos.keys()) {
+				var k = pasos.get(modo); if (k <= 0) continue;
+				var f = primera(modo).fuerza; if (f == null) f = 1; k *= f;
+				switch (modo) {
+					case 'ola': y += Math.sin(b * Math.PI * 2 + (i - lado) * .9) * 24 * k;
+					case 'cuna': x += Math.sin(b * Math.PI) * 52 * k; y += Math.abs(Math.sin(b * Math.PI)) * 14 * k * (ClientPrefs.downScroll ? -1 : 1);
+					case 'cruce': if (!ClientPrefs.middleScroll && i + 4 - lado * 2 < bases.length) x += (bases[i + 4 - lado * 2][0] - bases[i][0]) * FlxEase.quadInOut(Math.min(1, k));
+					case 'giro': var c = (bases[lado][0] + bases[lado + 3][0]) / 2; x = c + (x - c) * (1 - k * .5 * (1 - Math.cos(b * Math.PI))) ; y += Math.sin(b * Math.PI) * (i - lado - 1.5) * 14 * k;
+					case 'temblor': x += FlxG.random.float(-1, 1) * (3 + 9 * pulso) * k; y += FlxG.random.float(-1, 1) * (2 + 6 * pulso) * k;
+				}
+			}
+			fl[i].x = x; fl[i].y = y;
+		}
+		if (!hay) bases = null;
+	}
+
+	function primera(modo:String):Mecanica
+	{
+		for (m in d.mecanicas) if (m.tipo == 'baile' && m.modo == modo) return m;
+		return null;
 	}
 
 	/** El aire se gasta solo; ESPACIO lo recupera a bocanadas. **/
@@ -289,7 +349,7 @@ class Terror extends FlxGroup
 			lineaAct = id;
 			for (t in letra) { var v = t; FlxTween.tween(v, {alpha: 0, y: v.y - 26}, .3, {onComplete: function(_) { letra.remove(v, true); v.destroy(); }}); }
 			palabras = [];
-			if (toca != null && ClientPrefs.letras) escribir(toca, act.color != null ? FlxColor.fromString(act.color) : 0xFFFF3B2E);
+			if (toca != null && ClientPrefs.karaoke) escribir(toca, act.color != null ? FlxColor.fromString(act.color) : 0xFFFF3B2E);
 		}
 		for (w in palabras) {
 			var canta = b >= w.b;
