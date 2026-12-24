@@ -1,0 +1,31 @@
+{
+ "filtro": "cuna",
+ "bpm": 100,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "silencio",
+   "de": 44,
+   "a": 48
+  },
+  {
+   "tipo": "baile",
+   "de": 28,
+   "a": 36,
+   "modo": "cuna",
+   "fuerza": 0.7
+  },
+  {
+   "tipo": "baile",
+   "de": 50,
+   "a": 58,
+   "modo": "cuna",
+   "fuerza": 1
+  }
+ ],
+ "sustos": [
+  20,
+  50
+ ]
+}

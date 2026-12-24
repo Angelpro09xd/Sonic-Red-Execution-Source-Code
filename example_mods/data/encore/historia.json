@@ -1,0 +1,35 @@
+{
+ "antes": [
+  {
+   "q": "maestro",
+   "t": "El público pide un bis. Bueno. Lo pediría."
+  },
+  {
+   "q": "maestro",
+   "t": "Baile. Cuando se pare, le coseré la boca y quedará perfecto.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "maestro",
+   "t": "¿Lo oye? Al fin. Nadie tose."
+  },
+  {
+   "q": "tails",
+   "t": "Porque no queda nadie."
+  },
+  {
+   "q": "maestro",
+   "t": "...Lo sé. Lo supe la primera noche. No supe cómo parar."
+  },
+  {
+   "q": "",
+   "t": "Tails le pregunta su nombre. El Maestro lo escribe en el margen, con mala letra."
+  },
+  {
+   "q": "",
+   "t": "La orquesta deja caer los arcos. Alguien se lleva la cinta en el bolsillo y conduce hacia el campo."
+  }
+ ]
+}

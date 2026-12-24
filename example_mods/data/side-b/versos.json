@@ -1,0 +1,372 @@
+{
+ "bpm": 126,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 4.0,
+   "t": "Turn the tape, the other side",
+   "es": "Dale la vuelta a la cinta",
+   "p": [
+    4.0,
+    4.25,
+    4.375,
+    4.5,
+    4.75,
+    5.25
+   ],
+   "f": 5.875,
+   "q": "guardian",
+   "c": "#58E6FF"
+  },
+  {
+   "b": 6.0,
+   "t": "There's no place for you to hide",
+   "es": "No tienes dónde esconderte",
+   "p": [
+    6.0,
+    6.188,
+    6.375,
+    6.5,
+    6.75,
+    7.0,
+    7.25
+   ],
+   "f": 7.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 8.0,
+   "t": "Salt and water, lungs and sea",
+   "es": "Sal y agua, pulmones y mar",
+   "p": [
+    8.0,
+    8.375,
+    8.5,
+    8.875,
+    9.0,
+    9.25
+   ],
+   "f": 9.875,
+   "q": "nerea",
+   "c": "#7FF5E4"
+  },
+  {
+   "b": 10.0,
+   "t": "Thirteen strokes and none for me",
+   "es": "Trece campanadas y ninguna por mí",
+   "p": [
+    10.0,
+    10.5,
+    10.688,
+    10.875,
+    11.0,
+    11.25
+   ],
+   "f": 11.875,
+   "q": "trece",
+   "c": "#F2C46A"
+  },
+  {
+   "b": 12.0,
+   "t": "I can hear them in the hiss",
+   "es": "Los oigo en el siseo",
+   "p": [
+    12.0,
+    12.188,
+    12.375,
+    12.5,
+    12.75,
+    13.0,
+    13.25
+   ],
+   "f": 13.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 14.0,
+   "t": "Every one of them I miss",
+   "es": "Los echo de menos a todos",
+   "p": [
+    14.0,
+    14.5,
+    14.75,
+    14.875,
+    15.0,
+    15.25
+   ],
+   "f": 15.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 20.0,
+   "t": "Side B, side B, spin us around",
+   "es": "Cara B, haznos girar",
+   "p": [
+    20.0,
+    20.25,
+    20.375,
+    20.5,
+    20.75,
+    21.0,
+    21.125
+   ],
+   "f": 21.875,
+   "q": "legion",
+   "c": "#FF3B3B"
+  },
+  {
+   "b": 22.0,
+   "t": "We are the last of the living sound",
+   "es": "Somos el último sonido vivo",
+   "p": [
+    22.0,
+    22.25,
+    22.375,
+    22.5,
+    22.75,
+    23.0,
+    23.125,
+    23.5
+   ],
+   "f": 23.875,
+   "q": "legion",
+   "c": "#FF3B3B"
+  },
+  {
+   "b": 24.0,
+   "t": "Side B, side B, stitch us in one",
+   "es": "Cara B, cósenos en uno",
+   "p": [
+    24.0,
+    24.188,
+    24.375,
+    24.5,
+    24.688,
+    24.875,
+    25.0,
+    25.25
+   ],
+   "f": 25.875,
+   "q": "legion",
+   "c": "#FF3B3B"
+  },
+  {
+   "b": 26.0,
+   "t": "Nobody leaves till the singing is done",
+   "es": "Nadie se va hasta que acabe el canto",
+   "p": [
+    26.0,
+    26.5,
+    26.75,
+    26.875,
+    27.0,
+    27.375,
+    27.5
+   ],
+   "f": 28.0,
+   "q": "legion",
+   "c": "#FF3B3B"
+  },
+  {
+   "b": 36.0,
+   "t": "Thirty children on my knee",
+   "es": "Treinta niños en mi regazo",
+   "p": [
+    36.0,
+    36.375,
+    36.75,
+    37.0,
+    37.25
+   ],
+   "f": 37.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 38.0,
+   "t": "Not a single melody",
+   "es": "Ni una sola melodía",
+   "p": [
+    38.0,
+    38.188,
+    38.375,
+    38.75
+   ],
+   "f": 39.875,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 40.0,
+   "t": "Straw and feather, seed and crow",
+   "es": "Paja y pluma, semilla y cuervo",
+   "p": [
+    40.0,
+    40.375,
+    40.5,
+    40.875,
+    41.0,
+    41.25
+   ],
+   "f": 41.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 42.0,
+   "t": "Stay on air, the time is low",
+   "es": "Sigan en antena, queda poco tiempo",
+   "p": [
+    42.0,
+    42.25,
+    42.5,
+    42.688,
+    42.875,
+    43.0,
+    43.25
+   ],
+   "f": 43.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 44.0,
+   "t": "Bring me every voice you stole",
+   "es": "Tráeme cada voz que robaste",
+   "p": [
+    44.0,
+    44.25,
+    44.375,
+    44.75,
+    45.0,
+    45.25
+   ],
+   "f": 45.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 46.0,
+   "t": "I will sew them into whole",
+   "es": "Las coseré en una sola",
+   "p": [
+    46.0,
+    46.188,
+    46.375,
+    46.5,
+    46.75,
+    47.25
+   ],
+   "f": 47.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 48.0,
+   "t": "I'm not running, not this time",
+   "es": "Esta vez no voy a huir",
+   "p": [
+    48.0,
+    48.25,
+    48.375,
+    48.75,
+    49.0,
+    49.25
+   ],
+   "f": 49.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 50.0,
+   "t": "Every voice you have is mine",
+   "es": "Todas esas voces son mías",
+   "p": [
+    50.0,
+    50.375,
+    50.5,
+    50.75,
+    51.0,
+    51.25
+   ],
+   "f": 51.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 54.0,
+   "t": "Side B, side B, spin us around",
+   "es": "Cara B, haznos girar",
+   "p": [
+    54.0,
+    54.25,
+    54.375,
+    54.5,
+    54.75,
+    55.0,
+    55.125
+   ],
+   "f": 55.875,
+   "q": "legion",
+   "c": "#FF3B3B"
+  },
+  {
+   "b": 56.0,
+   "t": "I am the last of the living sound",
+   "es": "Soy el último sonido vivo",
+   "p": [
+    56.0,
+    56.25,
+    56.375,
+    56.5,
+    56.75,
+    57.0,
+    57.125,
+    57.5
+   ],
+   "f": 57.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 58.0,
+   "t": "Side B, side B, stitch us in one",
+   "es": "Cara B, cósenos en uno",
+   "p": [
+    58.0,
+    58.188,
+    58.375,
+    58.5,
+    58.688,
+    58.875,
+    59.0,
+    59.25
+   ],
+   "f": 59.875,
+   "q": "legion",
+   "c": "#FF3B3B"
+  },
+  {
+   "b": 60.0,
+   "t": "I will not leave till the singing is done",
+   "es": "No me iré hasta que acabe el canto",
+   "p": [
+    60.0,
+    60.25,
+    60.375,
+    60.5,
+    60.75,
+    60.875,
+    61.0,
+    61.375,
+    61.5
+   ],
+   "f": 62.0,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

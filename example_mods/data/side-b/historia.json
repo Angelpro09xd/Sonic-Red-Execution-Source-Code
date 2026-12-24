@@ -1,0 +1,35 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "Cara B. Aquí van a parar las voces cuando nadie las rebobina."
+  },
+  {
+   "q": "legion",
+   "t": "ZORRITO. COLEGA. CREADOR. OYENTE. ECO."
+  },
+  {
+   "q": "tails",
+   "t": "Nerea. Trece. Guardián... estáis todos."
+  },
+  {
+   "q": "legion",
+   "t": "TODOS NO. FALTA UNA VOZ PARA EL ACORDE.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "legion",
+   "t": "¿POR QUÉ NOS LLAMAS POR NUESTRO NOMBRE?"
+  },
+  {
+   "q": "tails",
+   "t": "Porque alguien tenía que hacerlo."
+  },
+  {
+   "q": "",
+   "t": "Una de las bocas deja de cantar. Está llorando."
+  }
+ ]
+}

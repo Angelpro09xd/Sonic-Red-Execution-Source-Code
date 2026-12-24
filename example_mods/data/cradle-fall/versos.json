@@ -1,0 +1,360 @@
+{
+ "bpm": 140,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 4.0,
+   "t": "One for the window, two for the door",
+   "es": "Uno por la ventana, dos por la puerta",
+   "p": [
+    4.0,
+    4.25,
+    4.375,
+    4.5,
+    4.875,
+    5.0,
+    5.25,
+    5.375
+   ],
+   "f": 5.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 6.0,
+   "t": "Three for the one who crawls on the floor",
+   "es": "Tres por el que se arrastra por el suelo",
+   "p": [
+    6.0,
+    6.188,
+    6.375,
+    6.5,
+    6.75,
+    6.875,
+    7.0,
+    7.188,
+    7.375
+   ],
+   "f": 7.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 8.0,
+   "t": "Four for the teeth I found in the sink",
+   "es": "Cuatro por los dientes que había en el lavabo",
+   "p": [
+    8.0,
+    8.25,
+    8.375,
+    8.5,
+    8.75,
+    9.0,
+    9.125,
+    9.25,
+    9.5
+   ],
+   "f": 9.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 10.0,
+   "t": "Five for the milk I gave you to drink",
+   "es": "Cinco por la leche que te di a beber",
+   "p": [
+    10.0,
+    10.25,
+    10.375,
+    10.5,
+    10.75,
+    10.875,
+    11.0,
+    11.25,
+    11.375
+   ],
+   "f": 11.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 12.0,
+   "t": "I count the beds, I count the names",
+   "es": "Cuento las camas, cuento los nombres",
+   "p": [
+    12.0,
+    12.25,
+    12.375,
+    12.5,
+    12.75,
+    13.0,
+    13.125,
+    13.25
+   ],
+   "f": 13.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 14.0,
+   "t": "Every last one is written the same",
+   "es": "Todos y cada uno están escritos igual",
+   "p": [
+    14.0,
+    14.375,
+    14.5,
+    14.75,
+    15.0,
+    15.25,
+    15.5
+   ],
+   "f": 15.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 24.0,
+   "t": "Down, down, the cradle will fall",
+   "es": "Abajo, abajo, la cuna caerá",
+   "p": [
+    24.0,
+    24.188,
+    24.375,
+    24.5,
+    25.0,
+    25.25
+   ],
+   "f": 25.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 26.0,
+   "t": "Down through the floor and into the wall",
+   "es": "Atraviesa el suelo y se mete en la pared",
+   "p": [
+    26.0,
+    26.25,
+    26.375,
+    26.5,
+    26.75,
+    27.0,
+    27.25,
+    27.5
+   ],
+   "f": 27.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 28.0,
+   "t": "Down comes the baby, down comes the moon",
+   "es": "Cae el niño, cae la luna",
+   "p": [
+    28.0,
+    28.25,
+    28.375,
+    28.5,
+    28.875,
+    29.0,
+    29.25,
+    29.375
+   ],
+   "f": 29.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 30.0,
+   "t": "Mother is coming, very soon",
+   "es": "Madre viene, muy pronto",
+   "p": [
+    30.0,
+    30.375,
+    30.5,
+    31.0,
+    31.25
+   ],
+   "f": 31.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 34.0,
+   "t": "Six for the silence, seven for skin",
+   "es": "Seis por el silencio, siete por la piel",
+   "p": [
+    34.0,
+    34.25,
+    34.375,
+    34.5,
+    35.0,
+    35.25,
+    35.5
+   ],
+   "f": 35.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 36.0,
+   "t": "Eight for the night I let him in",
+   "es": "Ocho por la noche en que le dejé entrar",
+   "p": [
+    36.0,
+    36.188,
+    36.375,
+    36.5,
+    36.688,
+    36.875,
+    37.0,
+    37.25
+   ],
+   "f": 37.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 38.0,
+   "t": "I was a child and he sang to me",
+   "es": "Yo era un niño y él me cantaba",
+   "p": [
+    38.0,
+    38.188,
+    38.375,
+    38.5,
+    38.75,
+    38.875,
+    39.0,
+    39.188,
+    39.375
+   ],
+   "f": 39.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 40.0,
+   "t": "That was the song that you stole from me",
+   "es": "Esa es la canción que me robaste",
+   "p": [
+    40.0,
+    40.25,
+    40.375,
+    40.5,
+    40.75,
+    41.0,
+    41.125,
+    41.25,
+    41.5
+   ],
+   "f": 41.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 42.0,
+   "t": "Sonic would sing it whenever it rained",
+   "es": "Sonic la cantaba siempre que llovía",
+   "p": [
+    42.0,
+    42.375,
+    42.5,
+    42.75,
+    42.875,
+    43.375,
+    43.5
+   ],
+   "f": 44.0,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 44.0,
+   "t": "Give me it back now, give back his name",
+   "es": "Devuélvemela, devuélveme su nombre",
+   "p": [
+    44.0,
+    44.188,
+    44.375,
+    44.5,
+    44.75,
+    44.875,
+    45.0,
+    45.188,
+    45.375
+   ],
+   "f": 45.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 54.0,
+   "t": "Down, down, the cradle will fall",
+   "es": "Abajo, abajo, la cuna caerá",
+   "p": [
+    54.0,
+    54.188,
+    54.375,
+    54.5,
+    55.0,
+    55.25
+   ],
+   "f": 55.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 56.0,
+   "t": "Out of the floor and out of the wall",
+   "es": "Fuera del suelo, fuera de la pared",
+   "p": [
+    56.0,
+    56.25,
+    56.375,
+    56.5,
+    56.75,
+    57.0,
+    57.125,
+    57.25,
+    57.5
+   ],
+   "f": 57.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 58.0,
+   "t": "Down comes the baby, down comes the moon",
+   "es": "Cae el niño, cae la luna",
+   "p": [
+    58.0,
+    58.25,
+    58.375,
+    58.5,
+    58.875,
+    59.0,
+    59.25,
+    59.375
+   ],
+   "f": 59.875,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 60.0,
+   "t": "Mother is leaving, very soon",
+   "es": "Madre se marcha, muy pronto",
+   "p": [
+    60.0,
+    60.375,
+    60.5,
+    61.0,
+    61.25
+   ],
+   "f": 61.875,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

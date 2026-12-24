@@ -1,0 +1,245 @@
+{
+ "antes": {
+  "musica": "locutor",
+  "bpm": 100,
+  "planos": [
+   {
+    "d": 2,
+    "p": [
+     {
+      "i": "*cine/casete",
+      "x": 0,
+      "y": 250,
+      "e": 1.0,
+      "e2": 1.35,
+      "g": -7,
+      "g2": 4
+     }
+    ],
+    "z": [
+     1.0
+    ],
+    "s": [
+     [
+      0.3,
+      "",
+      "03:13. Un técnico pone la cinta para rellenar una pausa.",
+      1.6
+     ]
+    ],
+    "abre": 1.2,
+    "oscuro": 0.1,
+    "fx": "cinta"
+   },
+   {
+    "d": 2,
+    "m": "canal",
+    "amb": "canal0",
+    "z": [
+     0.36,
+     0.44
+    ],
+    "x": [
+     -420,
+     260
+    ],
+    "y": [
+     60,
+     220
+    ],
+    "s": [
+     [
+      0.15,
+      "",
+      "Cuatro millones de casas la oyen a la vez.",
+      1.75
+     ]
+    ],
+    "fx": "sinsenal",
+    "abre": 0.4
+   },
+   {
+    "d": 2,
+    "m": "canal",
+    "amb": "canal1",
+    "z": [
+     0.5,
+     0.78
+    ],
+    "x": [
+     420,
+     690
+    ],
+    "y": [
+     330,
+     420
+    ],
+    "p": [
+     {
+      "i": "locutor",
+      "x": 690,
+      "y": 670,
+      "negro": true
+     }
+    ],
+    "s": [
+     [
+      0.1,
+      "",
+      "Nadie apaga el televisor. Nadie puede.",
+      1.8
+     ]
+    ],
+    "fx": "sinsenal"
+   },
+   {
+    "d": 1,
+    "p": [
+     {
+      "i": "*cine/grabadora",
+      "x": 0,
+      "y": 250,
+      "e": 0.95,
+      "e2": 1.3
+     }
+    ],
+    "z": [
+     1.0
+    ],
+    "tiembla": 0.35,
+    "flash": 0.5,
+    "fx": "sinsenal",
+    "oscuro": 0.05
+   },
+   {
+    "d": 0.5,
+    "m": "canal",
+    "amb": "canal2",
+    "z": [
+     1.25,
+     1.45
+    ],
+    "x": [
+     690
+    ],
+    "y": [
+     190
+    ],
+    "p": [
+     {
+      "i": "locutor",
+      "x": 690,
+      "y": 670,
+      "negro": true
+     }
+    ],
+    "flash": 0.4,
+    "ease": "recta",
+    "fx": "sinsenal"
+   },
+   {
+    "d": 0.5,
+    "m": "canal",
+    "amb": "canal3",
+    "z": [
+     1.7,
+     1.55
+    ],
+    "x": [
+     690
+    ],
+    "y": [
+     190
+    ],
+    "p": [
+     {
+      "i": "locutor",
+      "x": 690,
+      "y": 670,
+      "pose": 2
+     }
+    ],
+    "flash": 1.0,
+    "tiembla": 1.0,
+    "ease": "sale",
+    "fx": "sinsenal"
+   },
+   {
+    "d": 2,
+    "m": "canal",
+    "amb": "canal3",
+    "z": [
+     0.62,
+     0.5
+    ],
+    "x": [
+     690,
+     330
+    ],
+    "y": [
+     330,
+     300
+    ],
+    "p": [
+     {
+      "i": "locutor",
+      "x": 690,
+      "y": 670,
+      "canta": 0.5
+     },
+     {
+      "i": "Tails-happy",
+      "x": -800,
+      "y": 820,
+      "flip": true
+     }
+    ],
+    "s": [
+     [
+      0.1,
+      "locutor",
+      "¡Buenas noches! No se levanten. Ya no pueden.",
+      1.8
+     ]
+    ],
+    "tiembla": 0.8,
+    "flash": 0.5,
+    "fx": "sinsenal",
+    "ease": "sale"
+   },
+   {
+    "d": 2,
+    "m": "canal",
+    "amb": "canal2",
+    "z": [
+     0.4,
+     0.46
+    ],
+    "y": [
+     230,
+     210
+    ],
+    "p": [
+     {
+      "i": "locutor",
+      "x": 690,
+      "y": 670
+     },
+     {
+      "i": "Tails-happy",
+      "x": -800,
+      "y": 820,
+      "flip": true
+     }
+    ],
+    "titulo": [
+     "CANAL MUERTO",
+     "SEMANA 7   ·   EN DIRECTO"
+    ],
+    "flash": 0.7,
+    "fx": "sinsenal",
+    "funde": 0.6
+   }
+  ]
+ }
+}

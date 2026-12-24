@@ -1,0 +1,41 @@
+{
+ "storyName": "Week 7",
+ "difficulties": "Hard",
+ "hideFreeplay": false,
+ "weekBackground": "cara-b-canal",
+ "weekBefore": "cara-b-6",
+ "freeplayColor": [
+  127,
+  233,
+  255
+ ],
+ "startUnlocked": true,
+ "hideStoryMode": false,
+ "songs": [
+  [
+   "dead air",
+   "locutor",
+   [
+    127,
+    233,
+    255
+   ]
+  ],
+  [
+   "static",
+   "locutor",
+   [
+    255,
+    70,
+    140
+   ]
+  ]
+ ],
+ "weekCharacters": [
+  "",
+  "",
+  ""
+ ],
+ "hiddenUntilUnlocked": false,
+ "weekName": "En directo"
+}

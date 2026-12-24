@@ -1,0 +1,32 @@
+{
+ "filtro": "vela",
+ "bpm": 84,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "silencio",
+   "de": 22,
+   "a": 24
+  },
+  {
+   "tipo": "oscuridad",
+   "de": 15,
+   "a": 19
+  },
+  {
+   "tipo": "esquiva",
+   "de": 30,
+   "a": 36,
+   "en": [
+    31.5,
+    33.5,
+    35.5
+   ]
+  }
+ ],
+ "sustos": [
+  11,
+  36
+ ]
+}

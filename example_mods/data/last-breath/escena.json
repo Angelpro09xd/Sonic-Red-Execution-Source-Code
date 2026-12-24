@@ -1,0 +1,76 @@
+{
+ "titulo": "Last breath",
+ "lema": "Grabar silencio encima",
+ "bpm": 92,
+ "desfase": 50,
+ "intro": 2,
+ "fin": 51,
+ "despierta": 1,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "cinta0",
+   1.5
+  ],
+  [
+   10,
+   "cinta1",
+   1.5
+  ],
+  [
+   11,
+   "cinta2",
+   0.15
+  ],
+  [
+   19,
+   "cinta3",
+   0.15
+  ],
+  [
+   37,
+   "cinta4",
+   3.0
+  ]
+ ],
+ "grandes": [
+  11,
+  37
+ ],
+ "medianos": [
+  2,
+  10,
+  19,
+  23,
+  31,
+  45,
+  49
+ ],
+ "golpes": [
+  15,
+  27,
+  35,
+  41
+ ],
+ "focos": [
+  [
+   44.8,
+   50.5,
+   -300,
+   330,
+   0.4,
+   -420,
+   0.5
+  ]
+ ],
+ "invitado": {
+  "quien": "sonic",
+  "voz": "S",
+  "x": -190,
+  "pies": 930,
+  "escala": 0.8,
+  "desde": 4,
+  "rival": 230
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "bpm": 92,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 2.0,
+   "t": "I was afraid of the quiet days",
+   "es": "Me daban miedo los días en silencio",
+   "p": [
+    2.0,
+    2.167,
+    2.333,
+    2.833,
+    3.0,
+    3.167,
+    3.5
+   ],
+   "f": 4.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 4.0,
+   "t": "So I let a machine sing in your place",
+   "es": "Y dejé que una máquina cantara por ti",
+   "p": [
+    4.0,
+    4.167,
+    4.333,
+    4.5,
+    4.667,
+    5.0,
+    5.167,
+    5.333,
+    5.5
+   ],
+   "f": 6.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 6.0,
+   "t": "Hey, little brother, look at the sky",
+   "es": "Eh, hermanito, mira el cielo",
+   "p": [
+    6.0,
+    6.167,
+    6.5,
+    7.0,
+    7.167,
+    7.333,
+    7.5
+   ],
+   "f": 8.031,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 8.0,
+   "t": "Nobody's really gone when they die",
+   "es": "Nadie se va del todo cuando muere",
+   "p": [
+    8.0,
+    8.5,
+    8.833,
+    9.0,
+    9.333,
+    9.5
+   ],
+   "f": 10.031,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 11.0,
+   "t": "This is my last breath, this is for you",
+   "es": "Este es mi último aliento, es para ti",
+   "p": [
+    11.0,
+    11.167,
+    11.333,
+    11.5,
+    11.667,
+    11.833,
+    12.0,
+    12.333,
+    12.5
+   ],
+   "f": 13.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 13.0,
+   "t": "Silence is something that love can do",
+   "es": "El silencio también es algo que hace el amor",
+   "p": [
+    13.0,
+    13.333,
+    13.5,
+    14.0,
+    14.167,
+    14.333,
+    14.5
+   ],
+   "f": 15.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 15.0,
+   "t": "Let the tape run with nothing to say",
+   "es": "Que la cinta gire sin nada que decir",
+   "p": [
+    15.0,
+    15.167,
+    15.333,
+    15.5,
+    15.667,
+    15.833,
+    16.333,
+    16.5
+   ],
+   "f": 17.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 17.0,
+   "t": "Let it be morning, let me fade away",
+   "es": "Que amanezca, deja que me apague",
+   "p": [
+    17.0,
+    17.167,
+    17.333,
+    17.5,
+    17.833,
+    18.0,
+    18.167,
+    18.333
+   ],
+   "f": 19.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 23.0,
+   "t": "No! No! No! Don't turn us off!",
+   "es": "¡No! ¡No! ¡No nos apagues!",
+   "p": [
+    23.0,
+    23.333,
+    23.5,
+    23.833,
+    24.0,
+    24.167,
+    24.333
+   ],
+   "f": 24.958,
+   "q": "legion",
+   "c": "#FF3B3B"
+  },
+  {
+   "b": 25.0,
+   "t": "All we are is in this cough",
+   "es": "Todo lo que somos cabe en esta tos",
+   "p": [
+    25.0,
+    25.333,
+    25.5,
+    25.667,
+    25.833,
+    26.167,
+    26.333
+   ],
+   "f": 26.958,
+   "q": "legion",
+   "c": "#FF3B3B"
+  },
+  {
+   "b": 27.0,
+   "t": "You were never in the tape",
+   "es": "Nunca estuvisteis en la cinta",
+   "p": [
+    27.0,
+    27.333,
+    27.5,
+    28.0,
+    28.167,
+    28.333
+   ],
+   "f": 28.958,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 29.0,
+   "t": "I will give you your escape",
+   "es": "Yo os daré la salida",
+   "p": [
+    29.0,
+    29.333,
+    29.5,
+    29.667,
+    29.833,
+    30.167
+   ],
+   "f": 30.958,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 37.0,
+   "t": "This is my last breath, this is for you",
+   "es": "Este es mi último aliento, es para ti",
+   "p": [
+    37.0,
+    37.167,
+    37.333,
+    37.5,
+    37.667,
+    37.833,
+    38.0,
+    38.333,
+    38.5
+   ],
+   "f": 39.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 39.0,
+   "t": "Silence is something that love can do",
+   "es": "El silencio también es algo que hace el amor",
+   "p": [
+    39.0,
+    39.333,
+    39.5,
+    40.0,
+    40.167,
+    40.333,
+    40.5
+   ],
+   "f": 41.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 41.0,
+   "t": "Let the tape run with nothing to say",
+   "es": "Que la cinta gire sin nada que decir",
+   "p": [
+    41.0,
+    41.167,
+    41.333,
+    41.5,
+    41.667,
+    41.833,
+    42.333,
+    42.5
+   ],
+   "f": 43.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 43.0,
+   "t": "Let it be morning, let me fade away",
+   "es": "Que amanezca, deja que me apague",
+   "p": [
+    43.0,
+    43.167,
+    43.333,
+    43.5,
+    43.833,
+    44.0,
+    44.167,
+    44.333
+   ],
+   "f": 45.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 45.0,
+   "t": "Goodnight, little brother, turn off the light",
+   "es": "Buenas noches, hermanito, apaga la luz",
+   "p": [
+    45.0,
+    45.333,
+    45.667,
+    46.0,
+    46.167,
+    46.333,
+    46.5
+   ],
+   "f": 47.031,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 47.0,
+   "t": "Goodnight, my only friend, goodnight",
+   "es": "Buenas noches, mi único amigo, buenas noches",
+   "p": [
+    47.0,
+    47.5,
+    47.833,
+    48.167,
+    48.333
+   ],
+   "f": 49.031,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "titulo": "Hush",
+ "lema": "Treinta y una camas",
+ "bpm": 100,
+ "desfase": 50,
+ "intro": 4,
+ "fin": 63,
+ "despierta": 2,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "orfanato0",
+   1.5
+  ],
+  [
+   4,
+   "orfanato1",
+   1.5
+  ],
+  [
+   20,
+   "orfanato2",
+   0.15
+  ],
+  [
+   36,
+   "orfanato1",
+   1.5
+  ],
+  [
+   44,
+   "orfanato0",
+   1.5
+  ],
+  [
+   48,
+   "orfanato1",
+   1.5
+  ],
+  [
+   50,
+   "orfanato3",
+   0.15
+  ],
+  [
+   62,
+   "orfanato0",
+   1.5
+  ]
+ ],
+ "grandes": [
+  20,
+  50
+ ],
+ "medianos": [
+  4,
+  12,
+  16,
+  28,
+  36,
+  44,
+  48,
+  58,
+  62
+ ],
+ "golpes": [
+  24,
+  32,
+  54
+ ],
+ "focos": []
+}

@@ -1,0 +1,35 @@
+{
+ "filtro": "cuervos",
+ "bpm": 172,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "oscuridad",
+   "de": 44,
+   "a": 52
+  },
+  {
+   "tipo": "esquiva",
+   "de": 27,
+   "a": 42,
+   "en": [
+    28.5,
+    32.5,
+    37,
+    41
+   ]
+  },
+  {
+   "tipo": "baile",
+   "de": 64,
+   "a": 74,
+   "modo": "temblor",
+   "fuerza": 0.6
+  }
+ ],
+ "sustos": [
+  28,
+  64
+ ]
+}

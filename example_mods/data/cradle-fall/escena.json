@@ -1,0 +1,64 @@
+{
+ "titulo": "Cradle fall",
+ "lema": "Madre viene muy pronto",
+ "bpm": 140,
+ "desfase": 50,
+ "intro": 4,
+ "fin": 67,
+ "despierta": 2,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "orfanato1",
+   1.5
+  ],
+  [
+   16,
+   "orfanato2",
+   0.15
+  ],
+  [
+   32,
+   "orfanato1",
+   1.5
+  ],
+  [
+   46,
+   "orfanato2",
+   0.15
+  ],
+  [
+   54,
+   "orfanato3",
+   0.15
+  ],
+  [
+   66,
+   "orfanato0",
+   1.5
+  ]
+ ],
+ "grandes": [
+  24,
+  54
+ ],
+ "medianos": [
+  4,
+  12,
+  16,
+  32,
+  34,
+  42,
+  46,
+  62,
+  66
+ ],
+ "golpes": [
+  20,
+  28,
+  50,
+  58
+ ],
+ "focos": []
+}

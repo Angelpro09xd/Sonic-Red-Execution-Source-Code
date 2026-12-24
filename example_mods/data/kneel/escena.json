@@ -1,0 +1,67 @@
+{
+ "titulo": "Kneel",
+ "lema": "Ante la corona vacía",
+ "bpm": 84,
+ "desfase": 50,
+ "intro": 3,
+ "fin": 45,
+ "despierta": 1,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "osario1",
+   1.5
+  ],
+  [
+   11,
+   "osario2",
+   0.15
+  ],
+  [
+   23,
+   "osario0",
+   1.5
+  ],
+  [
+   27,
+   "osario1",
+   1.5
+  ],
+  [
+   28,
+   "osario2",
+   0.15
+  ],
+  [
+   36,
+   "osario3",
+   0.15
+  ],
+  [
+   44,
+   "osario0",
+   1.5
+  ]
+ ],
+ "grandes": [
+  15,
+  36
+ ],
+ "medianos": [
+  3,
+  7,
+  9,
+  11,
+  19,
+  23,
+  27,
+  28,
+  40,
+  44
+ ],
+ "golpes": [
+  32
+ ],
+ "focos": []
+}

@@ -1,0 +1,50 @@
+{
+ "storyName": "Week 9",
+ "difficulties": "Hard",
+ "hideFreeplay": false,
+ "weekBackground": "cara-b-cinta",
+ "weekBefore": "cara-b-8",
+ "freeplayColor": [
+  255,
+  90,
+  80
+ ],
+ "startUnlocked": true,
+ "hideStoryMode": false,
+ "songs": [
+  [
+   "side b",
+   "legion",
+   [
+    255,
+    90,
+    80
+   ]
+  ],
+  [
+   "legion",
+   "legion",
+   [
+    255,
+    59,
+    59
+   ]
+  ],
+  [
+   "last breath",
+   "legion",
+   [
+    255,
+    206,
+    150
+   ]
+  ]
+ ],
+ "weekCharacters": [
+  "",
+  "",
+  ""
+ ],
+ "hiddenUntilUnlocked": false,
+ "weekName": "Legión"
+}

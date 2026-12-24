@@ -1,0 +1,295 @@
+{
+ "bpm": 84,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 3.0,
+   "t": "Kneel before the empty crown",
+   "es": "Arrodíllate ante la corona vacía",
+   "p": [
+    3.0,
+    3.125,
+    3.25,
+    3.375,
+    3.625
+   ],
+   "f": 4.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 4.0,
+   "t": "Every kingdom's underground",
+   "es": "Todos los reinos están bajo tierra",
+   "p": [
+    4.0,
+    4.188,
+    4.375
+   ],
+   "f": 5.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 5.0,
+   "t": "I have sat here since the start",
+   "es": "Llevo aquí sentado desde el principio",
+   "p": [
+    5.0,
+    5.188,
+    5.25,
+    5.375,
+    5.438,
+    5.5,
+    5.625
+   ],
+   "f": 6.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 6.0,
+   "t": "On the last sound of your heart",
+   "es": "Sobre el último latido de tu corazón",
+   "p": [
+    6.0,
+    6.125,
+    6.25,
+    6.344,
+    6.438,
+    6.5,
+    6.625
+   ],
+   "f": 7.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 9.0,
+   "t": "I have walked through all your dead",
+   "es": "He caminado entre todos tus muertos",
+   "p": [
+    9.0,
+    9.094,
+    9.188,
+    9.25,
+    9.375,
+    9.5,
+    9.625
+   ],
+   "f": 10.0,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 10.0,
+   "t": "I remember what they said",
+   "es": "Recuerdo lo que dijeron",
+   "p": [
+    10.0,
+    10.188,
+    10.438,
+    10.5,
+    10.625
+   ],
+   "f": 11.0,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 15.0,
+   "t": "Kneel, kneel, the bells are bone",
+   "es": "De rodillas, las campanas son de hueso",
+   "p": [
+    15.0,
+    15.125,
+    15.25,
+    15.5,
+    15.625,
+    15.75
+   ],
+   "f": 16.031,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 16.0,
+   "t": "Kneel, kneel, before the throne",
+   "es": "De rodillas ante el trono",
+   "p": [
+    16.0,
+    16.188,
+    16.25,
+    16.594,
+    16.688
+   ],
+   "f": 17.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 17.0,
+   "t": "First the voice and then the name",
+   "es": "Primero la voz y después el nombre",
+   "p": [
+    17.0,
+    17.125,
+    17.25,
+    17.344,
+    17.438,
+    17.5,
+    17.625
+   ],
+   "f": 18.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 18.0,
+   "t": "All of you will sound the same",
+   "es": "Todos sonaréis igual",
+   "p": [
+    18.0,
+    18.125,
+    18.188,
+    18.25,
+    18.375,
+    18.5,
+    18.625
+   ],
+   "f": 19.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 23.0,
+   "t": "There was hunger in the reel",
+   "es": "Había hambre en la bobina",
+   "p": [
+    23.0,
+    23.125,
+    23.188,
+    23.375,
+    23.5,
+    23.625
+   ],
+   "f": 24.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 24.0,
+   "t": "Long before you learned to kneel",
+   "es": "Mucho antes de que aprendieras a arrodillarte",
+   "p": [
+    24.0,
+    24.125,
+    24.344,
+    24.438,
+    24.5,
+    24.625
+   ],
+   "f": 25.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 25.0,
+   "t": "Then I did not make this thing",
+   "es": "Entonces yo no hice esto",
+   "p": [
+    25.0,
+    25.125,
+    25.188,
+    25.25,
+    25.375,
+    25.5,
+    25.625
+   ],
+   "f": 26.0,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 26.0,
+   "t": "No. It only made you sing",
+   "es": "No. Solo te hizo cantar",
+   "p": [
+    26.0,
+    26.094,
+    26.188,
+    26.375,
+    26.5,
+    26.625
+   ],
+   "f": 27.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 36.0,
+   "t": "Kneel, kneel, the bells are bone",
+   "es": "De rodillas, las campanas son de hueso",
+   "p": [
+    36.0,
+    36.125,
+    36.25,
+    36.5,
+    36.625,
+    36.75
+   ],
+   "f": 37.031,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 37.0,
+   "t": "Stand, stand, you're not alone",
+   "es": "En pie, no estáis solos",
+   "p": [
+    37.0,
+    37.188,
+    37.25,
+    37.5,
+    37.594
+   ],
+   "f": 38.0,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 38.0,
+   "t": "First the voice and then the name",
+   "es": "Primero la voz y después el nombre",
+   "p": [
+    38.0,
+    38.125,
+    38.25,
+    38.344,
+    38.438,
+    38.5,
+    38.625
+   ],
+   "f": 39.0,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 39.0,
+   "t": "I will learn them all by name",
+   "es": "Me aprenderé todos sus nombres",
+   "p": [
+    39.0,
+    39.125,
+    39.188,
+    39.25,
+    39.375,
+    39.5,
+    39.625
+   ],
+   "f": 40.0,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

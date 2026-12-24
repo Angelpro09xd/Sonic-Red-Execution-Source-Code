@@ -1,0 +1,58 @@
+{
+ "titulo": "Dead air",
+ "lema": "No toque el dial",
+ "bpm": 118,
+ "desfase": 50,
+ "intro": 4,
+ "fin": 63,
+ "despierta": 2,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "canal1",
+   1.5
+  ],
+  [
+   16,
+   "canal2",
+   0.15
+  ],
+  [
+   36,
+   "canal1",
+   1.5
+  ],
+  [
+   46,
+   "canal3",
+   0.15
+  ],
+  [
+   62,
+   "canal0",
+   1.5
+  ]
+ ],
+ "grandes": [
+  20,
+  46
+ ],
+ "medianos": [
+  4,
+  12,
+  16,
+  28,
+  36,
+  44,
+  54,
+  62
+ ],
+ "golpes": [
+  24,
+  32,
+  50,
+  58
+ ],
+ "focos": []
+}

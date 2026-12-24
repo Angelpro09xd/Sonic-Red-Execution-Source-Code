@@ -1,0 +1,36 @@
+{
+ "antes": [
+  {
+   "q": "locutor",
+   "t": "Interrumpimos la emisión para emitir la emisión."
+  },
+  {
+   "q": "tails",
+   "t": "Hay alguien detrás de la nieve. En la pantalla."
+  },
+  {
+   "q": "locutor",
+   "t": "No mire. Si lo mira, cambia de canal. Y el canal siguiente es usted.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "locutor",
+   "t": "Se nos acaba el tiempo... ¿Podría despedirme yo? Nunca me dejaron decir adiós."
+  },
+  {
+   "q": "tails",
+   "t": "Dilo. Te escucho."
+  },
+  {
+   "q": "",
+   "t": "El locutor dice su nombre verdadero y buenas noches. Se apagan cuatro millones de pantallas."
+  },
+  {
+   "q": "",
+   "t": "Debajo de la emisora hay una escalera. Baja mucho más de lo que mide la tierra.",
+   "golpe": true
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "Antes de la cinta hubo un disco. Antes del disco, un tambor. Antes del tambor, un hombre que pedía silencio a los muertos."
+  },
+  {
+   "q": "rey",
+   "t": "ARRODÍLLATE, ECO DE UN ECO."
+  },
+  {
+   "q": "tails",
+   "t": "He venido a por el que empezó esto."
+  },
+  {
+   "q": "rey",
+   "t": "YO SOLO FUI EL PRIMERO QUE LA ESCUCHÓ.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "tails",
+   "t": "Creía que la culpa era mía. Que yo la grabé."
+  },
+  {
+   "q": "rey",
+   "t": "TÚ NO GRABASTE LA CINTA."
+  },
+  {
+   "q": "rey",
+   "t": "LA CINTA TE GRABÓ A TI.",
+   "golpe": true
+  }
+ ]
+}

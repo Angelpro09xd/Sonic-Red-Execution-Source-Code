@@ -1,0 +1,39 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "El Maestro ensayó cuarenta años buscando el silencio perfecto. El público siempre tosía."
+  },
+  {
+   "q": "",
+   "t": "Una noche cerró las puertas con llave y cosió a los que hacían ruido."
+  },
+  {
+   "q": "maestro",
+   "t": "Llega usted tarde al ensayo. Su atril es el tercero."
+  },
+  {
+   "q": "tails",
+   "t": "No sé leer esta partitura."
+  },
+  {
+   "q": "maestro",
+   "t": "Qué raro. La escribió usted.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "",
+   "t": "Las notas de la partitura están inclinadas hacia la izquierda. Tails escribe así. Siempre ha escrito así."
+  },
+  {
+   "q": "tails",
+   "t": "Yo no compuse esto."
+  },
+  {
+   "q": "maestro",
+   "t": "La firma dice otra cosa. Y la fecha es de mañana."
+  }
+ ]
+}

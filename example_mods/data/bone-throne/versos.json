@@ -1,0 +1,302 @@
+{
+ "bpm": 196,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 8.0,
+   "t": "Ribs of saints and skulls of thieves",
+   "es": "Costillas de santos, cráneos de ladrones",
+   "p": [
+    8.0,
+    8.25,
+    8.375,
+    8.5,
+    8.75,
+    9.0,
+    9.25
+   ],
+   "f": 9.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 10.0,
+   "t": "Stacked as high as the heart believes",
+   "es": "Apilados hasta donde el corazón cree",
+   "p": [
+    10.0,
+    10.25,
+    10.375,
+    10.5,
+    10.75,
+    11.0,
+    11.125
+   ],
+   "f": 11.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 12.0,
+   "t": "Climb, little liar, climb to me",
+   "es": "Sube, pequeño mentiroso, sube a mí",
+   "p": [
+    12.0,
+    12.125,
+    12.5,
+    12.75,
+    13.0,
+    13.25
+   ],
+   "f": 13.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 14.0,
+   "t": "Break your nails on memory",
+   "es": "Rómpete las uñas en la memoria",
+   "p": [
+    14.0,
+    14.25,
+    14.5,
+    14.688,
+    14.875
+   ],
+   "f": 15.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 16.0,
+   "t": "I'm not climbing for a crown",
+   "es": "No estoy subiendo por una corona",
+   "p": [
+    16.0,
+    16.188,
+    16.375,
+    16.75,
+    17.0,
+    17.25
+   ],
+   "f": 17.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 18.0,
+   "t": "I am here to pull you down",
+   "es": "He venido a hacerte caer",
+   "p": [
+    18.0,
+    18.375,
+    18.5,
+    18.75,
+    18.875,
+    19.0,
+    19.25
+   ],
+   "f": 19.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 28.0,
+   "t": "On the bone throne, hear them roar",
+   "es": "En el trono de hueso, oye cómo rugen",
+   "p": [
+    28.0,
+    28.188,
+    28.375,
+    28.5,
+    28.75,
+    29.0,
+    29.25
+   ],
+   "f": 29.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 30.0,
+   "t": "Ten thousand dead and room for more",
+   "es": "Diez mil muertos y sitio para más",
+   "p": [
+    30.0,
+    30.125,
+    30.5,
+    30.625,
+    30.75,
+    31.0,
+    31.25
+   ],
+   "f": 31.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 32.0,
+   "t": "On the bone throne, kiss the ring",
+   "es": "En el trono de hueso, besa el anillo",
+   "p": [
+    32.0,
+    32.25,
+    32.5,
+    32.688,
+    32.875,
+    33.0,
+    33.25
+   ],
+   "f": 33.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 34.0,
+   "t": "Every corpse below will sing",
+   "es": "Cada cadáver de abajo cantará",
+   "p": [
+    34.0,
+    34.375,
+    34.5,
+    35.0,
+    35.25
+   ],
+   "f": 35.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 44.0,
+   "t": "I was frightened, I was small",
+   "es": "Tenía miedo, era pequeño",
+   "p": [
+    44.0,
+    44.25,
+    44.375,
+    44.75,
+    45.0,
+    45.25
+   ],
+   "f": 45.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 46.0,
+   "t": "I would let it take them all",
+   "es": "Dejé que se los llevara a todos",
+   "p": [
+    46.0,
+    46.188,
+    46.375,
+    46.5,
+    46.75,
+    47.0,
+    47.25
+   ],
+   "f": 47.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 48.0,
+   "t": "Now you know what sits inside",
+   "es": "Ahora sabes qué hay dentro",
+   "p": [
+    48.0,
+    48.375,
+    48.5,
+    48.75,
+    48.875,
+    49.0
+   ],
+   "f": 49.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 50.0,
+   "t": "Climb and take your place with pride",
+   "es": "Sube y ocupa tu sitio con orgullo",
+   "p": [
+    50.0,
+    50.25,
+    50.5,
+    50.688,
+    50.875,
+    51.0,
+    51.25
+   ],
+   "f": 51.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 64.0,
+   "t": "On the bone throne, hear me shout",
+   "es": "En el trono de hueso, oídme gritar",
+   "p": [
+    64.0,
+    64.188,
+    64.375,
+    64.5,
+    64.75,
+    65.0,
+    65.25
+   ],
+   "f": 65.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 66.0,
+   "t": "Every voice is coming out",
+   "es": "Todas las voces van a salir",
+   "p": [
+    66.0,
+    66.5,
+    66.75,
+    66.875,
+    67.25
+   ],
+   "f": 67.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 68.0,
+   "t": "On the bone throne, kiss the ring",
+   "es": "En el trono de hueso, besa el anillo",
+   "p": [
+    68.0,
+    68.25,
+    68.5,
+    68.688,
+    68.875,
+    69.0,
+    69.25
+   ],
+   "f": 69.875,
+   "q": "rey",
+   "c": "#E6DDBE"
+  },
+  {
+   "b": 70.0,
+   "t": "Look me, look me in the eyes",
+   "es": "Mírame, mírame a los ojos",
+   "p": [
+    70.0,
+    70.25,
+    70.375,
+    70.5,
+    70.75,
+    71.0,
+    71.25
+   ],
+   "f": 71.875,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "filtro": "estatica",
+ "bpm": 155,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "interferencia",
+   "de": 28,
+   "a": 36
+  },
+  {
+   "tipo": "baile",
+   "de": 36,
+   "a": 44,
+   "modo": "cruce",
+   "fuerza": 1
+  },
+  {
+   "tipo": "baile",
+   "de": 64,
+   "a": 74,
+   "modo": "temblor",
+   "fuerza": 1
+  },
+  {
+   "tipo": "interferencia",
+   "de": 68,
+   "a": 78
+  }
+ ],
+ "sustos": [
+  20,
+  64
+ ]
+}

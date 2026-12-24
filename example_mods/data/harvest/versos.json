@@ -1,0 +1,329 @@
+{
+ "bpm": 108,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 4.0,
+   "t": "Crow on the wire and straw in my chest",
+   "es": "Un cuervo en el alambre y paja en mi pecho",
+   "p": [
+    4.0,
+    4.25,
+    4.375,
+    4.5,
+    4.75,
+    4.875,
+    5.0,
+    5.25,
+    5.375
+   ],
+   "f": 5.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 6.0,
+   "t": "I was a man, now I'm half of a nest",
+   "es": "Yo era un hombre y ahora soy medio nido",
+   "p": [
+    6.0,
+    6.188,
+    6.375,
+    6.5,
+    6.688,
+    6.875,
+    7.0,
+    7.25,
+    7.375,
+    7.5
+   ],
+   "f": 7.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 8.0,
+   "t": "Plant them at midnight, heads in a row",
+   "es": "Plántalos a medianoche, cabezas en fila",
+   "p": [
+    8.0,
+    8.25,
+    8.375,
+    8.5,
+    9.0,
+    9.125,
+    9.25,
+    9.5
+   ],
+   "f": 9.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 10.0,
+   "t": "Water with whispers and wait till they grow",
+   "es": "Riega con susurros y espera a que crezcan",
+   "p": [
+    10.0,
+    10.375,
+    10.5,
+    10.875,
+    11.0,
+    11.25,
+    11.375,
+    11.5
+   ],
+   "f": 11.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 12.0,
+   "t": "Something is humming under the wheat",
+   "es": "Algo tararea bajo el trigo",
+   "p": [
+    12.0,
+    12.375,
+    12.5,
+    12.875,
+    13.188,
+    13.375
+   ],
+   "f": 13.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 14.0,
+   "t": "Something is holding on to my feet",
+   "es": "Algo me está agarrando los pies",
+   "p": [
+    14.0,
+    14.375,
+    14.5,
+    15.0,
+    15.125,
+    15.25,
+    15.5
+   ],
+   "f": 15.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 20.0,
+   "t": "Reap, oh reap what the fox has sown",
+   "es": "Siega, siega lo que sembró el zorro",
+   "p": [
+    20.0,
+    20.25,
+    20.375,
+    20.5,
+    20.75,
+    21.0,
+    21.125,
+    21.25
+   ],
+   "f": 21.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 22.0,
+   "t": "Skin for the sack and bread from the bone",
+   "es": "Piel para el saco y pan de los huesos",
+   "p": [
+    22.0,
+    22.25,
+    22.375,
+    22.5,
+    22.75,
+    23.0,
+    23.125,
+    23.25,
+    23.5
+   ],
+   "f": 23.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 24.0,
+   "t": "Reap, oh reap till the field is red",
+   "es": "Siega, siega hasta que el campo sea rojo",
+   "p": [
+    24.0,
+    24.188,
+    24.375,
+    24.5,
+    24.688,
+    24.875,
+    25.0,
+    25.25
+   ],
+   "f": 25.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 26.0,
+   "t": "No one goes hungry, everyone's fed",
+   "es": "Nadie pasa hambre, todos han comido",
+   "p": [
+    26.0,
+    26.188,
+    26.375,
+    26.5,
+    26.875,
+    27.375
+   ],
+   "f": 27.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 36.0,
+   "t": "Read every cross and read every sign",
+   "es": "Lee cada cruz, lee cada letrero",
+   "p": [
+    36.0,
+    36.25,
+    36.5,
+    36.75,
+    37.0,
+    37.125,
+    37.5
+   ],
+   "f": 37.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 38.0,
+   "t": "Six hundred graves and not one of them mine",
+   "es": "Seiscientas tumbas y ninguna es mía",
+   "p": [
+    38.0,
+    38.188,
+    38.5,
+    38.688,
+    38.875,
+    39.0,
+    39.25,
+    39.375,
+    39.5
+   ],
+   "f": 39.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 40.0,
+   "t": "Six hundred times I've walked through this gate",
+   "es": "Seiscientas veces he cruzado esta puerta",
+   "p": [
+    40.0,
+    40.25,
+    40.5,
+    40.75,
+    40.875,
+    41.0,
+    41.25,
+    41.375
+   ],
+   "f": 41.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 42.0,
+   "t": "Six hundred times I got here too late",
+   "es": "Seiscientas veces llegué demasiado tarde",
+   "p": [
+    42.0,
+    42.188,
+    42.5,
+    42.75,
+    42.875,
+    43.0,
+    43.188,
+    43.375
+   ],
+   "f": 43.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 46.0,
+   "t": "Reap, oh reap what the fox has sown",
+   "es": "Siega, siega lo que sembró el zorro",
+   "p": [
+    46.0,
+    46.25,
+    46.375,
+    46.5,
+    46.75,
+    47.0,
+    47.125,
+    47.25
+   ],
+   "f": 47.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 48.0,
+   "t": "Pull up the names and leave them alone",
+   "es": "Arranca los nombres y déjalos en paz",
+   "p": [
+    48.0,
+    48.25,
+    48.375,
+    48.5,
+    48.75,
+    49.0,
+    49.125,
+    49.25
+   ],
+   "f": 49.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 50.0,
+   "t": "Reap, oh reap till the field is red",
+   "es": "Siega, siega hasta que el campo sea rojo",
+   "p": [
+    50.0,
+    50.188,
+    50.375,
+    50.5,
+    50.688,
+    50.875,
+    51.0,
+    51.25
+   ],
+   "f": 51.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 52.0,
+   "t": "Let the ground close and bury its dead",
+   "es": "Que la tierra se cierre y entierre a sus muertos",
+   "p": [
+    52.0,
+    52.188,
+    52.375,
+    52.5,
+    52.75,
+    52.875,
+    53.188,
+    53.375
+   ],
+   "f": 53.875,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

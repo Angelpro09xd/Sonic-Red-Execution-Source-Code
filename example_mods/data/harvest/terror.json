@@ -1,0 +1,33 @@
+{
+ "filtro": "cosecha",
+ "bpm": 108,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "oscuridad",
+   "de": 36,
+   "a": 42
+  },
+  {
+   "tipo": "baile",
+   "de": 20,
+   "a": 28,
+   "modo": "cuna",
+   "fuerza": 0.6
+  },
+  {
+   "tipo": "esquiva",
+   "de": 49,
+   "a": 55,
+   "en": [
+    50,
+    53.5
+   ]
+  }
+ ],
+ "sustos": [
+  20,
+  46
+ ]
+}

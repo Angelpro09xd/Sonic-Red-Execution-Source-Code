@@ -1,0 +1,41 @@
+{
+ "storyName": "Week 5",
+ "difficulties": "Hard",
+ "hideFreeplay": false,
+ "weekBackground": "cara-b-teatro",
+ "weekBefore": "cara-b-4",
+ "freeplayColor": [
+  233,
+  210,
+  122
+ ],
+ "startUnlocked": true,
+ "hideStoryMode": false,
+ "songs": [
+  [
+   "overture",
+   "maestro",
+   [
+    233,
+    210,
+    122
+   ]
+  ],
+  [
+   "encore",
+   "maestro",
+   [
+    220,
+    70,
+    60
+   ]
+  ]
+ ],
+ "weekCharacters": [
+  "",
+  "",
+  ""
+ ],
+ "hiddenUntilUnlocked": false,
+ "weekName": "Nadie tose"
+}

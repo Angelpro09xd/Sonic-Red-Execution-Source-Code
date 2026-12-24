@@ -1,0 +1,40 @@
+{
+ "antes": [
+  {
+   "q": "nana",
+   "t": "Te he abierto la cama. Está tibia. Alguien la ha estado guardando."
+  },
+  {
+   "q": "tails",
+   "t": "Despiértalos."
+  },
+  {
+   "q": "nana",
+   "t": "No duermen. Esperan a que alguien cante la última estrofa. Nadie se la sabe.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "nana",
+   "t": "Yo solo quería que descansaran. Les di al play y me senté. Llevo sentada once años."
+  },
+  {
+   "q": "tails",
+   "t": "¿Cómo te llamabas?"
+  },
+  {
+   "q": "",
+   "t": "Ella mueve los labios. Nadie le había preguntado."
+  },
+  {
+   "q": "",
+   "t": "El primer nombre queda grabado. En la sala, un dedo pequeño se mueve bajo la sábana."
+  },
+  {
+   "q": "",
+   "t": "Entonces alguien compra la cinta en una subasta. Un director de orquesta.",
+   "golpe": true
+  }
+ ]
+}

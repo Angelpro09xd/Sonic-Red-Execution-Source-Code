@@ -1,0 +1,78 @@
+{
+ "filtro": "muchos",
+ "bpm": 184,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "baile",
+   "de": 20,
+   "a": 28,
+   "modo": "ola",
+   "fuerza": 1
+  },
+  {
+   "tipo": "esquiva",
+   "de": 24,
+   "a": 38,
+   "en": [
+    25.5,
+    27.5,
+    37
+   ]
+  },
+  {
+   "tipo": "baile",
+   "de": 40,
+   "a": 48,
+   "modo": "cruce",
+   "fuerza": 1
+  },
+  {
+   "tipo": "silencio",
+   "de": 60,
+   "a": 64
+  },
+  {
+   "tipo": "oscuridad",
+   "de": 56,
+   "a": 60
+  },
+  {
+   "tipo": "baile",
+   "de": 64,
+   "a": 72,
+   "modo": "giro",
+   "fuerza": 0.6
+  },
+  {
+   "tipo": "baile",
+   "de": 72,
+   "a": 80,
+   "modo": "cruce",
+   "fuerza": 1
+  },
+  {
+   "tipo": "baile",
+   "de": 72,
+   "a": 92,
+   "modo": "temblor",
+   "fuerza": 0.6
+  },
+  {
+   "tipo": "esquiva",
+   "de": 80,
+   "a": 92,
+   "en": [
+    83,
+    87,
+    91
+   ]
+  }
+ ],
+ "sustos": [
+  20,
+  48,
+  72
+ ]
+}

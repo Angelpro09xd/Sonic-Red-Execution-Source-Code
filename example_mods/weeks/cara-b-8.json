@@ -1,0 +1,41 @@
+{
+ "storyName": "Week 8",
+ "difficulties": "Hard",
+ "hideFreeplay": false,
+ "weekBackground": "cara-b-osario",
+ "weekBefore": "cara-b-7",
+ "freeplayColor": [
+  230,
+  221,
+  190
+ ],
+ "startUnlocked": true,
+ "hideStoryMode": false,
+ "songs": [
+  [
+   "kneel",
+   "rey",
+   [
+    230,
+    221,
+    190
+   ]
+  ],
+  [
+   "bone throne",
+   "rey",
+   [
+    255,
+    170,
+    70
+   ]
+  ]
+ ],
+ "weekCharacters": [
+  "",
+  "",
+  ""
+ ],
+ "hiddenUntilUnlocked": false,
+ "weekName": "El primero que escuchó"
+}

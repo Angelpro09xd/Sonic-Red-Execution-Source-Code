@@ -1,0 +1,64 @@
+{
+ "titulo": "Encore",
+ "lema": "Nadie abandona el teatro",
+ "bpm": 138,
+ "desfase": 50,
+ "intro": 4,
+ "fin": 69,
+ "despierta": 2,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "teatro1",
+   1.5
+  ],
+  [
+   16,
+   "teatro2",
+   0.15
+  ],
+  [
+   36,
+   "teatro1",
+   1.5
+  ],
+  [
+   44,
+   "teatro2",
+   0.15
+  ],
+  [
+   52,
+   "teatro3",
+   0.15
+  ],
+  [
+   68,
+   "teatro1",
+   1.5
+  ]
+ ],
+ "grandes": [
+  24,
+  52
+ ],
+ "medianos": [
+  4,
+  12,
+  16,
+  32,
+  36,
+  44,
+  60,
+  68
+ ],
+ "golpes": [
+  20,
+  28,
+  48,
+  56,
+  64
+ ],
+ "focos": []
+}

@@ -1,0 +1,318 @@
+{
+ "bpm": 138,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 4.0,
+   "t": "Dance, little puppet, dance on the wire",
+   "es": "Baila, marioneta, baila en el alambre",
+   "p": [
+    4.0,
+    4.167,
+    4.5,
+    5.0,
+    5.167,
+    5.333,
+    5.5
+   ],
+   "f": 6.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 6.0,
+   "t": "Every last seat in the house is on fire",
+   "es": "Todas las butacas están ardiendo",
+   "p": [
+    6.0,
+    6.333,
+    6.5,
+    6.667,
+    6.833,
+    7.0,
+    7.167,
+    7.333,
+    7.5
+   ],
+   "f": 8.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 8.0,
+   "t": "One more encore, one more bow",
+   "es": "Un bis más, una reverencia más",
+   "p": [
+    8.0,
+    8.333,
+    8.5,
+    9.0,
+    9.167,
+    9.333
+   ],
+   "f": 9.958,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 10.0,
+   "t": "Nobody's leaving the theater now",
+   "es": "Ya nadie sale de este teatro",
+   "p": [
+    10.0,
+    10.5,
+    10.833,
+    11.0,
+    11.5
+   ],
+   "f": 12.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 12.0,
+   "t": "Cut all the strings and let them fall",
+   "es": "Corta los hilos y déjalos caer",
+   "p": [
+    12.0,
+    12.333,
+    12.5,
+    12.833,
+    13.0,
+    13.167,
+    13.333,
+    13.5
+   ],
+   "f": 14.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 14.0,
+   "t": "I've seen my face on every wall",
+   "es": "He visto mi cara en cada pared",
+   "p": [
+    14.0,
+    14.167,
+    14.333,
+    14.5,
+    14.833,
+    15.0,
+    15.333
+   ],
+   "f": 15.958,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 24.0,
+   "t": "Encore! Encore! Bleed for the crowd!",
+   "es": "¡Otra! ¡Otra! ¡Sangra para el público!",
+   "p": [
+    24.0,
+    24.5,
+    25.0,
+    25.167,
+    25.333,
+    25.5
+   ],
+   "f": 26.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 26.0,
+   "t": "Sing till the bones of the building are loud",
+   "es": "Canta hasta que suenen los huesos del edificio",
+   "p": [
+    26.0,
+    26.167,
+    26.333,
+    26.5,
+    26.667,
+    26.833,
+    27.0,
+    27.333,
+    27.5
+   ],
+   "f": 28.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 28.0,
+   "t": "Encore! Encore! Bow till you break!",
+   "es": "¡Otra! ¡Otra! ¡Inclínate hasta romperte!",
+   "p": [
+    28.0,
+    28.5,
+    29.0,
+    29.167,
+    29.333,
+    29.5
+   ],
+   "f": 30.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 30.0,
+   "t": "How many curtain calls can you take?",
+   "es": "¿Cuántos telones puedes aguantar?",
+   "p": [
+    30.0,
+    30.167,
+    30.5,
+    31.0,
+    31.167,
+    31.333,
+    31.5
+   ],
+   "f": 32.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 36.0,
+   "t": "Who wrote the music? Look at the page",
+   "es": "¿Quién escribió la música? Mira la partitura",
+   "p": [
+    36.0,
+    36.167,
+    36.333,
+    36.5,
+    37.0,
+    37.167,
+    37.333,
+    37.5
+   ],
+   "f": 38.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 38.0,
+   "t": "That is your handwriting under the stage",
+   "es": "Esa es tu letra, bajo el escenario",
+   "p": [
+    38.0,
+    38.167,
+    38.333,
+    38.5,
+    39.0,
+    39.333,
+    39.5
+   ],
+   "f": 40.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 40.0,
+   "t": "I never wrote it, I would have known",
+   "es": "Yo no la escribí, me acordaría",
+   "p": [
+    40.0,
+    40.167,
+    40.5,
+    40.833,
+    41.0,
+    41.167,
+    41.333,
+    41.5
+   ],
+   "f": 42.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 42.0,
+   "t": "Why is it signed with a name like my own?",
+   "es": "¿Por qué la firma un nombre como el mío?",
+   "p": [
+    42.0,
+    42.167,
+    42.333,
+    42.5,
+    42.667,
+    42.833,
+    43.0,
+    43.167,
+    43.333,
+    43.5
+   ],
+   "f": 44.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 52.0,
+   "t": "Encore! Encore! Bleed for the crowd!",
+   "es": "¡Otra! ¡Otra! ¡Sangra para el público!",
+   "p": [
+    52.0,
+    52.5,
+    53.0,
+    53.167,
+    53.333,
+    53.5
+   ],
+   "f": 54.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 54.0,
+   "t": "Burn all the sheets and let them be loud",
+   "es": "Quema las partituras, que hagan ruido",
+   "p": [
+    54.0,
+    54.167,
+    54.333,
+    54.5,
+    54.833,
+    55.0,
+    55.167,
+    55.333,
+    55.5
+   ],
+   "f": 56.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 56.0,
+   "t": "Encore! Encore! Bow till you break!",
+   "es": "¡Otra! ¡Otra! ¡Inclínate hasta romperte!",
+   "p": [
+    56.0,
+    56.5,
+    57.0,
+    57.167,
+    57.333,
+    57.5
+   ],
+   "f": 58.031,
+   "q": "maestro",
+   "c": "#E9D27A"
+  },
+  {
+   "b": 58.0,
+   "t": "This is the last call you'll ever take",
+   "es": "Este es tu último telón",
+   "p": [
+    58.0,
+    58.167,
+    58.333,
+    58.5,
+    58.833,
+    59.0,
+    59.167,
+    59.5
+   ],
+   "f": 60.031,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

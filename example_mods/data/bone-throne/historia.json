@@ -1,0 +1,36 @@
+{
+ "antes": [
+  {
+   "q": "rey",
+   "t": "MIL AÑOS SENTADO SOBRE LOS QUE ME CREYERON. ¿SABES QUÉ PIDEN?"
+  },
+  {
+   "q": "tails",
+   "t": "Que te calles."
+  },
+  {
+   "q": "rey",
+   "t": "QUE CANTE ALGUIEN MÁS.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "",
+   "t": "El trono se hunde. El Rey Hueco no intenta levantarse."
+  },
+  {
+   "q": "rey",
+   "t": "YA NO TENGO NOMBRE. LO GASTÉ."
+  },
+  {
+   "q": "tails",
+   "t": "Entonces te presto el mío, hasta que encuentres otro."
+  },
+  {
+   "q": "",
+   "t": "El suelo es de cinta magnética. Se mueve. Debajo, cien bocas toman aire a la vez.",
+   "golpe": true
+  }
+ ]
+}

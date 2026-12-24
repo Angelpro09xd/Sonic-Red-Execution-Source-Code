@@ -1,0 +1,31 @@
+{
+ "antes": [
+  {
+   "q": "locutor",
+   "t": "¡Son las tres y trece y estamos EN DIRECTO! Tenemos una llamada en la línea uno."
+  },
+  {
+   "q": "tails",
+   "t": "¿Quién llama?"
+  },
+  {
+   "q": "locutor",
+   "t": "Un oyente fiel. El primero. Dice que tiene dos colas.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "locutor",
+   "t": "Cuatro millones de aparatos encendidos, amigos. Cuatro millones de bocas abiertas."
+  },
+  {
+   "q": "tails",
+   "t": "Apágalo."
+  },
+  {
+   "q": "locutor",
+   "t": "¿Apagarlo? No hay interruptor. Llevo desde el sesenta y tres buscándolo."
+  }
+ ]
+}

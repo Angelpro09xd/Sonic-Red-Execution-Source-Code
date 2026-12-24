@@ -1,0 +1,23 @@
+{
+ "filtro": "alba",
+ "bpm": 92,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "baile",
+   "de": 19,
+   "a": 27,
+   "modo": "cuna",
+   "fuerza": 0.6
+  },
+  {
+   "tipo": "baile",
+   "de": 37,
+   "a": 45,
+   "modo": "ola",
+   "fuerza": 0.7
+  }
+ ],
+ "sustos": []
+}

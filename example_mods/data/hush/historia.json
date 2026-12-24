@@ -1,0 +1,43 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "La cinta cambió de manos esa misma semana. Costó dos monedas en un mercadillo."
+  },
+  {
+   "q": "",
+   "t": "La compró una enfermera de noche. Quería una nana que no se acabara nunca."
+  },
+  {
+   "q": "tails",
+   "t": "¿Dónde estoy? Yo... estaba en el suelo del taller."
+  },
+  {
+   "q": "nana",
+   "t": "Estás donde suena la cinta, zorrito. Solo existes mientras alguien escucha."
+  },
+  {
+   "q": "tails",
+   "t": "¿Quién está escuchando?"
+  },
+  {
+   "q": "nana",
+   "t": "Ellos. Treinta y uno. Mira qué quietos.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "tails",
+   "t": "Esa melodía... Sonic me la cantaba cuando no podía dormir."
+  },
+  {
+   "q": "nana",
+   "t": "Entonces ya sabes cómo termina."
+  },
+  {
+   "q": "",
+   "t": "Tails cuenta las camas. Treinta y una ocupadas. La treinta y dos tiene su nombre."
+  }
+ ]
+}

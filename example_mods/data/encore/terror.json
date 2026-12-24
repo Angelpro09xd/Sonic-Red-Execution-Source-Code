@@ -1,0 +1,36 @@
+{
+ "filtro": "tijera",
+ "bpm": 138,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "esquiva",
+   "de": 24,
+   "a": 34,
+   "en": [
+    25,
+    29,
+    33
+   ]
+  },
+  {
+   "tipo": "baile",
+   "de": 44,
+   "a": 52,
+   "modo": "giro",
+   "fuerza": 0.6
+  },
+  {
+   "tipo": "baile",
+   "de": 56,
+   "a": 64,
+   "modo": "ola",
+   "fuerza": 1
+  }
+ ],
+ "sustos": [
+  24,
+  52
+ ]
+}

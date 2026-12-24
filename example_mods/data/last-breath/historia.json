@@ -1,0 +1,34 @@
+{
+ "antes": [
+  {
+   "q": "tails",
+   "t": "¿Grabar qué?"
+  },
+  {
+   "q": "sonic",
+   "t": "Lo que nunca les dejaron tener. Un poco de silencio."
+  },
+  {
+   "q": "tails",
+   "t": "Si lo hacemos, nosotros también nos borramos."
+  },
+  {
+   "q": "sonic",
+   "t": "Ya. ¿Cantamos una última?"
+  }
+ ],
+ "despues": [
+  {
+   "q": "",
+   "t": "La cinta está en blanco."
+  },
+  {
+   "q": "",
+   "t": "Has caído {caidas} veces. Ninguna quedó grabada."
+  },
+  {
+   "q": "",
+   "t": "Gracias por escuchar."
+  }
+ ]
+}

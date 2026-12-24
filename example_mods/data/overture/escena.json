@@ -1,0 +1,77 @@
+{
+ "titulo": "Overture",
+ "lema": "Hay correas en los asientos",
+ "bpm": 168,
+ "desfase": 50,
+ "intro": 6,
+ "fin": 81,
+ "despierta": 4,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "teatro1",
+   1.5
+  ],
+  [
+   18,
+   "teatro2",
+   0.15
+  ],
+  [
+   42,
+   "teatro1",
+   1.5
+  ],
+  [
+   50,
+   "teatro0",
+   1.5
+  ],
+  [
+   54,
+   "teatro1",
+   1.5
+  ],
+  [
+   56,
+   "teatro2",
+   0.15
+  ],
+  [
+   64,
+   "teatro3",
+   0.15
+  ],
+  [
+   80,
+   "teatro1",
+   1.5
+  ]
+ ],
+ "grandes": [
+  26,
+  64
+ ],
+ "medianos": [
+  6,
+  14,
+  18,
+  34,
+  42,
+  50,
+  54,
+  56,
+  72,
+  80
+ ],
+ "golpes": [
+  22,
+  30,
+  38,
+  60,
+  68,
+  76
+ ],
+ "focos": []
+}

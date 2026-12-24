@@ -1,0 +1,32 @@
+{
+ "antes": [
+  {
+   "q": "legion",
+   "t": "SOMOS EL HAMBRE QUE CANTA. SOMOS {caidas} CAÍDAS TUYAS."
+  },
+  {
+   "q": "tails",
+   "t": "Venga, entonces. Una más."
+  },
+  {
+   "q": "legion",
+   "t": "CANTA CON NOSOTROS O CANTA DENTRO DE NOSOTROS.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "",
+   "t": "Las costuras ceden una a una. Pero la bobina sigue girando."
+  },
+  {
+   "q": "tails",
+   "t": "No se puede quemar. No se puede parar. No se puede romper."
+  },
+  {
+   "q": "sonic",
+   "t": "Oye, colega. ¿Y grabar encima?",
+   "golpe": true
+  }
+ ]
+}

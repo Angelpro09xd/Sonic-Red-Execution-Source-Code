@@ -1,0 +1,309 @@
+{
+ "bpm": 118,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 4.0,
+   "t": "Good evening, ladies and gentlemen",
+   "es": "Buenas noches, señoras y señores",
+   "p": [
+    4.0,
+    4.25,
+    4.75,
+    5.0,
+    5.25
+   ],
+   "f": 6.0,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 6.0,
+   "t": "This is the voice you will hear again",
+   "es": "Esta es la voz que volverán a oír",
+   "p": [
+    6.0,
+    6.188,
+    6.375,
+    6.5,
+    6.75,
+    6.875,
+    7.0,
+    7.188
+   ],
+   "f": 7.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 8.0,
+   "t": "Three thirteen in every home",
+   "es": "Las tres y trece en cada hogar",
+   "p": [
+    8.0,
+    8.375,
+    8.75,
+    8.875,
+    9.25
+   ],
+   "f": 9.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 10.0,
+   "t": "You are never quite alone",
+   "es": "Nunca están del todo solos",
+   "p": [
+    10.0,
+    10.25,
+    10.5,
+    10.875,
+    11.0
+   ],
+   "f": 11.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 12.0,
+   "t": "I see myself on every screen",
+   "es": "Me veo en todas las pantallas",
+   "p": [
+    12.0,
+    12.25,
+    12.375,
+    12.75,
+    13.0,
+    13.25
+   ],
+   "f": 13.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 14.0,
+   "t": "Saying the words I'd never mean",
+   "es": "Diciendo lo que nunca diría",
+   "p": [
+    14.0,
+    14.25,
+    14.5,
+    14.625,
+    14.75,
+    15.25
+   ],
+   "f": 15.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 20.0,
+   "t": "Dead air, dead air, don't touch the dial",
+   "es": "Aire muerto, no toque el dial",
+   "p": [
+    20.0,
+    20.25,
+    20.375,
+    20.5,
+    20.75,
+    21.0,
+    21.125,
+    21.25
+   ],
+   "f": 21.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 22.0,
+   "t": "Stay with us, stay for a little while",
+   "es": "Quédese, quédese un ratito",
+   "p": [
+    22.0,
+    22.25,
+    22.375,
+    22.5,
+    22.75,
+    23.0,
+    23.125,
+    23.5
+   ],
+   "f": 23.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 24.0,
+   "t": "Dead air, dead air, we're in your head",
+   "es": "Aire muerto, estamos en su cabeza",
+   "p": [
+    24.0,
+    24.188,
+    24.375,
+    24.5,
+    24.688,
+    24.875,
+    25.0,
+    25.25
+   ],
+   "f": 25.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 26.0,
+   "t": "All of our listeners are dead",
+   "es": "Todos nuestros oyentes han muerto",
+   "p": [
+    26.0,
+    26.25,
+    26.375,
+    26.5,
+    27.125,
+    27.25
+   ],
+   "f": 27.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 36.0,
+   "t": "Here is the weather: ash and then rain",
+   "es": "El tiempo: ceniza, y después lluvia",
+   "p": [
+    36.0,
+    36.25,
+    36.375,
+    36.5,
+    36.875,
+    37.0,
+    37.25,
+    37.375
+   ],
+   "f": 37.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 38.0,
+   "t": "Here is the news: you did it again",
+   "es": "Las noticias: lo has vuelto a hacer",
+   "p": [
+    38.0,
+    38.188,
+    38.375,
+    38.5,
+    38.75,
+    38.875,
+    39.0,
+    39.188
+   ],
+   "f": 39.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 40.0,
+   "t": "Millions are humming my lullaby",
+   "es": "Millones tararean mi canción de cuna",
+   "p": [
+    40.0,
+    40.375,
+    40.5,
+    40.875,
+    41.0
+   ],
+   "f": 41.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 42.0,
+   "t": "Millions of windows and no one outside",
+   "es": "Millones de ventanas y nadie en la calle",
+   "p": [
+    42.0,
+    42.375,
+    42.5,
+    42.875,
+    43.0,
+    43.25,
+    43.375
+   ],
+   "f": 43.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 46.0,
+   "t": "Dead air, dead air, don't touch the dial",
+   "es": "Aire muerto, no toque el dial",
+   "p": [
+    46.0,
+    46.25,
+    46.375,
+    46.5,
+    46.75,
+    47.0,
+    47.125,
+    47.25
+   ],
+   "f": 47.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 48.0,
+   "t": "Turn it off, turn it off for a while",
+   "es": "Apágalo, apágalo un rato",
+   "p": [
+    48.0,
+    48.25,
+    48.375,
+    48.5,
+    48.75,
+    49.0,
+    49.125,
+    49.25,
+    49.5
+   ],
+   "f": 49.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 50.0,
+   "t": "Dead air, dead air, we're in your head",
+   "es": "Aire muerto, estamos en su cabeza",
+   "p": [
+    50.0,
+    50.188,
+    50.375,
+    50.5,
+    50.688,
+    50.875,
+    51.0,
+    51.25
+   ],
+   "f": 51.875,
+   "q": "locutor",
+   "c": "#7FE9FF"
+  },
+  {
+   "b": 52.0,
+   "t": "I'll be the silence instead",
+   "es": "Yo seré el silencio",
+   "p": [
+    52.0,
+    52.25,
+    52.375,
+    52.5,
+    53.0
+   ],
+   "f": 53.875,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

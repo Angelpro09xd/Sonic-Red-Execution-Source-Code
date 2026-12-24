@@ -1,0 +1,31 @@
+{
+ "filtro": "sonambulo",
+ "bpm": 140,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "oxigeno",
+   "de": 24,
+   "a": 32
+  },
+  {
+   "tipo": "baile",
+   "de": 38,
+   "a": 46,
+   "modo": "cuna",
+   "fuerza": 1
+  },
+  {
+   "tipo": "baile",
+   "de": 54,
+   "a": 62,
+   "modo": "ola",
+   "fuerza": 1
+  }
+ ],
+ "sustos": [
+  32,
+  54
+ ]
+}

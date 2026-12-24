@@ -1,0 +1,41 @@
+{
+ "storyName": "Week 4",
+ "difficulties": "Hard",
+ "hideFreeplay": false,
+ "weekBackground": "cara-b-orfanato",
+ "weekBefore": "tres-voces",
+ "freeplayColor": [
+  242,
+  167,
+  195
+ ],
+ "startUnlocked": true,
+ "hideStoryMode": false,
+ "songs": [
+  [
+   "hush",
+   "nana",
+   [
+    242,
+    167,
+    195
+   ]
+  ],
+  [
+   "cradle fall",
+   "nana",
+   [
+    242,
+    130,
+    170
+   ]
+  ]
+ ],
+ "weekCharacters": [
+  "",
+  "",
+  ""
+ ],
+ "hiddenUntilUnlocked": false,
+ "weekName": "Treinta y una camas"
+}

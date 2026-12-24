@@ -1,5 +1,11 @@
 Tails-Knuckles-Eggman
 BF
 tres-voces
+cara-b-4
+cara-b-5
+cara-b-6
+cara-b-7
+cara-b-8
+cara-b-9
 place-name
 a

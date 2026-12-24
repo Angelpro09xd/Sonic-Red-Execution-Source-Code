@@ -1,0 +1,295 @@
+{
+ "bpm": 172,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 8.0,
+   "t": "Black wings, black wings, count to three",
+   "es": "Alas negras, cuenta hasta tres",
+   "p": [
+    8.0,
+    8.25,
+    8.375,
+    8.5,
+    8.75,
+    9.0,
+    9.25
+   ],
+   "f": 9.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 10.0,
+   "t": "One has got your voice for me",
+   "es": "Una me trae tu voz",
+   "p": [
+    10.0,
+    10.188,
+    10.375,
+    10.5,
+    10.75,
+    11.0,
+    11.25
+   ],
+   "f": 11.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 12.0,
+   "t": "Tape and ribbon in its beak",
+   "es": "Con la cinta en el pico",
+   "p": [
+    12.0,
+    12.375,
+    12.5,
+    12.875,
+    13.0,
+    13.25
+   ],
+   "f": 13.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 14.0,
+   "t": "Listen, listen, hear it speak",
+   "es": "Escucha, escucha cómo habla",
+   "p": [
+    14.0,
+    14.5,
+    14.875,
+    15.0,
+    15.25
+   ],
+   "f": 15.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 16.0,
+   "t": "Running, running, corn and night",
+   "es": "Corriendo, entre maíz y noche",
+   "p": [
+    16.0,
+    16.375,
+    16.75,
+    17.0,
+    17.25
+   ],
+   "f": 17.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 18.0,
+   "t": "Every shadow knows my light",
+   "es": "Cada sombra conoce mi luz",
+   "p": [
+    18.0,
+    18.5,
+    18.875,
+    19.0,
+    19.25
+   ],
+   "f": 19.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 28.0,
+   "t": "Caw, caw, the sky is full",
+   "es": "El cielo está lleno",
+   "p": [
+    28.0,
+    28.25,
+    28.5,
+    29.0,
+    29.25,
+    29.5
+   ],
+   "f": 30.0,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 30.0,
+   "t": "Caw, caw, of teeth to pull",
+   "es": "De dientes que arrancar",
+   "p": [
+    30.0,
+    30.375,
+    30.5,
+    31.0,
+    31.188,
+    31.375
+   ],
+   "f": 31.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 32.0,
+   "t": "They will take you piece by piece",
+   "es": "Te llevarán a pedazos",
+   "p": [
+    32.0,
+    32.25,
+    32.5,
+    32.688,
+    32.875,
+    33.0,
+    33.25
+   ],
+   "f": 33.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 34.0,
+   "t": "They will never let you cease",
+   "es": "Nunca te dejarán parar",
+   "p": [
+    34.0,
+    34.25,
+    34.375,
+    34.75,
+    35.0,
+    35.25
+   ],
+   "f": 35.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 44.0,
+   "t": "Did you think the loop would end?",
+   "es": "¿Creías que el bucle acabaría?",
+   "p": [
+    44.0,
+    44.25,
+    44.375,
+    44.5,
+    44.75,
+    45.0,
+    45.25
+   ],
+   "f": 45.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 46.0,
+   "t": "You have buried every friend",
+   "es": "Has enterrado a todos tus amigos",
+   "p": [
+    46.0,
+    46.188,
+    46.375,
+    46.75,
+    47.25
+   ],
+   "f": 47.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 48.0,
+   "t": "If I've done this all before",
+   "es": "Si todo esto ya lo hice antes",
+   "p": [
+    48.0,
+    48.25,
+    48.375,
+    48.5,
+    48.75,
+    49.0
+   ],
+   "f": 49.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 50.0,
+   "t": "I won't do it anymore",
+   "es": "No lo haré nunca más",
+   "p": [
+    50.0,
+    50.188,
+    50.375,
+    50.5,
+    50.75
+   ],
+   "f": 51.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 64.0,
+   "t": "Caw, caw, the sky is full",
+   "es": "El cielo está lleno",
+   "p": [
+    64.0,
+    64.25,
+    64.5,
+    65.0,
+    65.25,
+    65.5
+   ],
+   "f": 66.0,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 66.0,
+   "t": "Caw, caw, of teeth to pull",
+   "es": "De dientes que arrancar",
+   "p": [
+    66.0,
+    66.375,
+    66.5,
+    67.0,
+    67.188,
+    67.375
+   ],
+   "f": 67.875,
+   "q": "espantajo",
+   "c": "#FF8A2B"
+  },
+  {
+   "b": 68.0,
+   "t": "Take the night and set me free",
+   "es": "Llevaos la noche y dejadme libre",
+   "p": [
+    68.0,
+    68.25,
+    68.5,
+    68.688,
+    68.875,
+    69.0,
+    69.25
+   ],
+   "f": 69.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 70.0,
+   "t": "Bring my own voice back to me",
+   "es": "Traedme de vuelta mi voz",
+   "p": [
+    70.0,
+    70.25,
+    70.375,
+    70.5,
+    70.75,
+    71.0,
+    71.25
+   ],
+   "f": 71.875,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

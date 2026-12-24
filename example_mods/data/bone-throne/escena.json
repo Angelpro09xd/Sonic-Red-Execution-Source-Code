@@ -1,0 +1,74 @@
+{
+ "titulo": "Bone throne",
+ "lema": "Diez mil muertos y sitio para más",
+ "bpm": 196,
+ "desfase": 50,
+ "intro": 6,
+ "fin": 89,
+ "despierta": 4,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "osario2",
+   0.15
+  ],
+  [
+   8,
+   "osario1",
+   1.5
+  ],
+  [
+   16,
+   "osario2",
+   0.15
+  ],
+  [
+   36,
+   "osario3",
+   0.15
+  ],
+  [
+   44,
+   "osario1",
+   1.5
+  ],
+  [
+   56,
+   "osario3",
+   0.15
+  ],
+  [
+   88,
+   "osario1",
+   1.5
+  ]
+ ],
+ "grandes": [
+  28,
+  64
+ ],
+ "medianos": [
+  8,
+  16,
+  20,
+  36,
+  44,
+  52,
+  56,
+  72,
+  88
+ ],
+ "golpes": [
+  4,
+  24,
+  32,
+  40,
+  60,
+  68,
+  76,
+  80,
+  84
+ ],
+ "focos": []
+}

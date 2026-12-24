@@ -1,0 +1,41 @@
+{
+ "storyName": "Week 6",
+ "difficulties": "Hard",
+ "hideFreeplay": false,
+ "weekBackground": "cara-b-trigal",
+ "weekBefore": "cara-b-5",
+ "freeplayColor": [
+  255,
+  138,
+  43
+ ],
+ "startUnlocked": true,
+ "hideStoryMode": false,
+ "songs": [
+  [
+   "harvest",
+   "espantajo",
+   [
+    255,
+    138,
+    43
+   ]
+  ],
+  [
+   "crows",
+   "espantajo",
+   [
+    214,
+    70,
+    20
+   ]
+  ]
+ ],
+ "weekCharacters": [
+  "",
+  "",
+  ""
+ ],
+ "hiddenUntilUnlocked": false,
+ "weekName": "Lo que se siembra"
+}

@@ -1,0 +1,36 @@
+{
+ "antes": [
+  {
+   "q": "espantajo",
+   "t": "Los cuervos no comen grano. Comen lo que se te olvida."
+  },
+  {
+   "q": "tails",
+   "t": "¿Qué se me ha olvidado?"
+  },
+  {
+   "q": "espantajo",
+   "t": "El hambre estaba en la cinta antes que tú. Corre. Ya te huelen.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "espantajo",
+   "t": "Quítame el cuervo del pecho. No me deja recordar a mi hijo."
+  },
+  {
+   "q": "",
+   "t": "Tails mete la mano en la paja. El cuervo tiene un nombre en el pico. Lo suelta."
+  },
+  {
+   "q": "",
+   "t": "Llueve sobre el campo por primera vez en seiscientas vidas."
+  },
+  {
+   "q": "",
+   "t": "La cinta viaja en correo certificado a una emisora de provincias.",
+   "golpe": true
+  }
+ ]
+}

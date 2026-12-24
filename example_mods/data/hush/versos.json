@@ -1,0 +1,333 @@
+{
+ "bpm": 100,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 4.0,
+   "t": "Hush, little fox, don't say a word",
+   "es": "Calla, zorrito, no digas nada",
+   "p": [
+    4.0,
+    4.167,
+    4.5,
+    4.833,
+    5.0,
+    5.167,
+    5.333
+   ],
+   "f": 5.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 6.0,
+   "t": "Nursery walls have always heard",
+   "es": "Las paredes de este cuarto siempre oyen",
+   "p": [
+    6.0,
+    6.833,
+    7.0,
+    7.167,
+    7.5
+   ],
+   "f": 8.031,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 8.0,
+   "t": "Thirtyone beds and thirtyone sheets",
+   "es": "Treinta y una camas, treinta y una sábanas",
+   "p": [
+    8.0,
+    8.5,
+    8.833,
+    9.0,
+    9.5
+   ],
+   "f": 10.031,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 10.0,
+   "t": "Nobody breathes and nobody weeps",
+   "es": "Nadie respira y nadie llora",
+   "p": [
+    10.0,
+    10.5,
+    10.667,
+    10.833,
+    11.5
+   ],
+   "f": 12.031,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 12.0,
+   "t": "Who put the tape beside their heads?",
+   "es": "¿Quién puso la cinta junto a sus cabezas?",
+   "p": [
+    12.0,
+    12.333,
+    12.5,
+    12.833,
+    13.0,
+    13.333,
+    13.5
+   ],
+   "f": 14.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 14.0,
+   "t": "Why is there frost on all their beds?",
+   "es": "¿Por qué hay escarcha en sus camas?",
+   "p": [
+    14.0,
+    14.167,
+    14.333,
+    14.5,
+    14.833,
+    15.0,
+    15.167,
+    15.333
+   ],
+   "f": 15.958,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 20.0,
+   "t": "Sleep, sleep, sleep inside my song",
+   "es": "Duerme, duerme dentro de mi canción",
+   "p": [
+    20.0,
+    20.333,
+    20.5,
+    20.667,
+    21.167,
+    21.333
+   ],
+   "f": 21.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 22.0,
+   "t": "Close your eyes, it won't take long",
+   "es": "Cierra los ojos, no tardará",
+   "p": [
+    22.0,
+    22.333,
+    22.5,
+    22.833,
+    23.0,
+    23.167,
+    23.333
+   ],
+   "f": 23.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 24.0,
+   "t": "I will hold your breath for you",
+   "es": "Yo aguantaré tu aliento por ti",
+   "p": [
+    24.0,
+    24.333,
+    24.5,
+    24.667,
+    24.833,
+    25.167,
+    25.333
+   ],
+   "f": 25.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 26.0,
+   "t": "I will hold it till you're blue",
+   "es": "Lo aguantaré hasta que estés azul",
+   "p": [
+    26.0,
+    26.333,
+    26.5,
+    26.833,
+    27.0,
+    27.167,
+    27.333
+   ],
+   "f": 27.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 36.0,
+   "t": "Press on the button, hear him sing",
+   "es": "Aprieto el botón y le oigo cantar",
+   "p": [
+    36.0,
+    36.167,
+    36.333,
+    36.5,
+    37.0,
+    37.167,
+    37.333
+   ],
+   "f": 37.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 38.0,
+   "t": "All of my children listening",
+   "es": "Todos mis niños escuchando",
+   "p": [
+    38.0,
+    38.333,
+    38.5,
+    38.833,
+    39.167
+   ],
+   "f": 40.031,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 40.0,
+   "t": "That is my voice inside their dreams",
+   "es": "Esa es mi voz dentro de sus sueños",
+   "p": [
+    40.0,
+    40.333,
+    40.5,
+    40.833,
+    41.0,
+    41.333,
+    41.5
+   ],
+   "f": 42.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 42.0,
+   "t": "Nobody wakes, no matter who screams",
+   "es": "Nadie despierta, grite quien grite",
+   "p": [
+    42.0,
+    42.5,
+    42.833,
+    43.0,
+    43.333,
+    43.5
+   ],
+   "f": 44.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 44.0,
+   "t": "Rockabye, the lights are low",
+   "es": "A dormir, que ya no hay luz",
+   "p": [
+    44.0,
+    44.833,
+    45.0,
+    45.167,
+    45.333
+   ],
+   "f": 45.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 46.0,
+   "t": "Hush, my love, I won't let go",
+   "es": "Calla, mi amor, no te pienso soltar",
+   "p": [
+    46.0,
+    46.333,
+    46.5,
+    46.667,
+    46.833,
+    47.167,
+    47.333
+   ],
+   "f": 47.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 50.0,
+   "t": "Sleep, sleep, sleep inside my song",
+   "es": "Duerme, duerme dentro de mi canción",
+   "p": [
+    50.0,
+    50.333,
+    50.5,
+    50.667,
+    51.167,
+    51.333
+   ],
+   "f": 51.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 52.0,
+   "t": "Wake, wake, wake, you've slept too long",
+   "es": "Despertad, habéis dormido demasiado",
+   "p": [
+    52.0,
+    52.333,
+    52.5,
+    52.833,
+    53.0,
+    53.167,
+    53.333
+   ],
+   "f": 53.958,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 54.0,
+   "t": "I will hold your breath for you",
+   "es": "Yo aguantaré tu aliento por ti",
+   "p": [
+    54.0,
+    54.333,
+    54.5,
+    54.667,
+    54.833,
+    55.167,
+    55.333
+   ],
+   "f": 55.958,
+   "q": "nana",
+   "c": "#F2A7C3"
+  },
+  {
+   "b": 56.0,
+   "t": "Breathe again, I'll breathe for you",
+   "es": "Respirad, yo respiraré por vosotros",
+   "p": [
+    56.0,
+    56.333,
+    56.833,
+    57.0,
+    57.167,
+    57.333
+   ],
+   "f": 57.958,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

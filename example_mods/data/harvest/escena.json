@@ -1,0 +1,57 @@
+{
+ "titulo": "Harvest",
+ "lema": "Riega con susurros",
+ "bpm": 108,
+ "desfase": 50,
+ "intro": 4,
+ "fin": 59,
+ "despierta": 2,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "trigal1",
+   1.5
+  ],
+  [
+   20,
+   "trigal2",
+   0.15
+  ],
+  [
+   36,
+   "trigal1",
+   1.5
+  ],
+  [
+   46,
+   "trigal3",
+   0.15
+  ],
+  [
+   58,
+   "trigal0",
+   1.5
+  ]
+ ],
+ "grandes": [
+  20,
+  46
+ ],
+ "medianos": [
+  4,
+  12,
+  16,
+  28,
+  36,
+  44,
+  54,
+  58
+ ],
+ "golpes": [
+  24,
+  32,
+  50
+ ],
+ "focos": []
+}

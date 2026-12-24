@@ -1,0 +1,49 @@
+{
+ "filtro": "trono",
+ "bpm": 196,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "esquiva",
+   "de": 36,
+   "a": 44,
+   "en": [
+    37,
+    41
+   ]
+  },
+  {
+   "tipo": "baile",
+   "de": 28,
+   "a": 36,
+   "modo": "ola",
+   "fuerza": 1
+  },
+  {
+   "tipo": "oxigeno",
+   "de": 56,
+   "a": 64
+  },
+  {
+   "tipo": "baile",
+   "de": 64,
+   "a": 76,
+   "modo": "giro",
+   "fuerza": 0.6
+  },
+  {
+   "tipo": "esquiva",
+   "de": 78,
+   "a": 87,
+   "en": [
+    79,
+    83
+   ]
+  }
+ ],
+ "sustos": [
+  36,
+  64
+ ]
+}

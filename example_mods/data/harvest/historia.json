@@ -1,0 +1,35 @@
+{
+ "antes": [
+  {
+   "q": "",
+   "t": "Un granjero la tocó en el tractor, por no trabajar en silencio. Esa primavera no salió trigo."
+  },
+  {
+   "q": "espantajo",
+   "t": "Seiscientas veces has pasado por aquí, zorro. Seiscientas veces me has dicho que es la primera."
+  },
+  {
+   "q": "tails",
+   "t": "Es la primera."
+  },
+  {
+   "q": "espantajo",
+   "t": "Seiscientas una.",
+   "golpe": true
+  }
+ ],
+ "despues": [
+  {
+   "q": "",
+   "t": "Bajo cada espiga hay una cruz. En cada cruz, dos colas talladas a cuchillo."
+  },
+  {
+   "q": "tails",
+   "t": "Son todas mías."
+  },
+  {
+   "q": "espantajo",
+   "t": "Cada vez que rebobinan, brota otra. Yo solo las riego."
+  }
+ ]
+}

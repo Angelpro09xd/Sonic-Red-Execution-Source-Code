@@ -1,0 +1,59 @@
+{
+ "titulo": "Side B",
+ "lema": "La otra cara de la cinta",
+ "bpm": 126,
+ "desfase": 50,
+ "intro": 4,
+ "fin": 71,
+ "despierta": 2,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "cinta1",
+   1.5
+  ],
+  [
+   16,
+   "cinta2",
+   0.15
+  ],
+  [
+   36,
+   "cinta1",
+   1.5
+  ],
+  [
+   54,
+   "cinta3",
+   0.15
+  ],
+  [
+   70,
+   "cinta1",
+   1.5
+  ]
+ ],
+ "grandes": [
+  20,
+  54
+ ],
+ "medianos": [
+  4,
+  12,
+  16,
+  28,
+  36,
+  44,
+  52,
+  62,
+  70
+ ],
+ "golpes": [
+  24,
+  32,
+  58,
+  66
+ ],
+ "focos": []
+}

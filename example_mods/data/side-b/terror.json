@@ -1,0 +1,31 @@
+{
+ "filtro": "carab",
+ "bpm": 126,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "baile",
+   "de": 28,
+   "a": 36,
+   "modo": "cruce",
+   "fuerza": 1
+  },
+  {
+   "tipo": "oscuridad",
+   "de": 36,
+   "a": 42
+  },
+  {
+   "tipo": "baile",
+   "de": 54,
+   "a": 64,
+   "modo": "cuna",
+   "fuerza": 1
+  }
+ ],
+ "sustos": [
+  20,
+  54
+ ]
+}

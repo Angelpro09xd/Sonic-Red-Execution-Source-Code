@@ -1,0 +1,24 @@
+{
+ "filtro": "sinsenal",
+ "bpm": 118,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
+  {
+   "tipo": "interferencia",
+   "de": 24,
+   "a": 34
+  },
+  {
+   "tipo": "baile",
+   "de": 46,
+   "a": 58,
+   "modo": "cruce",
+   "fuerza": 1
+  }
+ ],
+ "sustos": [
+  20,
+  46
+ ]
+}
