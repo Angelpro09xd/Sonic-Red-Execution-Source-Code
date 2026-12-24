@@ -93,6 +93,7 @@ class BattleHud extends FlxGroup
 			o.update(elapsed);
 			barra.setPosition(o.x + o.width / 2 - 330, o.y + o.height / 2 - 22);
 			barra.visible = o.visible;
+			barra.flipX = game.jugadorIzquierda;
 			vida.uTime.value = [tiempo % 600];
 			vida.uSplit.value = [1 - o.percent / 100];
 			vida.uBeat.value = [pulso];

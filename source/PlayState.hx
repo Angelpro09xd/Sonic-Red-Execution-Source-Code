@@ -137,6 +137,10 @@ class PlayState extends MusicBeatState
 	public var modchartSaves:Map<String, FlxSave> = new Map();
 	#end
 
+	/** El jugador está a la izquierda en este escenario: sus flechas y su lado de la barra van con él. **/
+	public var jugadorIzquierda(get, never):Bool;
+	inline function get_jugadorIzquierda():Bool return BF_X < DAD_X;
+
 	public var BF_X:Float = 770;
 	public var BF_Y:Float = 100;
 	public var DAD_X:Float = 100;
@@ -2169,6 +2173,12 @@ class PlayState extends MusicBeatState
 
 			generateStaticArrows(0);
 			generateStaticArrows(1);
+			if (jugadorIzquierda && !ClientPrefs.middleScroll)
+				for (i in 0...playerStrums.length) {
+					var x:Float = playerStrums.members[i].x;
+					playerStrums.members[i].x = opponentStrums.members[i].x;
+					opponentStrums.members[i].x = x;
+				}
 			for (i in 0...playerStrums.length) {
 				setOnLuas('defaultPlayerStrumX' + i, playerStrums.members[i].x);
 				setOnLuas('defaultPlayerStrumY' + i, playerStrums.members[i].y);
@@ -3138,6 +3148,13 @@ class PlayState extends MusicBeatState
 
 		iconP1.x = healthBar.x + (healthBar.width * (FlxMath.remapToRange(healthBar.percent, 0, 100, 100, 0) * 0.01)) + (150 * iconP1.scale.x - 150) / 2 - iconOffset;
 		iconP2.x = healthBar.x + (healthBar.width * (FlxMath.remapToRange(healthBar.percent, 0, 100, 100, 0) * 0.01)) - (150 * iconP2.scale.x) / 2 - iconOffset * 2;
+		if (jugadorIzquierda)
+		{
+			var corte:Float = healthBar.x + healthBar.width * healthBar.percent * 0.01;
+			iconP1.x = corte - (150 * iconP1.scale.x) / 2 - iconOffset * 2;
+			iconP2.x = corte + (150 * iconP2.scale.x - 150) / 2 - iconOffset;
+		}
+		iconP1.flipX = iconP2.flipX = healthBar.flipX = jugadorIzquierda;
 
 		if (health > 2)
 			health = 2;
