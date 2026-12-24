@@ -1,10 +1,6 @@
 {
  "antes": [
   {
-   "q": "",
-   "t": "El Guardián lleva semanas sin dormir. Cava de noche. Graba un nombre en cada piedra antes de que muera su dueño."
-  },
-  {
    "q": "guardian",
    "t": "No te acerques. Aquí abajo todavía respiran."
   },
@@ -14,8 +10,7 @@
   },
   {
    "q": "guardian",
-   "t": "Eso dijiste la última vez.",
-   "golpe": true
+   "t": "Eso dijiste la última vez."
   }
  ],
  "despues": [

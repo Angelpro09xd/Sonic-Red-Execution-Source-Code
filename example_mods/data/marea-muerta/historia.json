@@ -2,16 +2,11 @@
  "antes": [
   {
    "q": "",
-   "t": "Primera garganta. Nerea tocaba la campana para avisar de la marea. Una noche oyó una cinta flotando en el agua, y cantó."
-  },
-  {
-   "q": "",
    "t": "Cuarenta personas bajaron a escucharla. Ninguna subió."
   },
   {
    "q": "nerea",
-   "t": "Baja, zorro. Están todos sentados. Te han guardado un sitio.",
-   "golpe": true
+   "t": "Baja, zorro. Están todos sentados. Te han guardado un sitio."
   }
  ],
  "despues": [

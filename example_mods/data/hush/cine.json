@@ -210,6 +210,40 @@
    {
     "d": 2,
     "m": "orfanato",
+    "amb": "orfanato1",
+    "z": [
+     0.82,
+     0.92
+    ],
+    "x": [
+     -790
+    ],
+    "y": [
+     590,
+     560
+    ],
+    "p": [
+     {
+      "i": "Tails-happy",
+      "x": -800,
+      "y": 820,
+      "flip": true,
+      "quien": "tails"
+     }
+    ],
+    "fx": "cuna",
+    "s": [
+     [
+      0.1,
+      "tails",
+      "Estoy dentro. Sigo dentro de la cinta. Y hay alguien más aquí conmigo.",
+      1.85
+     ]
+    ]
+   },
+   {
+    "d": 2,
+    "m": "orfanato",
     "amb": "orfanato2",
     "z": [
      0.4,
