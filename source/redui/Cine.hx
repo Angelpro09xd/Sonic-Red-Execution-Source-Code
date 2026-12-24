@@ -74,6 +74,8 @@ class Cine extends FlxGroup
 	/** Lo que dice el narrador, por plano y subtítulo. **/
 	var voces:Map<String, openfl.media.Sound> = [];
 	var habla:FlxSound;
+	/** Efectos del lugar: viento, puertas, cuervos, el clic de la cinta. **/
+	var ambiente:FlxSound;
 	var grande:FlxText;
 	var lema:FlxText;
 	var salto:FlxText;
@@ -103,12 +105,15 @@ class Cine extends FlxGroup
 		}
 		habla = new FlxSound();
 		FlxG.sound.list.add(habla);
+		var amb = Idioma.sonido('cine/ambiente/' + nombre);
+		if (amb != null) { ambiente = new FlxSound().loadEmbedded(amb); FlxG.sound.list.add(ambiente); }
 		musica = new FlxSound();
 		musica.loadEmbedded(Paths.music('cine/' + d.musica));
 		FlxG.sound.list.add(musica);
 		FlxG.sound.defaultMusicGroup.add(musica);
 		if (FlxG.sound.music != null) FlxG.sound.music.pause();
 		musica.play();
+		if (ambiente != null) ambiente.play();
 		siguiente();
 	}
 
@@ -288,6 +293,7 @@ class Cine extends FlxGroup
 			v = Math.max(v, cerrando);
 			musica.volume = Math.min(musica.volume, Math.max(0, 1 - cerrando));
 			habla.volume = Math.max(0, 1 - cerrando);
+			if (ambiente != null) ambiente.volume = habla.volume;
 			if (cerrando >= 1.05) { acabar(); return; }
 		}
 		velo.alpha = FlxMath.bound(v, 0, 1);
@@ -318,6 +324,7 @@ class Cine extends FlxGroup
 		habla.stop();
 		FlxG.sound.list.remove(habla, true);
 		habla.destroy();
+		if (ambiente != null) { ambiente.stop(); FlxG.sound.list.remove(ambiente, true); ambiente.destroy(); }
 		FlxG.cameras.remove(camara);
 		FlxG.cameras.remove(camTexto);
 		active = visible = false;

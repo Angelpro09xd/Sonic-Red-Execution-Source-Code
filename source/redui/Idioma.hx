@@ -30,7 +30,12 @@ class Idioma
 	/** Grabación del narrador para esa frase, o null si no hay. **/
 	public static function voz(nombre:String):openfl.media.Sound
 	{
-		var k = 'cine/' + (ingles() ? 'en' : 'es') + '/' + nombre;
+		return sonido('cine/' + (ingles() ? 'en' : 'es') + '/' + nombre);
+	}
+
+	/** Un sonido que puede no existir. **/
+	public static function sonido(k:String):openfl.media.Sound
+	{
 		return ruta('sounds/' + k + '.' + Paths.SOUND_EXT) == null ? null : Paths.sound(k);
 	}
 
