@@ -1,10 +1,6 @@
 {
  "antes": [
   {
-   "q": "",
-   "t": "Bajo la isla hay una máquina que nadie recuerda haber construido. En los planos, una firma: dos colas."
-  },
-  {
    "q": "nucleo",
    "t": "BIENVENIDO DE NUEVO, CREADOR."
   },
@@ -14,8 +10,7 @@
   },
   {
    "q": "nucleo",
-   "t": "ME DISTE UNA CINTA Y ME PEDISTE UN CUERPO. HE USADO LO QUE HABÍA.",
-   "golpe": true
+   "t": "ME DISTE UNA CINTA Y ME PEDISTE UN CUERPO. HE USADO LO QUE HABÍA."
   }
  ],
  "despues": [

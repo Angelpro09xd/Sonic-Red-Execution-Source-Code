@@ -1,114 +1,58 @@
 {
  "filtro": "venas",
- "bpm": 172.0,
- "desfase": 0.0,
- "pausas": [
+ "bpm": 184,
+ "desfase": 50,
+ "pausas": [],
+ "mecanicas": [
   {
-   "de": 8.0,
-   "a": 16.0,
-   "color": "#4A7BFF",
-   "lineas": [
-    {
-     "b": 8.0,
-     "t": "One of us is underground",
-     "p": [
-      8.0,
-      8.25,
-      8.562,
-      8.812,
-      9.062
-     ],
-     "f": 9.937
-    },
-    {
-     "b": 10.0,
-     "t": "One of us still walks around",
-     "p": [
-      10.0,
-      10.25,
-      10.562,
-      10.812,
-      11.062,
-      11.375
-     ],
-     "f": 11.937
-    },
-    {
-     "b": 12.0,
-     "t": "Count the shadows on the floor",
-     "p": [
-      12.0,
-      12.25,
-      12.562,
-      13.062,
-      13.375,
-      13.625
-     ],
-     "f": 13.937
-    },
-    {
-     "b": 14.0,
-     "t": "There were two, now there are four",
-     "p": [
-      14.0,
-      14.25,
-      14.562,
-      14.812,
-      15.062,
-      15.375,
-      15.625
-     ],
-     "f": 15.937
-    }
+   "tipo": "esquiva",
+   "de": 16,
+   "a": 24,
+   "en": [
+    17,
+    21
    ]
   },
   {
-   "de": 28.0,
-   "a": 32.0,
-   "color": "#4A7BFF",
-   "lineas": [
-    {
-     "b": 28.0,
-     "t": "You had one friend, I had one knife",
-     "p": [
-      28.0,
-      28.25,
-      28.438,
-      28.688,
-      28.938,
-      29.188,
-      29.375,
-      29.625
-     ],
-     "f": 29.937
-    },
-    {
-     "b": 30.0,
-     "t": "You kept the tape, I kept your life",
-     "p": [
-      30.0,
-      30.25,
-      30.438,
-      30.688,
-      30.937,
-      31.187,
-      31.375,
-      31.625
-     ],
-     "f": 31.938
-    }
-   ]
-  }
- ],
- "mecanicas": [
-  {
    "tipo": "oscuridad",
-   "de": 32,
-   "a": 36
+   "de": 44,
+   "a": 48
+  },
+  {
+   "tipo": "baile",
+   "de": 36,
+   "a": 44,
+   "modo": "cruce",
+   "fuerza": 1
+  },
+  {
+   "tipo": "baile",
+   "de": 52,
+   "a": 60,
+   "modo": "giro",
+   "fuerza": 0.6
+  },
+  {
+   "tipo": "esquiva",
+   "de": 68,
+   "a": 80,
+   "en": [
+    69,
+    73,
+    77
+   ]
+  },
+  {
+   "tipo": "baile",
+   "de": 80,
+   "a": 96,
+   "modo": "temblor",
+   "fuerza": 0.6
   }
  ],
  "sustos": [
-  16,
-  36
+  24,
+  48,
+  80
  ]
 }

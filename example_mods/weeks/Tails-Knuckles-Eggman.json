@@ -14,20 +14,20 @@
 	"songs": [
 		[
 			"old friend",
-			"tails",
+			"sonic",
 			[
-				146,
-				113,
-				253
+				60,
+				120,
+				255
 			]
 		],
 		[
 			"one friend one enemy",
-			"tails",
+			"sonic-rojo",
 			[
-				146,
-				113,
-				253
+				255,
+				42,
+				60
 			]
 		],
 		[
@@ -64,5 +64,5 @@
 		""
 	],
 	"hiddenUntilUnlocked": false,
-	"weekName": "Custom Week"
+	"weekName": "La cinta contesta"
 }

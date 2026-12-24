@@ -1,0 +1,79 @@
+{
+ "titulo": "Old friend",
+ "lema": "La cinta contesta",
+ "bpm": 170,
+ "desfase": 50,
+ "intro": 6,
+ "fin": 97,
+ "despierta": 4,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "puente1",
+   1.5
+  ],
+  [
+   28,
+   "puente2",
+   0.15
+  ],
+  [
+   44,
+   "puente1",
+   1.5
+  ],
+  [
+   52,
+   "puente2",
+   0.15
+  ],
+  [
+   60,
+   "puente0",
+   1.5
+  ],
+  [
+   64,
+   "puente1",
+   1.5
+  ],
+  [
+   72,
+   "puente3",
+   0.15
+  ],
+  [
+   96,
+   "puente0",
+   1.5
+  ]
+ ],
+ "grandes": [
+  28,
+  84
+ ],
+ "medianos": [
+  8,
+  16,
+  20,
+  36,
+  44,
+  52,
+  60,
+  64,
+  68,
+  72,
+  92,
+  96
+ ],
+ "golpes": [
+  32,
+  40,
+  56,
+  76,
+  80,
+  88
+ ],
+ "focos": []
+}

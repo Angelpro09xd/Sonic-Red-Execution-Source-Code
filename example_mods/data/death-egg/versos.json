@@ -1,0 +1,332 @@
+{
+ "bpm": 150,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 8.0,
+   "t": "Heart of iron, lungs of coal",
+   "es": "Corazón de hierro, pulmones de carbón",
+   "p": [
+    8.0,
+    8.25,
+    8.375,
+    8.75,
+    9.0,
+    9.25
+   ],
+   "f": 9.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 10.0,
+   "t": "You drew me up to hold his soul",
+   "es": "Me dibujaste para guardar su alma",
+   "p": [
+    10.0,
+    10.25,
+    10.375,
+    10.5,
+    10.75,
+    11.0,
+    11.125,
+    11.25
+   ],
+   "f": 11.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 12.0,
+   "t": "Bolt the ribs and weld the spine",
+   "es": "Atornilla las costillas, suelda la columna",
+   "p": [
+    12.0,
+    12.375,
+    12.5,
+    12.75,
+    12.875,
+    13.0,
+    13.25
+   ],
+   "f": 13.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 14.0,
+   "t": "Give me a throat and he is thine",
+   "es": "Dame una garganta y será tuyo",
+   "p": [
+    14.0,
+    14.188,
+    14.375,
+    14.5,
+    14.688,
+    14.875,
+    15.0,
+    15.25
+   ],
+   "f": 15.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 28.0,
+   "t": "I only wanted him to breathe",
+   "es": "Yo solo quería que respirara",
+   "p": [
+    28.0,
+    28.25,
+    28.5,
+    29.0,
+    29.125,
+    29.25
+   ],
+   "f": 29.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 30.0,
+   "t": "I never asked for wires and teeth",
+   "es": "Nunca pedí cables ni dientes",
+   "p": [
+    30.0,
+    30.125,
+    30.5,
+    30.625,
+    30.75,
+    31.0,
+    31.25
+   ],
+   "f": 31.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 32.0,
+   "t": "Build me! Build me higher!",
+   "es": "¡Constrúyeme! ¡Constrúyeme más alto!",
+   "p": [
+    32.0,
+    32.25,
+    32.5,
+    33.0,
+    33.25
+   ],
+   "f": 34.0,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 34.0,
+   "t": "Feed the dead into the fire",
+   "es": "Echa a los muertos al fuego",
+   "p": [
+    34.0,
+    34.375,
+    34.5,
+    34.75,
+    35.0,
+    35.25
+   ],
+   "f": 35.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 36.0,
+   "t": "Build me! Build me whole!",
+   "es": "¡Constrúyeme! ¡Constrúyeme entero!",
+   "p": [
+    36.0,
+    36.25,
+    36.5,
+    36.75,
+    37.25
+   ],
+   "f": 37.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 38.0,
+   "t": "Three more throats and I'm under control",
+   "es": "Tres gargantas más y tomo el control",
+   "p": [
+    38.0,
+    38.188,
+    38.375,
+    38.5,
+    38.75,
+    38.875,
+    39.188
+   ],
+   "f": 39.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 52.0,
+   "t": "Creator, look at what you made",
+   "es": "Creador, mira lo que has hecho",
+   "p": [
+    52.0,
+    52.5,
+    52.688,
+    52.875,
+    53.0,
+    53.25
+   ],
+   "f": 53.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 54.0,
+   "t": "This is not him, I was afraid",
+   "es": "Este no es él. Tenía miedo",
+   "p": [
+    54.0,
+    54.25,
+    54.375,
+    54.5,
+    54.75,
+    55.0,
+    55.125
+   ],
+   "f": 55.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 72.0,
+   "t": "Count the hands that turn the wheel",
+   "es": "Cuenta las manos que giran la rueda",
+   "p": [
+    72.0,
+    72.25,
+    72.375,
+    72.5,
+    72.75,
+    73.0,
+    73.25
+   ],
+   "f": 73.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 74.0,
+   "t": "None of them are left to feel",
+   "es": "A ninguna le queda qué sentir",
+   "p": [
+    74.0,
+    74.25,
+    74.5,
+    74.688,
+    74.875,
+    75.0,
+    75.25
+   ],
+   "f": 75.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 76.0,
+   "t": "I will tear the engine down",
+   "es": "Voy a echar abajo el motor",
+   "p": [
+    76.0,
+    76.188,
+    76.375,
+    76.5,
+    76.75,
+    77.25
+   ],
+   "f": 77.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 78.0,
+   "t": "Even if we both must drown",
+   "es": "Aunque nos ahoguemos los dos",
+   "p": [
+    78.0,
+    78.5,
+    78.75,
+    78.875,
+    79.0,
+    79.25
+   ],
+   "f": 79.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 80.0,
+   "t": "Build me! Build me higher!",
+   "es": "¡Constrúyeme! ¡Constrúyeme más alto!",
+   "p": [
+    80.0,
+    80.25,
+    80.5,
+    81.0,
+    81.25
+   ],
+   "f": 82.0,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 82.0,
+   "t": "Cut the power, kill the fire",
+   "es": "Corta la corriente, apaga el fuego",
+   "p": [
+    82.0,
+    82.375,
+    82.5,
+    82.875,
+    83.0,
+    83.25
+   ],
+   "f": 83.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 84.0,
+   "t": "Build me! Build me whole!",
+   "es": "¡Constrúyeme! ¡Constrúyeme entero!",
+   "p": [
+    84.0,
+    84.25,
+    84.5,
+    84.75,
+    85.25
+   ],
+   "f": 85.875,
+   "q": "nucleo",
+   "c": "#FF8A2A"
+  },
+  {
+   "b": 86.0,
+   "t": "You will never have his soul",
+   "es": "Nunca tendrás su alma",
+   "p": [
+    86.0,
+    86.25,
+    86.375,
+    86.75,
+    87.0,
+    87.25
+   ],
+   "f": 87.875,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

@@ -1,17 +1,12 @@
 {
  "antes": [
   {
-   "q": "",
-   "t": "Llueve. La cosa que lleva a Sonic puesto se sienta en el borde de su propia tumba."
+   "q": "sonic",
+   "t": "No me salves otra vez. Duele."
   },
   {
-   "q": "sonic",
-   "t": "Tails. Ahora soy yo. Solo tengo un minuto."
-  },
-  {
-   "q": "sonic",
-   "t": "No me salves otra vez. Duele.",
-   "golpe": true
+   "q": "tails",
+   "t": "Solo una canción. Quédate una canción."
   }
  ],
  "despues": [
@@ -25,8 +20,7 @@
   },
   {
    "q": "",
-   "t": "Tiene razón. Tails no había abierto la boca.",
-   "golpe": true
+   "t": "Tiene razón. Tails no había abierto la boca."
   }
  ]
 }

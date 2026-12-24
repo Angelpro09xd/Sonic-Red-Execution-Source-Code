@@ -13,11 +13,12 @@ import openfl.filters.ShaderFilter;
 import santuario.SantuarioEclipse;
 import terror.Filtros;
 
+/** `anda`: pasos por compás. `salta`: altura del arco. `vibra`: temblor. `quien`: mueve la boca cuando habla ese personaje. **/
 /** Quién sale en un plano. `i`: personaje, o `*imagen`. Posición y escala van de `x,y,e` a `x2,y2,e2`. **/
-typedef Actor = {i:String, x:Float, y:Float, ?e:Float, ?x2:Float, ?y2:Float, ?e2:Float, ?a:Float, ?a2:Float, ?g:Float, ?g2:Float, ?canta:Float, ?pose:Int, ?negro:Bool, ?de:Float, ?tras:Bool, ?flip:Bool}
+typedef Actor = {i:String, x:Float, y:Float, ?e:Float, ?x2:Float, ?y2:Float, ?e2:Float, ?a:Float, ?a2:Float, ?g:Float, ?g2:Float, ?canta:Float, ?pose:Int, ?negro:Bool, ?de:Float, ?tras:Bool, ?flip:Bool, ?anda:Float, ?salta:Float, ?vibra:Float, ?ease:String, ?quien:String}
 
 /** Un plano: dura `d` compases. `z`,`x`,`y`: cámara de principio a fin. `s`: subtítulos [compás, quién, texto, compases]. `solo`: sin primer término. **/
-typedef Plano = {d:Float, ?m:String, ?amb:String, ?z:Array<Float>, ?x:Array<Float>, ?y:Array<Float>, ?p:Array<Actor>, ?s:Array<Array<Dynamic>>, ?fx:String, ?flash:Float, ?tiembla:Float, ?titulo:Array<String>, ?oscuro:Float, ?funde:Float, ?abre:Float, ?ease:String, ?solo:Bool}
+typedef Plano = {d:Float, ?m:String, ?amb:String, ?z:Array<Float>, ?x:Array<Float>, ?y:Array<Float>, ?p:Array<Actor>, ?s:Array<Array<Dynamic>>, ?fx:String, ?flash:Float, ?tiembla:Float, ?titulo:Array<String>, ?oscuro:Float, ?funde:Float, ?abre:Float, ?ease:String, ?solo:Bool, ?part:String}
 typedef Pelicula = {musica:String, bpm:Float, planos:Array<Plano>}
 
 /**
@@ -65,6 +66,8 @@ class Cine extends FlxGroup
 	var mundo:FlxGroup = new FlxGroup();
 	var piezas:Array<{s:FlxSprite, cy:Float, e:Float, sf:Float, luz:Bool}> = [];
 	var actores:Array<{s:FlxSprite, d:Actor, base:Float, ult:Int}> = [];
+	/** Lluvia, ceniza u hojas del plano. **/
+	var motas:Array<{s:FlxSprite, x:Float, y:Float, vx:Float, vy:Float, g:Float}> = [];
 	var act:Array<Float>;
 	var destello:FlxSprite;
 	var velo:FlxSprite;
@@ -145,7 +148,7 @@ class Cine extends FlxGroup
 	{
 		mundo.forEach(function(b) b.destroy());
 		mundo.clear();
-		piezas = []; actores = []; cielo = null;
+		piezas = []; actores = []; motas = []; cielo = null;
 	}
 
 	function siguiente():Void
@@ -176,6 +179,7 @@ class Cine extends FlxGroup
 		}
 		if (plano.p != null) for (a in plano.p) if (a.tras != true) actor(a);
 		if (plano.m != null && plano.solo != true) for (c in DELANTE) capa(plano.m, c);
+		if (plano.part != null) particulas(plano.part);
 		if (ClientPrefs.shaders) {
 			if (viejo == null || viejo.fx != plano.fx) {
 				filtro = plano.fx == null ? null : Filtros.crear(plano.fx);
@@ -209,6 +213,30 @@ class Cine extends FlxGroup
 		mundo.add(s);
 		actores.push({s: s, d: a, base: base, ult: -1});
 	}
+
+	function particulas(tipo:String):Void
+	{
+		var lluvia = tipo == 'lluvia';
+		for (i in 0...(ClientPrefs.lowQuality ? 24 : lluvia ? 110 : 60)) {
+			var f:Float = FlxG.random.float(.4, 1);
+			var s = new FlxSprite();
+			switch (tipo) {
+				case 'lluvia': s.makeGraphic(3, 46, 0xFFBFE4F2); s.angle = 9; s.alpha = .35 * f;
+				case 'hojas': s.makeGraphic(16, 9, FlxG.random.bool() ? 0xFFE09A3C : 0xFFB8442E); s.alpha = .9 * f;
+				case 'chispas': s.makeGraphic(6, 6, 0xFFFFB45A); s.blend = ADD; s.alpha = f;
+				default: s.makeGraphic(6, 6, 0xFFB8AFC0); s.alpha = .6 * f;
+			}
+			s.scale.set(f, f);
+			mundo.add(s);
+			var v:Array<Float> = switch (tipo) { case 'lluvia': [-260, 1700, 0]; case 'hojas': [-190, 130, 160]; case 'chispas': [40, -260, 90]; default: [-30, 60, 25]; };
+			motas.push({s: s, x: FlxG.random.float(0, 1340), y: FlxG.random.float(-40, 760), vx: v[0] * f, vy: v[1] * f, g: v[2] * f});
+		}
+	}
+
+	/** Quién habla ahora mismo y si en este instante está sonando una sílaba. **/
+	var hablando:String = null;
+	var labios:Array<Float> = null;
+	var silaba:Int = -1;
 
 	static var POSES:Array<String> = ['singLEFT', 'singDOWN', 'singUP', 'singRIGHT'];
 	static inline function va(a:Float, b:Null<Float>, k:Float):Float return b == null ? a : a + (b - a) * k;
@@ -245,16 +273,46 @@ class Cine extends FlxGroup
 		}
 		for (a in actores) {
 			var w = a.d; var s = a.s; var de = o(w.de, 0); s.visible = t >= de;
-			var ka = de > 0 ? FlxEase.quartOut(FlxMath.bound((t - de) / Math.max(.05, plano.d - de), 0, 1)) : k;
+			var ks = switch (w.ease) { case 'recta': q; case 'entra': FlxEase.quartIn(q); case 'sale': FlxEase.quartOut(q); case 'cae': q * q; default: k; };
+			var ka = de > 0 ? FlxEase.quartOut(FlxMath.bound((t - de) / Math.max(.05, plano.d - de), 0, 1)) : ks;
 			var e = va(o(w.e, 1), w.e2, ka) * a.base * z; s.scale.set(e, e);
 			s.x = 640 + (va(w.x, w.x2, ka) - cx) * z - s.frameWidth / 2;
 			s.y = 360 + (va(w.y, w.y2, ka) - cy + Math.sin(tiempo * 1.8 + w.x) * 8) * z - s.frameHeight / 2;
 			s.offset.set(0, 0); s.origin.set(s.frameWidth / 2, s.frameHeight / 2);
-			s.alpha = va(o(w.a, 1), w.a2, k); s.angle = va(o(w.g, 0), w.g2, k);
+			if (w.anda != null) { // pasos: sube, baja y se balancea
+				var paso = (t - de) * w.anda * Math.PI;
+				s.y -= Math.abs(Math.sin(paso)) * 34 * z;
+				s.x += Math.sin(paso) * 6 * z;
+			}
+			if (w.salta != null) s.y -= Math.sin(ka * Math.PI) * w.salta * z;
+			if (w.vibra != null) { s.x += FlxG.random.float(-1, 1) * w.vibra * z; s.y += FlxG.random.float(-1, 1) * w.vibra * z; }
+			s.alpha = va(o(w.a, 1), w.a2, k); s.angle = va(o(w.g, 0), w.g2, ka) + (w.anda != null ? Math.sin((t - de) * w.anda * Math.PI) * 3.5 : 0);
+			if (w.quien != null && Std.isOfType(s, Character)) {
+				var c:Character = cast s;
+				if (hablando == w.quien && habla.playing) {
+					if (silaba != a.ult) { a.ult = silaba; c.playAnim(POSES[(silaba * 7 + n) % 4], true); }
+				}
+				else if (a.ult != -1 || c.animation.curAnim == null) { a.ult = -1; c.dance(); }
+				else if (c.animation.curAnim.finished) c.dance();
+			}
 			if (w.canta != null && w.canta > 0 && Std.isOfType(s, Character)) {
 				var i = Std.int((t - de) / w.canta);
 				if (i != a.ult && t >= de) { a.ult = i; cast(s, Character).playAnim(POSES[(i * 7 + n * 3) % 4], true); }
 			}
+		}
+
+		for (m in motas) {
+			m.x += m.vx * dt; m.y += m.vy * dt;
+			if (m.y > 770) { m.y = -50; m.x = FlxG.random.float(0, 1500); }
+			if (m.y < -60) { m.y = 760; m.x = FlxG.random.float(0, 1280); }
+			if (m.x < -60) m.x += 1400;
+			m.s.x = m.x + Math.sin(tiempo * 2 + m.y * .01) * m.g * .2; m.s.y = m.y;
+			if (m.g > 0) m.s.angle += dt * m.g;
+		}
+		if (labios != null) {
+			var pos = habla.time / 1000; var i = -1;
+			for (x in labios) if (pos >= x) i++;
+			silaba = i;
 		}
 
 		// subtítulos
@@ -267,6 +325,8 @@ class Cine extends FlxGroup
 				if (r == null) r = ['', '', RedUI.BONE];
 				var v = voces.get(n + '-' + cual);
 				if (v != null) { habla.stop(); habla.loadEmbedded(v); habla.volume = 1; habla.play(); }
+				hablando = plano.s[cual][1]; silaba = -1;
+				labios = plano.s[cual][Idioma.ingles() ? 5 : 4];
 				quien.text = Idioma.t(r[0]); quien.color = r[2]; quien.screenCenter(X);
 				sub.text = Idioma.t(plano.s[cual][2]); sub.screenCenter(X); sub.alpha = 0;
 			}

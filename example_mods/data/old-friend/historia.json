@@ -1,20 +1,12 @@
 {
  "antes": [
   {
-   "q": "",
-   "t": "Enterraron a Sonic un martes. Tails no fue. Estaba en el taller, escuchando la misma cinta por novena vez."
-  },
-  {
-   "q": "",
-   "t": "Al tercer día, la cinta empezó a decir cosas que Sonic nunca había grabado."
-  },
-  {
    "q": "tails",
    "t": "¿Sonic? Encontré tus huellas. Venían desde el cementerio."
   },
   {
    "q": "sonic",
-   "t": "Hola, viejo amigo."
+   "t": "Me llamaste. Nueve noches seguidas. Era de mala educación no venir."
   },
   {
    "q": "tails",
@@ -22,8 +14,7 @@
   },
   {
    "q": "sonic",
-   "t": "Es para cantar mejor.",
-   "golpe": true
+   "t": "Es para cantar mejor."
   }
  ],
  "despues": [
@@ -37,8 +28,11 @@
   },
   {
    "q": "",
-   "t": "Él sonríe. Los labios no se han movido en toda la canción.",
-   "golpe": true
+   "t": "Él sonríe. Los labios no se han movido en toda la canción."
+  },
+  {
+   "q": "",
+   "t": "Tails corre hacia el cementerio, a comprobar una cosa."
   }
  ]
 }

@@ -1,0 +1,63 @@
+{
+ "titulo": "Misery",
+ "lema": "Un minuto con el de verdad",
+ "bpm": 92,
+ "desfase": 50,
+ "intro": 4,
+ "fin": 57,
+ "despierta": 2,
+ "asciende": [],
+ "linea": [
+  [
+   0,
+   "diluvio0",
+   1.5
+  ],
+  [
+   8,
+   "diluvio1",
+   1.5
+  ],
+  [
+   16,
+   "diluvio2",
+   0.15
+  ],
+  [
+   32,
+   "diluvio1",
+   1.5
+  ],
+  [
+   38,
+   "diluvio3",
+   0.15
+  ],
+  [
+   54,
+   "diluvio0",
+   1.5
+  ]
+ ],
+ "grandes": [
+  16,
+  42
+ ],
+ "medianos": [
+  4,
+  8,
+  24,
+  32,
+  36,
+  38,
+  50,
+  54,
+  56
+ ],
+ "golpes": [
+  20,
+  28,
+  46
+ ],
+ "focos": []
+}

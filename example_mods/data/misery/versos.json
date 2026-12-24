@@ -1,0 +1,278 @@
+{
+ "bpm": 92,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 4.0,
+   "t": "Tails, it's me, the rain is cold",
+   "es": "Tails, soy yo, qué fría es la lluvia",
+   "p": [
+    4.0,
+    4.333,
+    4.5,
+    4.833,
+    5.0,
+    5.167,
+    5.333
+   ],
+   "f": 5.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 6.0,
+   "t": "I've got one minute left to hold",
+   "es": "Me queda un minuto que aguantar",
+   "p": [
+    6.0,
+    6.333,
+    6.5,
+    6.833,
+    7.167,
+    7.333,
+    7.5
+   ],
+   "f": 8.031,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 8.0,
+   "t": "It wears my face, it learns my name",
+   "es": "Lleva mi cara, se aprende mi nombre",
+   "p": [
+    8.0,
+    8.167,
+    8.333,
+    8.5,
+    8.833,
+    9.0,
+    9.167,
+    9.333
+   ],
+   "f": 9.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 10.0,
+   "t": "Every time you play the tape",
+   "es": "Cada vez que pones la cinta",
+   "p": [
+    10.0,
+    10.5,
+    10.667,
+    10.833,
+    11.167,
+    11.333
+   ],
+   "f": 11.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 12.0,
+   "t": "Then I will play it till you stay",
+   "es": "Entonces la pondré hasta que te quedes",
+   "p": [
+    12.0,
+    12.333,
+    12.5,
+    12.833,
+    13.0,
+    13.167,
+    13.333,
+    13.5
+   ],
+   "f": 14.031,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 14.0,
+   "t": "I'll never let you slip away",
+   "es": "No dejaré que te escapes",
+   "p": [
+    14.0,
+    14.167,
+    14.5,
+    14.833,
+    15.0,
+    15.167
+   ],
+   "f": 15.958,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 16.0,
+   "t": "Misery, let me go",
+   "es": "Miseria, déjame marchar",
+   "p": [
+    16.0,
+    16.833,
+    17.0,
+    17.333
+   ],
+   "f": 17.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 18.0,
+   "t": "Bury me deep beneath the snow",
+   "es": "Entiérrame hondo bajo la nieve",
+   "p": [
+    18.0,
+    18.333,
+    18.5,
+    18.833,
+    19.167,
+    19.333
+   ],
+   "f": 19.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 20.0,
+   "t": "Misery, let me lie",
+   "es": "Miseria, déjame yacer",
+   "p": [
+    20.0,
+    20.833,
+    21.0,
+    21.333
+   ],
+   "f": 21.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 22.0,
+   "t": "You held my hand, now say goodbye",
+   "es": "Me diste la mano, ahora di adiós",
+   "p": [
+    22.0,
+    22.167,
+    22.333,
+    22.5,
+    22.833,
+    23.0,
+    23.167
+   ],
+   "f": 23.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 32.0,
+   "t": "Three more voices, you'd be free",
+   "es": "Tres voces más y serías libre",
+   "p": [
+    32.0,
+    32.333,
+    32.5,
+    33.0,
+    33.167,
+    33.333
+   ],
+   "f": 33.958,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 34.0,
+   "t": "Three more people dead for me",
+   "es": "Tres personas más muertas por mí",
+   "p": [
+    34.0,
+    34.333,
+    34.5,
+    34.833,
+    35.167,
+    35.333
+   ],
+   "f": 35.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 42.0,
+   "t": "Misery, let me go",
+   "es": "Miseria, déjame marchar",
+   "p": [
+    42.0,
+    42.833,
+    43.0,
+    43.333
+   ],
+   "f": 43.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 44.0,
+   "t": "I can not hear you say no",
+   "es": "No puedo oírte decir que no",
+   "p": [
+    44.0,
+    44.333,
+    44.5,
+    44.833,
+    45.0,
+    45.167,
+    45.333
+   ],
+   "f": 45.958,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 46.0,
+   "t": "Misery, let me lie",
+   "es": "Miseria, déjame yacer",
+   "p": [
+    46.0,
+    46.833,
+    47.0,
+    47.333
+   ],
+   "f": 47.958,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 48.0,
+   "t": "I was not ready for goodbye",
+   "es": "No estaba listo para el adiós",
+   "p": [
+    48.0,
+    48.167,
+    48.333,
+    48.5,
+    49.0,
+    49.167
+   ],
+   "f": 49.958,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 54.0,
+   "t": "Promise me you'll stop the tape",
+   "es": "Prométeme que pararás la cinta",
+   "p": [
+    54.0,
+    54.5,
+    54.833,
+    55.0,
+    55.167,
+    55.333
+   ],
+   "f": 55.958,
+   "q": "S",
+   "c": "#5B86FF"
+  }
+ ]
+}

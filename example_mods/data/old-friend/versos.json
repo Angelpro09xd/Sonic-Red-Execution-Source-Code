@@ -1,0 +1,381 @@
+{
+ "bpm": 170,
+ "desfase": 50,
+ "versos": [
+  {
+   "b": 8.0,
+   "t": "Hello, old friend, did you wait?",
+   "es": "Hola, viejo amigo, ¿me esperabas?",
+   "p": [
+    8.0,
+    8.375,
+    8.5,
+    8.75,
+    9.0,
+    9.25
+   ],
+   "f": 9.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 10.0,
+   "t": "You left a light on very late",
+   "es": "Dejaste una luz encendida hasta tarde",
+   "p": [
+    10.0,
+    10.25,
+    10.375,
+    10.5,
+    10.75,
+    11.0,
+    11.25
+   ],
+   "f": 11.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 12.0,
+   "t": "Press the button, hear me run",
+   "es": "Pulsa el botón, óyeme correr",
+   "p": [
+    12.0,
+    12.375,
+    12.5,
+    12.875,
+    13.0,
+    13.25
+   ],
+   "f": 13.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 14.0,
+   "t": "Chasing down the dying sun",
+   "es": "Persiguiendo el sol que muere",
+   "p": [
+    14.0,
+    14.5,
+    14.688,
+    14.875,
+    15.25
+   ],
+   "f": 15.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 16.0,
+   "t": "I built a wing, I built a plane",
+   "es": "Construí un ala, construí un avión",
+   "p": [
+    16.0,
+    16.25,
+    16.375,
+    16.5,
+    16.75,
+    17.0,
+    17.125,
+    17.25
+   ],
+   "f": 17.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 18.0,
+   "t": "I'd build it all to hear your name",
+   "es": "Lo haría todo por oír tu nombre",
+   "p": [
+    18.0,
+    18.125,
+    18.25,
+    18.5,
+    18.625,
+    18.75,
+    19.0,
+    19.25
+   ],
+   "f": 19.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 28.0,
+   "t": "Run with me, run with me",
+   "es": "Corre conmigo, corre conmigo",
+   "p": [
+    28.0,
+    28.25,
+    28.5,
+    29.0,
+    29.25,
+    29.5
+   ],
+   "f": 30.0,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 30.0,
+   "t": "Over the bridge and into the sea",
+   "es": "Por encima del puente y al mar",
+   "p": [
+    30.0,
+    30.375,
+    30.5,
+    30.75,
+    31.0,
+    31.25,
+    31.5
+   ],
+   "f": 31.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 32.0,
+   "t": "Hold my hand and don't look down",
+   "es": "Dame la mano y no mires abajo",
+   "p": [
+    32.0,
+    32.25,
+    32.5,
+    32.688,
+    32.875,
+    33.0,
+    33.25
+   ],
+   "f": 33.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 34.0,
+   "t": "No one is left to hear you drown",
+   "es": "No queda nadie que te oiga ahogarte",
+   "p": [
+    34.0,
+    34.25,
+    34.375,
+    34.5,
+    34.75,
+    35.0,
+    35.125,
+    35.25
+   ],
+   "f": 35.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 44.0,
+   "t": "Rings in the grass and salt in the air",
+   "es": "Anillos en la hierba y sal en el aire",
+   "p": [
+    44.0,
+    44.25,
+    44.375,
+    44.5,
+    44.75,
+    44.875,
+    45.0,
+    45.25,
+    45.375
+   ],
+   "f": 45.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 46.0,
+   "t": "Summer was short and you were there",
+   "es": "El verano fue corto y tú estabas allí",
+   "p": [
+    46.0,
+    46.375,
+    46.5,
+    46.688,
+    46.875,
+    47.0,
+    47.25
+   ],
+   "f": 47.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 48.0,
+   "t": "Two little shadows, one long night",
+   "es": "Dos sombras pequeñas, una noche larga",
+   "p": [
+    48.0,
+    48.25,
+    48.5,
+    49.0,
+    49.125,
+    49.25
+   ],
+   "f": 49.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 50.0,
+   "t": "I closed my eyes, you lost the light",
+   "es": "Cerré los ojos y perdiste la luz",
+   "p": [
+    50.0,
+    50.125,
+    50.25,
+    50.5,
+    50.625,
+    50.75,
+    51.0,
+    51.25
+   ],
+   "f": 51.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 60.0,
+   "t": "Who are you behind his voice?",
+   "es": "¿Quién eres detrás de su voz?",
+   "p": [
+    60.0,
+    60.25,
+    60.375,
+    60.5,
+    61.0,
+    61.25
+   ],
+   "f": 61.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 62.0,
+   "t": "You called me back, you had a choice",
+   "es": "Tú me llamaste, pudiste elegir",
+   "p": [
+    62.0,
+    62.25,
+    62.375,
+    62.5,
+    62.75,
+    63.0,
+    63.125,
+    63.25
+   ],
+   "f": 63.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 68.0,
+   "t": "I know the song, I know the key",
+   "es": "Me sé la canción, me sé el tono",
+   "p": [
+    68.0,
+    68.125,
+    68.25,
+    68.5,
+    68.625,
+    68.75,
+    69.0,
+    69.25
+   ],
+   "f": 69.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 70.0,
+   "t": "You know the words but you're not he",
+   "es": "Te sabes la letra, pero no eres él",
+   "p": [
+    70.0,
+    70.125,
+    70.25,
+    70.5,
+    70.625,
+    70.75,
+    71.0,
+    71.25
+   ],
+   "f": 71.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 84.0,
+   "t": "Run with me, run with me",
+   "es": "Corre conmigo, corre conmigo",
+   "p": [
+    84.0,
+    84.25,
+    84.5,
+    85.0,
+    85.25,
+    85.5
+   ],
+   "f": 86.0,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 86.0,
+   "t": "Out of the grave and back to me",
+   "es": "Sal de la tumba y vuelve a mí",
+   "p": [
+    86.0,
+    86.125,
+    86.25,
+    86.5,
+    86.625,
+    86.75,
+    87.0,
+    87.25
+   ],
+   "f": 87.875,
+   "q": "T",
+   "c": "#FFC23A"
+  },
+  {
+   "b": 88.0,
+   "t": "Hold my hand and don't look down",
+   "es": "Dame la mano y no mires abajo",
+   "p": [
+    88.0,
+    88.25,
+    88.5,
+    88.688,
+    88.875,
+    89.0,
+    89.25
+   ],
+   "f": 89.875,
+   "q": "S",
+   "c": "#5B86FF"
+  },
+  {
+   "b": 90.0,
+   "t": "I will not leave you underground",
+   "es": "No te dejaré bajo tierra",
+   "p": [
+    90.0,
+    90.25,
+    90.375,
+    90.5,
+    90.75,
+    91.0
+   ],
+   "f": 91.875,
+   "q": "T",
+   "c": "#FFC23A"
+  }
+ ]
+}

@@ -2,11 +2,11 @@
  "antes": [
   {
    "q": "",
-   "t": "En el claro hay dos sombras de erizo. Solo una está pegada a unos pies."
+   "t": "La tumba de Sonic sigue cerrada. Encima, sentado, está Sonic."
   },
   {
    "q": "tails",
-   "t": "¿Cuál de los dos eres?"
+   "t": "Si él está ahí debajo... ¿quién eres tú?"
   },
   {
    "q": "sonic",
@@ -16,12 +16,15 @@
  "despues": [
   {
    "q": "",
-   "t": "Tails cuenta las tumbas al volver. Ayer había una. Hoy hay dos."
+   "t": "La cosa se ríe con la voz de Sonic y se deshace en la hierba. Deja un rastro de huellas hacia el santuario."
   },
   {
    "q": "",
-   "t": "La segunda está abierta, y es de su tamaño.",
-   "golpe": true
+   "t": "Tails cuenta las tumbas al irse. Ayer había una. Hoy hay dos."
+  },
+  {
+   "q": "",
+   "t": "La segunda es de su tamaño."
   }
  ]
 }

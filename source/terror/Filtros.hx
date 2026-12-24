@@ -111,11 +111,11 @@ class VenasShader extends FlxShader
 		vec3 cam(vec2 u) { return flixel_texture2D(bitmap, clamp(u, 0.001, 0.999)).rgb; }
 		void main() {
 			vec2 uv = openfl_TextureCoordv; vec2 p = (uv - 0.5) * vec2(1.7778, 1.0); vec3 col;
-			vec3 c = cam(uv); float l = lum(c); col = mix(vec3(l) * vec3(0.55, 0.62, 0.85), c, 0.30) * 0.72;
-			float bor = smoothstep(0.30, 0.98, length(p * vec2(0.86, 1.1))) ; float cre = bor * (1.05 + 0.25 * uBeat) * uFuerza;
+			vec3 c = cam(uv); float l = lum(c); col = mix(vec3(l) * vec3(0.62, 0.66, 0.88), c, 0.72) * 1.18;
+			float bor = smoothstep(0.50, 1.02, length(p * vec2(0.86, 1.1))) ; float cre = bor * (1.05 + 0.25 * uBeat) * uFuerza;
 			float v = 1.0 - abs(fbm(p * 5.0 + fbm(p * 3.0) * 1.6) * 2.0 - 1.0); float fina = 1.0 - abs(fbm(p * 11.0 + 4.0) * 2.0 - 1.0);
 			float ven = smoothstep(0.90 - 0.10 * cre, 0.985, v) + 0.6 * smoothstep(0.94, 0.99, fina); ven *= smoothstep(0.15, 0.75, cre);
-			col = mix(col, vec3(0.32, 0.0, 0.03) * (0.6 + 0.9 * uBeat), clamp(ven, 0.0, 1.0)); col *= 1.0 - 0.75 * bor;
+			col = mix(col, vec3(0.32, 0.0, 0.03) * (0.6 + 0.9 * uBeat), clamp(ven, 0.0, 1.0)); col *= 1.0 - 0.60 * bor;
 			vec2 g = p * 5.0; vec2 id = floor(g); vec2 f = fract(g) - 0.5; float h = hash(id + 3.0); float ab = smoothstep(0.35, 0.65, sin(uTime * (0.4 + h) + h * 40.0)) * step(0.62, h) * smoothstep(0.55, 0.8, length(p));
 			f.x += (h - 0.7) * 0.6; float ojo = smoothstep(0.02, 0.0, abs(f.y) - 0.10 * ab * (1.0 - pow(abs(f.x) / 0.19, 2.0))) * step(abs(f.x), 0.19) * ab;
 			vec3 iris = mix(vec3(0.75, 0.70, 0.62), vec3(0.8, 0.02, 0.03), smoothstep(0.075, 0.06, length(f))); iris = mix(iris, vec3(0.0), smoothstep(0.035, 0.025, length(f))); col = mix(col, iris, ojo * 0.9);
