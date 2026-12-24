@@ -56,6 +56,14 @@ class VisualsUISubState extends BaseOptionsMenu
 			['Time Left', 'Time Elapsed', 'Song Name', 'Disabled']);
 		addOption(option);
 
+		var option:Option = new Option('Story Language',
+			"Language of the narrator, the subtitles and the story.",
+			'idioma',
+			'string',
+			'Español',
+			['Español', 'English']);
+		addOption(option);
+
 		var option:Option = new Option('Sung Lyrics',
 			"If checked, the words light up on screen as they are sung.",
 			'karaoke',

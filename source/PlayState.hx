@@ -1317,7 +1317,7 @@ class PlayState extends MusicBeatState
 			var cine = isStoryMode ? Cine.leer(curSong) : null;
 			// en automático no hay quien pase los diálogos: solo se ve la cinemática
 			var hablar = cronica != null && cronica.antes != null && !cpuControlled ? function() contar(cronica.antes, startCountdown) : startCountdown;
-			if (cine != null && cine.antes != null) proyectar(cine.antes, hablar);
+			if (cine != null && cine.antes != null) proyectar(cine.antes, 'antes', hablar);
 			else if (cronica != null && cronica.antes != null) contar(cronica.antes, startCountdown);
 			else switch (daSong)
 			{
@@ -1693,10 +1693,10 @@ class PlayState extends MusicBeatState
 	}
 
 	/** Pone una cinemática y sigue con `luego` al terminar. **/
-	function proyectar(p:Pelicula, luego:Void->Void):Void
+	function proyectar(p:Pelicula, cual:String, luego:Void->Void):Void
 	{
 		inCutscene = true;
-		add(new Cine(p, function() {
+		add(new Cine(p, Paths.formatToSongPath(curSong) + '-' + cual, function() {
 			inCutscene = false;
 			luego();
 		}));
@@ -4009,7 +4009,7 @@ class PlayState extends MusicBeatState
 			epilogoVisto = true;
 			var cine = isStoryMode ? Cine.leer(curSong) : null;
 			var hablar = cpuControlled ? endSong : function() contar(cronica.despues, endSong);
-			if (cine != null && cine.despues != null) proyectar(cine.despues, hablar);
+			if (cine != null && cine.despues != null) proyectar(cine.despues, 'despues', hablar);
 			else contar(cronica.despues, endSong);
 			return;
 		}

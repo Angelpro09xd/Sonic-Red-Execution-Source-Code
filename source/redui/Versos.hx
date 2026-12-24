@@ -104,7 +104,7 @@ class Renglon extends FlxGroup
 		var ancho = x - tam * .2;
 		var dx = (FlxG.width - ancho) / 2;
 		for (t in palabras) t.x += dx;
-		es = RedUI.text(0, y0 + tam + 8, v.es, 22, false, 0xFFD9CCC4);
+		es = RedUI.text(0, y0 + tam + 8, Idioma.ingles() ? '' : v.es, 22, false, 0xFFD9CCC4);
 		es.setBorderStyle(OUTLINE, 0xD0060103, 2);
 		es.x = (FlxG.width - es.width) / 2;
 		add(es);

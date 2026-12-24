@@ -12,6 +12,7 @@ class ClientPrefs {
 	public static var opponentStrums:Bool = true;
 	public static var showFPS:Bool = true;
 	public static var flashing:Bool = true;
+	public static var idioma:String = 'Español'; //Idioma de la historia y del narrador
 	public static var karaoke:Bool = true; //La letra se lee en pantalla mientras se canta
 	public static var globalAntialiasing:Bool = true;
 	public static var noteSplashes:Bool = true;
@@ -101,6 +102,7 @@ class ClientPrefs {
 		FlxG.save.data.showFPS = showFPS;
 		FlxG.save.data.flashing = flashing;
 		FlxG.save.data.karaoke = karaoke;
+		if(FlxG.save.data.idioma != null) FlxG.save.data.idioma = idioma; //sin guardar hasta que se elija: asi se pregunta la primera vez
 		FlxG.save.data.globalAntialiasing = globalAntialiasing;
 		FlxG.save.data.noteSplashes = noteSplashes;
 		FlxG.save.data.lowQuality = lowQuality;
@@ -157,6 +159,9 @@ class ClientPrefs {
 			if(Main.fpsVar != null) {
 				Main.fpsVar.visible = showFPS;
 			}
+		}
+		if(FlxG.save.data.idioma != null) {
+			idioma = FlxG.save.data.idioma;
 		}
 		if(FlxG.save.data.karaoke != null) {
 			karaoke = FlxG.save.data.karaoke;

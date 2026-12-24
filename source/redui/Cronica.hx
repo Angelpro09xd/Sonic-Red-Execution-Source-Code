@@ -98,7 +98,7 @@ class Cronica extends FlxGroup
 		add(retrato);
 		nombre = RedUI.text(0, 514, '', 34);
 		cuerpo = RedUI.text(0, 562, '', 32, false);
-		ayuda = RedUI.text(0, 690, 'ENTER  SEGUIR      ESC  SALTAR', 18, false);
+		ayuda = RedUI.text(0, 690, Idioma.ingles() ? 'ENTER  NEXT      ESC  SKIP' : 'ENTER  SEGUIR      ESC  SALTAR', 18, false);
 		ayuda.x = FlxG.width - ayuda.width - 26;
 		ayuda.alpha = .55;
 		for (t in [nombre, cuerpo, ayuda]) add(t);
@@ -123,12 +123,12 @@ class Cronica extends FlxGroup
 		if (i >= lineas.length) { cerrar(); return; }
 		var l = lineas[i];
 		var q:Array<Dynamic> = REPARTO.exists(l.q) ? REPARTO.get(l.q) : REPARTO.get('');
-		texto = caidas() == 0 && l.t0 != null ? l.t0 : l.t;
+		texto = Idioma.t(caidas() == 0 && l.t0 != null ? l.t0 : l.t);
 		texto = StringTools.replace(texto, '{caidas}', Std.string(caidas()));
 		letras = 0;
 		cuerpo.text = '';
 		var color:FlxColor = q[2];
-		nombre.text = q[0];
+		nombre.text = Idioma.t(q[0]);
 		nombre.color = color;
 		filo.color = color;
 		var hay:Bool = q[1] != '';
@@ -237,7 +237,7 @@ class Voces extends FlxGroup
 		for (i in 0...frases.length) if (b >= frases[i][0] && b < frases[i][0] + frases[i][3]) toca = i;
 		if (toca != actual && toca >= 0) {
 			var q = @:privateAccess Cronica.REPARTO.get(frases[toca][1]);
-			txt.text = frases[toca][2];
+			txt.text = Idioma.t(frases[toca][2]);
 			txt.color = q == null ? RedUI.BONE : q[2];
 			txt.screenCenter(X);
 			fondo.setGraphicSize(Std.int(txt.width) + 44, 46);

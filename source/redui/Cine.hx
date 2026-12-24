@@ -71,11 +71,15 @@ class Cine extends FlxGroup
 	var sub:FlxText;
 	var quien:FlxText;
 	var subAct:Int = -1;
+	/** Lo que dice el narrador, por plano y subtítulo. **/
+	var voces:Map<String, openfl.media.Sound> = [];
+	var habla:FlxSound;
 	var grande:FlxText;
 	var lema:FlxText;
 	var salto:FlxText;
 
-	public function new(d:Pelicula, alAcabar:Void->Void)
+	/** `nombre`: prefijo de las grabaciones, `<cancion>-antes` o `<cancion>-despues`. **/
+	public function new(d:Pelicula, nombre:String, alAcabar:Void->Void)
 	{
 		super();
 		this.d = d;
@@ -91,8 +95,14 @@ class Cine extends FlxGroup
 		for (i in 0...2) { var b = new FlxSprite(0, i == 0 ? 0 : FlxG.height - 78).makeGraphic(FlxG.width, 78, FlxColor.BLACK); b.cameras = [camTexto]; add(b); }
 		quien = letra(560, 22, true); sub = letra(586, 34, false);
 		grande = letra(262, 120, true); lema = letra(398, 34, false);
-		salto = letra(676, 17, false); salto.text = 'ENTER  SALTAR'; salto.x = FlxG.width - salto.width - 24; salto.y = 686; salto.alpha = 0;
+		salto = letra(676, 17, false); salto.text = Idioma.ingles() ? 'ENTER  SKIP' : 'ENTER  SALTAR'; salto.x = FlxG.width - salto.width - 24; salto.y = 686; salto.alpha = 0;
 		precargar();
+		for (i in 0...d.planos.length) if (d.planos[i].s != null) for (j in 0...d.planos[i].s.length) {
+			var v = Idioma.voz(nombre + '-' + i + '-' + j);
+			if (v != null) voces.set(i + '-' + j, v);
+		}
+		habla = new FlxSound();
+		FlxG.sound.list.add(habla);
 		musica = new FlxSound();
 		musica.loadEmbedded(Paths.music('cine/' + d.musica));
 		FlxG.sound.list.add(musica);
@@ -168,8 +178,8 @@ class Cine extends FlxGroup
 				else { sombrear(); var f = new ShaderFilter(filtro); f.blendMode = NORMAL; camara.setFilters([f]); }
 			}
 		}
-		grande.text = plano.titulo != null ? plano.titulo[0] : '';
-		lema.text = plano.titulo != null ? plano.titulo[1] : '';
+		grande.text = plano.titulo != null ? Idioma.t(plano.titulo[0]) : '';
+		lema.text = plano.titulo != null ? Idioma.t(plano.titulo[1]) : '';
 		grande.screenCenter(X); lema.screenCenter(X);
 	}
 
@@ -250,8 +260,10 @@ class Cine extends FlxGroup
 			if (cual >= 0) {
 				var r:Array<Dynamic> = @:privateAccess Cronica.REPARTO.get(plano.s[cual][1]);
 				if (r == null) r = ['', '', RedUI.BONE];
-				quien.text = r[0]; quien.color = r[2]; quien.screenCenter(X);
-				sub.text = plano.s[cual][2]; sub.screenCenter(X); sub.alpha = 0;
+				var v = voces.get(n + '-' + cual);
+				if (v != null) { habla.stop(); habla.loadEmbedded(v); habla.volume = 1; habla.play(); }
+				quien.text = Idioma.t(r[0]); quien.color = r[2]; quien.screenCenter(X);
+				sub.text = Idioma.t(plano.s[cual][2]); sub.screenCenter(X); sub.alpha = 0;
 			}
 		}
 		sub.alpha += ((cual >= 0 && cerrando < 0 ? 1 : 0) - sub.alpha) * RedUI.ease(dt, 9);
@@ -259,6 +271,9 @@ class Cine extends FlxGroup
 		grande.alpha = lema.alpha = FlxMath.bound(Math.min(t / .25, (plano.d - t) / .35), 0, 1);
 		grande.scale.set(1 + .05 * q, 1 + .05 * q);
 		salto.alpha = FlxMath.bound(1.6 - tiempo * .35, 0, .6);
+
+		// la orquesta se aparta mientras alguien habla
+		if (cerrando < 0) musica.volume += ((habla.playing ? .42 : 1) - musica.volume) * RedUI.ease(dt, habla.playing ? 8 : 2.5);
 
 		destello.alpha *= Math.exp(-dt * 4.5);
 		var v:Float = o(plano.oscuro, 0);
@@ -271,7 +286,8 @@ class Cine extends FlxGroup
 		if (cerrando >= 0) {
 			cerrando += dt * 2.4;
 			v = Math.max(v, cerrando);
-			musica.volume = Math.max(0, 1 - cerrando);
+			musica.volume = Math.min(musica.volume, Math.max(0, 1 - cerrando));
+			habla.volume = Math.max(0, 1 - cerrando);
 			if (cerrando >= 1.05) { acabar(); return; }
 		}
 		velo.alpha = FlxMath.bound(v, 0, 1);
@@ -299,6 +315,9 @@ class Cine extends FlxGroup
 		musica.stop();
 		FlxG.sound.list.remove(musica, true);
 		musica.destroy();
+		habla.stop();
+		FlxG.sound.list.remove(habla, true);
+		habla.destroy();
 		FlxG.cameras.remove(camara);
 		FlxG.cameras.remove(camTexto);
 		active = visible = false;
