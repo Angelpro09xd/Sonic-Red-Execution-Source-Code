@@ -318,14 +318,18 @@
       "i": "nerea",
       "x": 690,
       "y": 670,
-      "quien": "nerea"
+      "quien": "nerea",
+      "haz": "grito",
+      "cuando": 0.5
      },
      {
       "i": "Tails-happy",
       "x": -800,
       "y": 820,
       "flip": true,
-      "quien": "tails"
+      "quien": "tails",
+      "haz": "miedo",
+      "cuando": 0.6
      }
     ],
     "fx": "ahogo",

@@ -2,8 +2,8 @@
 	"animations": [
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -13,8 +13,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -24,8 +24,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -35,8 +35,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -46,14 +46,178 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
 			"anim": "singRIGHT",
 			"indices": [],
 			"name": "legion right0"
+		},
+		{
+			"anim": "idle-loop",
+			"name": "legion idle0",
+			"indices": [
+				13,
+				12,
+				11,
+				10,
+				11,
+				12
+			],
+			"fps": 9,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singLEFT-loop",
+			"name": "legion left0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singDOWN-loop",
+			"name": "legion down0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singUP-loop",
+			"name": "legion up0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singRIGHT-loop",
+			"name": "legion right0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "ataque",
+			"name": "legion ataque0",
+			"indices": [],
+			"fps": 16,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "risa",
+			"name": "legion risa0",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "grito",
+			"name": "legion grito0",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "golpe",
+			"name": "legion golpe0",
+			"indices": [],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
 		}
 	],
 	"no_antialiasing": false,
@@ -74,5 +238,5 @@
 		0
 	],
 	"sing_duration": 4,
-	"scale": 1.8
+	"scale": 2.25
 }

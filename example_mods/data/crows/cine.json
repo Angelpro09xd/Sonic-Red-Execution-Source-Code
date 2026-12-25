@@ -67,7 +67,9 @@
       "i": "espantajo",
       "x": 690,
       "y": 670,
-      "quien": "espantajo"
+      "quien": "espantajo",
+      "haz": "golpe",
+      "cuando": 0.1
      }
     ],
     "part": "lluvia",

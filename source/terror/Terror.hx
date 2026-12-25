@@ -160,6 +160,7 @@ class Terror extends FlxGroup
 	function dolor(v:Float, t:String):Void
 	{
 		game.health -= v;
+		if (v > .2 && game.escenario != null && game.escenario.actores != null) game.escenario.actores.hacer(false, 'golpe');
 		asustar(1);
 		aviso.text = t;
 		aviso.color = 0xFFFF2A2A;
@@ -295,6 +296,7 @@ class Terror extends FlxGroup
 		var antes:Float = Math.min(1500, compas * 1.1);
 		if (ms < -antes || ms > 1200) return false;
 		if (ultimo < b && (ultimo - cuando) * compas < -antes) FlxG.sound.play(Paths.sound('terror/aviso'), .8);
+		if (ms >= -190 && (ultimo - cuando) * compas < -190 && game.escenario != null && game.escenario.actores != null) game.escenario.actores.amago();
 		var q:Float = FlxMath.bound(-ms / antes, 0, 1);
 		var e:Float = .42 + q * 1.5;
 		anillo.scale.set(e, e);
@@ -305,9 +307,7 @@ class Terror extends FlxGroup
 			esquivado.set(id, true);
 			if (Math.abs(ms) <= VENTANA || game.cpuControlled) {
 				FlxG.sound.play(Paths.sound('terror/esquiva'), .8);
-				FlxTween.cancelTweensOf(game.boyfriend.offset);
-				var ox = game.boyfriend.offset.x;
-				FlxTween.tween(game.boyfriend.offset, {x: ox + 150}, .10, {ease: FlxEase.quadOut, onComplete: function(_) FlxTween.tween(game.boyfriend.offset, {x: ox}, .25, {ease: FlxEase.quadIn})});
+				if (game.escenario != null && game.escenario.actores != null) game.escenario.actores.hacer(false, 'esquiva');
 				if (game.escenario != null) @:privateAccess game.escenario.golpe(.7, .3, .6);
 			} else dolor(.45, 'TOO EARLY');
 			return false;

@@ -79,7 +79,9 @@
       "x": 690,
       "y": 670,
       "quien": "carmesi",
-      "canta": 0.5
+      "canta": 0.5,
+      "haz": "golpe",
+      "cuando": 0.15
      },
      {
       "i": "Tails-happy",

@@ -75,7 +75,9 @@
       "i": "maestro",
       "x": 690,
       "y": 670,
-      "quien": "maestro"
+      "quien": "maestro",
+      "haz": "golpe",
+      "cuando": 0.1
      }
     ],
     "fx": "butaca",

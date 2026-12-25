@@ -2,8 +2,8 @@
 	"animations": [
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -13,8 +13,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -24,8 +24,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -35,8 +35,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -46,19 +46,186 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
 			"anim": "singRIGHT",
 			"indices": [],
 			"name": "guardian-carmesi right0"
+		},
+		{
+			"anim": "idle-loop",
+			"name": "guardian-carmesi idle0",
+			"indices": [
+				13,
+				12,
+				11,
+				10,
+				11,
+				12
+			],
+			"fps": 9,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singLEFT-loop",
+			"name": "guardian-carmesi left0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singDOWN-loop",
+			"name": "guardian-carmesi down0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singUP-loop",
+			"name": "guardian-carmesi up0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singRIGHT-loop",
+			"name": "guardian-carmesi right0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "ataque",
+			"name": "guardian-carmesi ataque0",
+			"indices": [],
+			"fps": 16,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "risa",
+			"name": "guardian-carmesi risa0",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "grito",
+			"name": "guardian-carmesi grito0",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "golpe",
+			"name": "guardian-carmesi golpe0",
+			"indices": [],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
 		}
 	],
 	"no_antialiasing": false,
 	"image": "characters/guardian-carmesi",
-	"position": [103, 322],
+	"position": [
+		103,
+		322
+	],
 	"healthicon": "guardian-carmesi",
 	"flip_x": false,
 	"healthbar_colors": [
@@ -71,5 +238,5 @@
 		0
 	],
 	"sing_duration": 4,
-	"scale": 1.24
+	"scale": 1.55
 }

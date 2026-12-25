@@ -13,9 +13,9 @@ import openfl.filters.ShaderFilter;
 import santuario.SantuarioEclipse;
 import terror.Filtros;
 
-/** `anda`: pasos por compás. `salta`: altura del arco. `vibra`: temblor. `quien`: mueve la boca cuando habla ese personaje. **/
+/** `anda`: pasos por compás. `salta`: altura del arco. `vibra`: temblor. `quien`: mueve la boca cuando habla ese personaje. `haz`: animación (ataque, risa, grito, golpe, miedo…) en el compás `cuando` del plano. **/
 /** Quién sale en un plano. `i`: personaje, o `*imagen`. Posición y escala van de `x,y,e` a `x2,y2,e2`. **/
-typedef Actor = {i:String, x:Float, y:Float, ?e:Float, ?x2:Float, ?y2:Float, ?e2:Float, ?a:Float, ?a2:Float, ?g:Float, ?g2:Float, ?canta:Float, ?pose:Int, ?negro:Bool, ?de:Float, ?tras:Bool, ?flip:Bool, ?anda:Float, ?salta:Float, ?vibra:Float, ?ease:String, ?quien:String}
+typedef Actor = {i:String, x:Float, y:Float, ?e:Float, ?x2:Float, ?y2:Float, ?e2:Float, ?a:Float, ?a2:Float, ?g:Float, ?g2:Float, ?canta:Float, ?pose:Int, ?negro:Bool, ?de:Float, ?tras:Bool, ?flip:Bool, ?anda:Float, ?salta:Float, ?vibra:Float, ?ease:String, ?quien:String, ?haz:String, ?cuando:Float}
 
 /** Un plano: dura `d` compases. `z`,`x`,`y`: cámara de principio a fin. `s`: subtítulos [compás, quién, texto, compases]. `solo`: sin primer término. **/
 typedef Plano = {d:Float, ?m:String, ?amb:String, ?z:Array<Float>, ?x:Array<Float>, ?y:Array<Float>, ?p:Array<Actor>, ?s:Array<Array<Dynamic>>, ?fx:String, ?flash:Float, ?tiembla:Float, ?titulo:Array<String>, ?oscuro:Float, ?funde:Float, ?abre:Float, ?ease:String, ?solo:Bool, ?part:String}
@@ -64,8 +64,9 @@ class Cine extends FlxGroup
 	var cielo:Dynamic;
 	var plano:Plano;
 	var mundo:FlxGroup = new FlxGroup();
+	var vientos:Array<santuario.SantuarioShaders.VientoShader> = [];
 	var piezas:Array<{s:FlxSprite, cy:Float, e:Float, sf:Float, luz:Bool}> = [];
-	var actores:Array<{s:FlxSprite, d:Actor, base:Float, ult:Int}> = [];
+	var actores:Array<{s:FlxSprite, d:Actor, base:Float, ult:Int, hizo:Bool, corre:Bool}> = [];
 	/** Lluvia, ceniza u hojas del plano. **/
 	var motas:Array<{s:FlxSprite, x:Float, y:Float, vx:Float, vy:Float, g:Float}> = [];
 	var act:Array<Float>;
@@ -148,7 +149,7 @@ class Cine extends FlxGroup
 	{
 		mundo.forEach(function(b) b.destroy());
 		mundo.clear();
-		piezas = []; actores = []; motas = []; cielo = null;
+		piezas = []; vientos = []; actores = []; motas = []; cielo = null;
 	}
 
 	function siguiente():Void
@@ -199,6 +200,8 @@ class Cine extends FlxGroup
 			s.antialiasing = ClientPrefs.globalAntialiasing;
 			if (luz) s.blend = ADD;
 			mundo.add(s);
+			var v = SantuarioEclipse.viento(m, c[0]);
+			if (v != null) { s.shader = v; vientos.push(v); }
 			piezas.push({s: s, cy: c[1], e: c[2], sf: c[3], luz: luz});
 		}
 	}
@@ -211,7 +214,8 @@ class Cine extends FlxGroup
 		if (a.flip == true) s.flipX = !s.flipX;
 		if (a.negro == true) s.color = 0xFF050204;
 		mundo.add(s);
-		actores.push({s: s, d: a, base: base, ult: -1});
+		var corre = a.anda != null && a.anda >= 6 && a.x2 != null && Std.isOfType(s, Character) && cast(s, Character).animation.getByName('corre') != null;
+		actores.push({s: s, d: a, base: base, ult: -1, hizo: false, corre: corre});
 	}
 
 	function particulas(tipo:String):Void
@@ -264,6 +268,7 @@ class Cine extends FlxGroup
 		var cy = par(plano.y, 250, k) + FlxG.random.float(-1, 1) * golpe * 34 + Math.cos(tiempo * .53) * 6;
 		var runa = FlxColor.fromRGBFloat(act[12], act[13], act[14]);
 		var br = act[20] * (.35 + .5 * act[26]);
+		for (v in vientos) { v.uTime.value = [tiempo]; v.uBeat.value = [pulso]; }
 		for (p in piezas) {
 			var e = p.e * z; p.s.scale.set(e, e);
 			p.s.x = 640 - cx * p.sf * z - p.s.frameWidth / 2;
@@ -281,12 +286,18 @@ class Cine extends FlxGroup
 			s.offset.set(0, 0); s.origin.set(s.frameWidth / 2, s.frameHeight / 2);
 			if (w.anda != null) { // pasos: sube, baja y se balancea
 				var paso = (t - de) * w.anda * Math.PI;
-				s.y -= Math.abs(Math.sin(paso)) * 34 * z;
+				s.y -= Math.abs(Math.sin(paso)) * (a.corre ? 7 : 34) * z;
 				s.x += Math.sin(paso) * 6 * z;
 			}
 			if (w.salta != null) s.y -= Math.sin(ka * Math.PI) * w.salta * z;
 			if (w.vibra != null) { s.x += FlxG.random.float(-1, 1) * w.vibra * z; s.y += FlxG.random.float(-1, 1) * w.vibra * z; }
-			s.alpha = va(o(w.a, 1), w.a2, k); s.angle = va(o(w.g, 0), w.g2, ka) + (w.anda != null ? Math.sin((t - de) * w.anda * Math.PI) * 3.5 : 0);
+			s.alpha = va(o(w.a, 1), w.a2, k); s.angle = va(o(w.g, 0), w.g2, ka) + (w.anda != null && !a.corre ? Math.sin((t - de) * w.anda * Math.PI) * 3.5 : 0);
+			if (Std.isOfType(s, Character)) {
+				var c:Character = cast s;
+				if (w.haz != null && !a.hizo && t >= de + o(w.cuando, .3)) { a.hizo = true; if (c.animation.getByName(w.haz) != null) { c.playAnim(w.haz, true); c.specialAnim = true; } }
+				if (a.corre && !c.specialAnim) { if (c.animation.curAnim == null || c.animation.curAnim.name != 'corre') c.playAnim('corre', true); continue; }
+				if (c.specialAnim) { a.ult = -2; continue; }
+			}
 			if (w.quien != null && Std.isOfType(s, Character)) {
 				var c:Character = cast s;
 				if (hablando == w.quien && habla.playing) {

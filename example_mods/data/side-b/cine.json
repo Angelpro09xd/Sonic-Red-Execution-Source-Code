@@ -563,7 +563,9 @@
       "x": 120,
       "y": 560,
       "pose": 2,
-      "e": 1.05
+      "e": 1.05,
+      "haz": "grito",
+      "cuando": 0
      }
     ],
     "flash": 1.0,
@@ -631,13 +633,17 @@
       "x": 420,
       "y": 560,
       "canta": 0.5,
-      "e": 1.0
+      "e": 1.0,
+      "haz": "ataque",
+      "cuando": 0.4
      },
      {
       "i": "Tails-happy",
       "x": -800,
       "y": 820,
-      "flip": true
+      "flip": true,
+      "haz": "esquiva",
+      "cuando": 0.5
      }
     ],
     "titulo": [

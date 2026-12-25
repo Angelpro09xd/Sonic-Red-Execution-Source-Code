@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="tails-vivo.png">
+<SubTexture name="Tails-Happy idle0000" x="3212" y="1824" width="418" height="540" frameX="-494" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0001" x="817" y="3463" width="417" height="535" frameX="-495" frameY="-140" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0002" x="1238" y="3463" width="414" height="535" frameX="-498" frameY="-139" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0003" x="3797" y="3463" width="412" height="533" frameX="-500" frameY="-140" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0004" x="5419" y="3463" width="409" height="530" frameX="-503" frameY="-142" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0005" x="0" y="4537" width="412" height="528" frameX="-500" frameY="-144" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0006" x="0" y="4003" width="413" height="530" frameX="-499" frameY="-143" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0007" x="1656" y="3463" width="415" height="535" frameX="-497" frameY="-139" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0008" x="0" y="3463" width="416" height="536" frameX="-496" frameY="-139" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0009" x="3634" y="1824" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0010" x="4055" y="1824" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0011" x="4476" y="1824" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0012" x="4897" y="1824" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0013" x="5318" y="1824" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0014" x="0" y="2376" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0015" x="421" y="2376" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0016" x="842" y="2376" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0017" x="1263" y="2376" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0018" x="1684" y="2376" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy idle0019" x="2105" y="2376" width="417" height="540" frameX="-495" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy up0000" x="851" y="648" width="422" height="586" frameX="-283" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0001" x="0" y="648" width="418" height="588" frameX="-285" frameY="-23" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0002" x="4937" y="0" width="413" height="591" frameX="-288" frameY="-20" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0003" x="4098" y="0" width="409" height="597" frameX="-290" frameY="-13" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0004" x="2036" y="0" width="403" height="601" frameX="-293" frameY="-9" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0005" x="2443" y="0" width="408" height="601" frameX="-291" frameY="-9" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0006" x="2855" y="0" width="413" height="601" frameX="-288" frameY="-9" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0007" x="3272" y="0" width="417" height="601" frameX="-286" frameY="-9" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0008" x="4511" y="0" width="422" height="597" frameX="-283" frameY="-13" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0009" x="5354" y="0" width="425" height="591" frameX="-281" frameY="-20" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0010" x="422" y="648" width="425" height="588" frameX="-281" frameY="-23" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0011" x="1277" y="648" width="425" height="586" frameX="-281" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0012" x="1706" y="648" width="425" height="586" frameX="-281" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0013" x="2135" y="648" width="425" height="586" frameX="-281" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0014" x="2564" y="648" width="425" height="586" frameX="-281" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0015" x="2993" y="648" width="425" height="586" frameX="-281" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0016" x="3422" y="648" width="425" height="586" frameX="-281" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0017" x="3851" y="648" width="425" height="586" frameX="-281" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0018" x="4280" y="648" width="425" height="586" frameX="-281" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up0019" x="4709" y="648" width="425" height="586" frameX="-281" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy down0000" x="5435" y="4537" width="427" height="500" frameX="-248" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0001" x="854" y="5573" width="426" height="498" frameX="-249" frameY="-79" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0002" x="3088" y="5573" width="424" height="496" frameX="-251" frameY="-81" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0003" x="480" y="6076" width="422" height="493" frameX="-253" frameY="-84" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0004" x="1334" y="6076" width="420" height="491" frameX="-255" frameY="-87" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0005" x="1758" y="6076" width="422" height="491" frameX="-253" frameY="-87" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0006" x="906" y="6076" width="424" height="493" frameX="-251" frameY="-84" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0007" x="3516" y="5573" width="425" height="496" frameX="-250" frameY="-81" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0008" x="1284" y="5573" width="427" height="498" frameX="-248" frameY="-79" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0009" x="0" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0010" x="432" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0011" x="864" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0012" x="1296" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0013" x="1728" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0014" x="2160" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0015" x="2592" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0016" x="3024" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0017" x="3456" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0018" x="3888" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down0019" x="4320" y="5069" width="428" height="500" frameX="-247" frameY="-77" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy left0000" x="820" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0001" x="5016" y="3463" width="399" height="531" frameX="-210" frameY="-46" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0002" x="4213" y="3463" width="397" height="533" frameX="-210" frameY="-44" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0003" x="3000" y="3463" width="394" height="534" frameX="-212" frameY="-43" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0004" x="420" y="3463" width="393" height="536" frameX="-212" frameY="-41" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0005" x="3398" y="3463" width="395" height="534" frameX="-210" frameY="-43" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0006" x="4614" y="3463" width="398" height="533" frameX="-208" frameY="-44" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0007" x="417" y="4003" width="399" height="530" frameX="-208" frameY="-47" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0008" x="1223" y="4003" width="401" height="529" frameX="-208" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0009" x="1628" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0010" x="2031" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0011" x="2434" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0012" x="2837" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0013" x="3240" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0014" x="3643" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0015" x="4046" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0016" x="4449" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0017" x="4852" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0018" x="5255" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left0019" x="5658" y="4003" width="399" height="529" frameX="-211" frameY="-48" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy right0000" x="2526" y="2376" width="486" height="540" frameX="-300" frameY="-39" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0001" x="4835" y="2376" width="485" height="539" frameX="-304" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0002" x="3016" y="2376" width="483" height="540" frameX="-307" frameY="-39" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0003" x="1367" y="1824" width="482" height="542" frameX="-310" frameY="-37" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0004" x="883" y="1824" width="480" height="543" frameX="-316" frameY="-36" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0005" x="1853" y="1824" width="483" height="542" frameX="-313" frameY="-37" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0006" x="3503" y="2376" width="484" height="540" frameX="-308" frameY="-39" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0007" x="5324" y="2376" width="486" height="539" frameX="-304" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0008" x="0" y="2920" width="487" height="539" frameX="-302" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0009" x="491" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0010" x="980" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0011" x="1469" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0012" x="1958" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0013" x="2447" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0014" x="2936" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0015" x="3425" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0016" x="3914" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0017" x="4403" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0018" x="4892" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right0019" x="5381" y="2920" width="485" height="539" frameX="-301" frameY="-40" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy miedo0000" x="1715" y="5573" width="442" height="498" frameX="-475" frameY="-177" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy miedo0001" x="4535" y="4537" width="446" height="501" frameX="-467" frameY="-174" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy miedo0002" x="3616" y="4537" width="442" height="503" frameX="-475" frameY="-172" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy miedo0003" x="4985" y="4537" width="446" height="501" frameX="-467" frameY="-174" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy miedo0004" x="2161" y="5573" width="442" height="498" frameX="-475" frameY="-177" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy miedo0005" x="3945" y="5573" width="446" height="496" frameX="-467" frameY="-179" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy miedo0006" x="5279" y="5573" width="442" height="494" frameX="-475" frameY="-181" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy miedo0007" x="4395" y="5573" width="446" height="496" frameX="-467" frameY="-179" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy esquiva0000" x="0" y="5573" width="421" height="499" frameX="-494" frameY="-176" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy esquiva0001" x="2536" y="1240" width="415" height="559" frameX="-439" frameY="-100" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy esquiva0002" x="1281" y="1240" width="414" height="567" frameX="-415" frameY="-56" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy esquiva0003" x="863" y="1240" width="414" height="569" frameX="-411" frameY="-30" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy esquiva0004" x="1699" y="1240" width="414" height="566" frameX="-419" frameY="-25" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy esquiva0005" x="2117" y="1240" width="415" height="560" frameX="-439" frameY="-43" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy esquiva0006" x="4266" y="1240" width="416" height="550" frameX="-467" frameY="-80" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy esquiva0007" x="3991" y="2376" width="418" height="540" frameX="-494" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy golpe0000" x="4062" y="4537" width="469" height="503" frameX="-422" frameY="-159" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy golpe0001" x="0" y="6076" width="476" height="494" frameX="-411" frameY="-165" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy golpe0002" x="4752" y="5069" width="471" height="500" frameX="-419" frameY="-161" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy golpe0003" x="3149" y="4537" width="463" height="508" frameX="-431" frameY="-156" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy golpe0004" x="1766" y="4537" width="451" height="517" frameX="-448" frameY="-150" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy golpe0005" x="416" y="4537" width="437" height="528" frameX="-467" frameY="-143" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy golpe0006" x="2075" y="3463" width="427" height="535" frameX="-482" frameY="-140" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy golpe0007" x="4413" y="2376" width="418" height="540" frameX="-494" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy triunfo0000" x="3062" y="6076" width="472" height="486" frameX="-254" frameY="-125" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy triunfo0001" x="0" y="0" width="379" height="644" frameX="-314" frameY="64" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy triunfo0002" x="383" y="0" width="402" height="627" frameX="-294" frameY="95" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy triunfo0003" x="1610" y="0" width="422" height="605" frameX="-279" frameY="101" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy triunfo0004" x="5138" y="648" width="422" height="586" frameX="-283" frameY="87" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy triunfo0005" x="3693" y="0" width="401" height="598" frameX="-301" frameY="81" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy triunfo0006" x="789" y="0" width="405" height="621" frameX="-292" frameY="65" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy triunfo0007" x="2607" y="5573" width="477" height="497" frameX="-247" frameY="-114" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy triunfo0008" x="1198" y="0" width="408" height="616" frameX="-291" frameY="4" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy triunfo0009" x="5564" y="648" width="407" height="586" frameX="-298" frameY="-25" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy corre0000" x="4686" y="1240" width="430" height="548" frameX="-474" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy corre0001" x="2340" y="1824" width="432" height="541" frameX="-474" frameY="-142" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy corre0002" x="5120" y="1240" width="430" height="548" frameX="-474" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy corre0003" x="2955" y="1240" width="430" height="556" frameX="-474" frameY="-127" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy corre0004" x="5554" y="1240" width="430" height="548" frameX="-474" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy corre0005" x="2776" y="1824" width="432" height="541" frameX="-474" frameY="-142" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy corre0006" x="0" y="1824" width="430" height="548" frameX="-474" frameY="-135" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy corre0007" x="3389" y="1240" width="430" height="556" frameX="-474" frameY="-127" frameWidth="1247" frameHeight="766"/>
+<SubTexture name="Tails-Happy up miss0000" x="434" y="1824" width="445" height="545" frameX="-256" frameY="-64" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up miss0001" x="3823" y="1240" width="439" height="555" frameX="-263" frameY="-55" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up miss0002" x="429" y="1240" width="430" height="571" frameX="-274" frameY="-39" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy up miss0003" x="0" y="1240" width="425" height="580" frameX="-280" frameY="-31" frameWidth="1410" frameHeight="1010"/>
+<SubTexture name="Tails-Happy down miss0000" x="3987" y="6076" width="455" height="465" frameX="-215" frameY="-116" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down miss0001" x="3538" y="6076" width="445" height="474" frameX="-225" frameY="-106" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down miss0002" x="2624" y="6076" width="434" height="488" frameX="-236" frameY="-90" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy down miss0003" x="4845" y="5573" width="430" height="496" frameX="-244" frameY="-82" frameWidth="1211" frameHeight="942"/>
+<SubTexture name="Tails-Happy left miss0000" x="2184" y="6076" width="436" height="491" frameX="-180" frameY="-88" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left miss0001" x="425" y="5573" width="425" height="499" frameX="-189" frameY="-79" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left miss0002" x="2221" y="4537" width="413" height="515" frameX="-200" frameY="-62" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy left miss0003" x="1358" y="4537" width="404" height="524" frameX="-207" frameY="-53" frameWidth="1545" frameHeight="1026"/>
+<SubTexture name="Tails-Happy right miss0000" x="5227" y="5069" width="517" height="500" frameX="-272" frameY="-80" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right miss0001" x="2638" y="4537" width="507" height="511" frameX="-281" frameY="-69" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right miss0002" x="857" y="4537" width="497" height="527" frameX="-290" frameY="-53" frameWidth="1429" frameHeight="939"/>
+<SubTexture name="Tails-Happy right miss0003" x="2506" y="3463" width="490" height="535" frameX="-297" frameY="-44" frameWidth="1429" frameHeight="939"/>
+</TextureAtlas>

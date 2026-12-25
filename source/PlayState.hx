@@ -4666,6 +4666,10 @@ class PlayState extends MusicBeatState
 		callOnLuas('noteMiss', [notes.members.indexOf(daNote), daNote.noteData, daNote.noteType, daNote.isSustainNote]);
 	}
 
+	/** En una nota larga el personaje sigue cantando; no vuelve a empezar el gesto en cada trozo. **/
+	inline function sostiene(c:Character, anim:String, larga:Bool):Bool
+		return larga && c.animation.curAnim != null && (c.animation.curAnim.name == anim || c.animation.curAnim.name == anim + '-loop');
+
 	function noteMissPress(direction:Int = 1):Void //You pressed a key when there was no notes to press for this key
 	{
 		if(terror != null) terror.ruido();
@@ -4741,7 +4745,7 @@ class PlayState extends MusicBeatState
 
 			if(char != null)
 			{
-				char.playAnim(animToPlay, true);
+				if(!sostiene(char, animToPlay, note.isSustainNote)) char.playAnim(animToPlay, true);
 				char.holdTimer = 0;
 			}
 		}
@@ -4830,7 +4834,7 @@ class PlayState extends MusicBeatState
 				}
 				else
 				{
-					boyfriend.playAnim(animToPlay + note.animSuffix, true);
+					if(!sostiene(boyfriend, animToPlay + note.animSuffix, note.isSustainNote)) boyfriend.playAnim(animToPlay + note.animSuffix, true);
 					boyfriend.holdTimer = 0;
 				}
 

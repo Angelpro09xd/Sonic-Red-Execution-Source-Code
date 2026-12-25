@@ -86,7 +86,9 @@
       "i": "rey",
       "x": 690,
       "y": 670,
-      "quien": "rey"
+      "quien": "rey",
+      "haz": "golpe",
+      "cuando": 0.1
      },
      {
       "i": "Tails-happy",
@@ -291,7 +293,9 @@
       "y": 2100,
       "y2": 560,
       "negro": true,
-      "vibra": 4
+      "vibra": 4,
+      "haz": "grito",
+      "cuando": 0.8
      },
      {
       "i": "*cine/c-nana",

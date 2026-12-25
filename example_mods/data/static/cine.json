@@ -62,7 +62,9 @@
       "i": "locutor",
       "x": 690,
       "y": 670,
-      "quien": "locutor"
+      "quien": "locutor",
+      "haz": "golpe",
+      "cuando": 0.1
      }
     ],
     "fx": "sinsenal",

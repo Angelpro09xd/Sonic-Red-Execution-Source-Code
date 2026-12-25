@@ -156,7 +156,9 @@
       "i": "maestro",
       "x": 690,
       "y": 670,
-      "pose": 2
+      "pose": 2,
+      "haz": "grito",
+      "cuando": 0
      }
     ],
     "flash": 1.0,
@@ -223,13 +225,17 @@
      {
       "i": "maestro",
       "x": 690,
-      "y": 670
+      "y": 670,
+      "haz": "ataque",
+      "cuando": 0.4
      },
      {
       "i": "Tails-happy",
       "x": -800,
       "y": 820,
-      "flip": true
+      "flip": true,
+      "haz": "esquiva",
+      "cuando": 0.5
      }
     ],
     "titulo": [

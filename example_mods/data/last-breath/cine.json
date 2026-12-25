@@ -139,13 +139,17 @@
       "i": "legion",
       "x": 640,
       "y": 560,
-      "canta": 0.5
+      "canta": 0.5,
+      "haz": "grito",
+      "cuando": 0.3
      },
      {
       "i": "Tails-happy",
       "x": -1100,
       "y": 820,
-      "flip": true
+      "flip": true,
+      "haz": "miedo",
+      "cuando": 0.4
      },
      {
       "i": "sonic",
@@ -185,7 +189,9 @@
       "x": 620,
       "y": 560,
       "a": 1,
-      "a2": 0.15
+      "a2": 0.15,
+      "haz": "golpe",
+      "cuando": 0.2
      },
      {
       "i": "Tails-happy",
@@ -345,7 +351,9 @@
       "y": 820,
       "flip": true,
       "a": 1,
-      "a2": 0.0
+      "a2": 0.0,
+      "haz": "triunfo",
+      "cuando": 2.2
      },
      {
       "i": "sonic",

@@ -324,14 +324,18 @@
       "i": "guardian",
       "x": 690,
       "y": 670,
-      "quien": "guardian"
+      "quien": "guardian",
+      "haz": "ataque",
+      "cuando": 0.4
      },
      {
       "i": "Tails-happy",
       "x": -800,
       "y": 820,
       "flip": true,
-      "quien": "tails"
+      "quien": "tails",
+      "haz": "esquiva",
+      "cuando": 0.5
      }
     ],
     "fx": "lapida",

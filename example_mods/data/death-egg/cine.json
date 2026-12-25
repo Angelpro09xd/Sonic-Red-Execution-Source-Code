@@ -301,14 +301,18 @@
       "i": "nucleo",
       "x": 690,
       "y": 670,
-      "quien": "nucleo"
+      "quien": "nucleo",
+      "haz": "ataque",
+      "cuando": 0.4
      },
      {
       "i": "Tails-happy",
       "x": -800,
       "y": 820,
       "flip": true,
-      "quien": "tails"
+      "quien": "tails",
+      "haz": "esquiva",
+      "cuando": 0.5
      }
     ],
     "fx": "termica",

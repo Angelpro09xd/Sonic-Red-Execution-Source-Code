@@ -2,8 +2,8 @@
 	"animations": [
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -13,8 +13,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -24,8 +24,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -35,8 +35,8 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
@@ -46,14 +46,178 @@
 		},
 		{
 			"offsets": [
-				0,
-				0
+				-150,
+				-110
 			],
 			"loop": false,
 			"fps": 24,
 			"anim": "singRIGHT",
 			"indices": [],
 			"name": "espantajo right0"
+		},
+		{
+			"anim": "idle-loop",
+			"name": "espantajo idle0",
+			"indices": [
+				13,
+				12,
+				11,
+				10,
+				11,
+				12
+			],
+			"fps": 9,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singLEFT-loop",
+			"name": "espantajo left0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singDOWN-loop",
+			"name": "espantajo down0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singUP-loop",
+			"name": "espantajo up0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "singRIGHT-loop",
+			"name": "espantajo right0",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "ataque",
+			"name": "espantajo ataque0",
+			"indices": [],
+			"fps": 16,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "risa",
+			"name": "espantajo risa0",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "grito",
+			"name": "espantajo grito0",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
+		},
+		{
+			"anim": "golpe",
+			"name": "espantajo golpe0",
+			"indices": [],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-150,
+				-110
+			]
 		}
 	],
 	"no_antialiasing": false,
@@ -74,5 +238,5 @@
 		0
 	],
 	"sing_duration": 4,
-	"scale": 1.26
+	"scale": 1.575
 }

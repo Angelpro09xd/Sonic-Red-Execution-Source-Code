@@ -2,11 +2,11 @@
 	"animations": [
 		{
 			"offsets": [
-				10,
-				0
+				-783,
+				-1037
 			],
 			"loop": true,
-			"fps": 15,
+			"fps": 18,
 			"anim": "idle",
 			"indices": [],
 			"name": "sonic idle"
@@ -14,21 +14,21 @@
 		{
 			"loop": false,
 			"offsets": [
-				47,
-				-7
+				-746,
+				-1044
 			],
 			"anim": "singDOWN",
-			"fps": 120,
+			"fps": 24,
 			"name": "sonic down",
 			"indices": []
 		},
 		{
 			"offsets": [
-				171,
-				16
+				-622,
+				-1021
 			],
 			"loop": false,
-			"fps": 124,
+			"fps": 24,
 			"anim": "singLEFT",
 			"indices": [],
 			"name": "sonic left"
@@ -36,24 +36,181 @@
 		{
 			"loop": false,
 			"offsets": [
-				23,
-				45
+				-770,
+				-992
 			],
 			"anim": "singUP",
-			"fps": 90,
+			"fps": 24,
 			"name": "sonic up",
 			"indices": []
 		},
 		{
 			"offsets": [
-				21,
-				-99
+				-772,
+				-1136
 			],
 			"indices": [],
-			"fps": 120,
+			"fps": 24,
 			"anim": "singRIGHT",
 			"loop": false,
 			"name": "sonic right"
+		},
+		{
+			"anim": "singDOWN-loop",
+			"name": "sonic down",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-746,
+				-1044
+			]
+		},
+		{
+			"anim": "singLEFT-loop",
+			"name": "sonic left",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-622,
+				-1021
+			]
+		},
+		{
+			"anim": "singUP-loop",
+			"name": "sonic up",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-770,
+				-992
+			]
+		},
+		{
+			"anim": "singRIGHT-loop",
+			"name": "sonic right",
+			"indices": [
+				4,
+				5,
+				6,
+				7,
+				6,
+				5
+			],
+			"fps": 13,
+			"loop": true,
+			"offsets": [
+				-772,
+				-1136
+			]
+		},
+		{
+			"anim": "ataque",
+			"name": "sonic ataque0",
+			"indices": [],
+			"fps": 16,
+			"loop": false,
+			"offsets": [
+				-772,
+				-1136
+			]
+		},
+		{
+			"anim": "risa",
+			"name": "sonic risa0",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"fps": 16,
+			"loop": false,
+			"offsets": [
+				-770,
+				-992
+			]
+		},
+		{
+			"anim": "grito",
+			"name": "sonic grito0",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-770,
+				-992
+			]
+		},
+		{
+			"anim": "golpe",
+			"name": "sonic golpe0",
+			"indices": [],
+			"fps": 15,
+			"loop": false,
+			"offsets": [
+				-783,
+				-1037
+			]
+		},
+		{
+			"anim": "corre",
+			"name": "sonic corre0",
+			"indices": [],
+			"fps": 22,
+			"loop": true,
+			"offsets": [
+				-783,
+				-1037
+			]
 		}
 	],
 	"no_antialiasing": false,
@@ -74,5 +231,5 @@
 		0
 	],
 	"sing_duration": 4,
-	"scale": 0.269
+	"scale": 0.9963
 }

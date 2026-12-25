@@ -74,7 +74,9 @@
       "i": "eco",
       "x": 690,
       "y": 670,
-      "quien": "eco"
+      "quien": "eco",
+      "haz": "risa",
+      "cuando": 1.6
      },
      {
       "i": "Tails-happy",

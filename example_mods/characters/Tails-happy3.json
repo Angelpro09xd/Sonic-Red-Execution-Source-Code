@@ -2,8 +2,8 @@
 	"animations": [
 		{
 			"offsets": [
-				-6,
-				55
+				-162,
+				-41
 			],
 			"loop": false,
 			"fps": 24,
@@ -13,8 +13,8 @@
 		},
 		{
 			"offsets": [
-				-20,
-				10
+				-176,
+				-86
 			],
 			"loop": false,
 			"fps": 24,
@@ -24,8 +24,8 @@
 		},
 		{
 			"offsets": [
-				-75,
-				-6
+				-231,
+				-102
 			],
 			"loop": false,
 			"fps": 24,
@@ -35,8 +35,8 @@
 		},
 		{
 			"offsets": [
-				445,
-				160
+				289,
+				64
 			],
 			"loop": true,
 			"fps": 20,
@@ -47,17 +47,229 @@
 		{
 			"loop": false,
 			"offsets": [
-				2,
-				-7
+				-154,
+				-103
 			],
 			"anim": "singRIGHT",
 			"fps": 24,
 			"name": "Tails-Happy right",
 			"indices": []
+		},
+		{
+			"anim": "singUP-loop",
+			"name": "Tails-Happy up",
+			"indices": [
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				18,
+				17,
+				16,
+				15
+			],
+			"fps": 18,
+			"loop": true,
+			"offsets": [
+				-162,
+				-41
+			]
+		},
+		{
+			"anim": "singDOWN-loop",
+			"name": "Tails-Happy down",
+			"indices": [
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				18,
+				17,
+				16,
+				15
+			],
+			"fps": 18,
+			"loop": true,
+			"offsets": [
+				-176,
+				-86
+			]
+		},
+		{
+			"anim": "singLEFT-loop",
+			"name": "Tails-Happy left",
+			"indices": [
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				18,
+				17,
+				16,
+				15
+			],
+			"fps": 18,
+			"loop": true,
+			"offsets": [
+				-231,
+				-102
+			]
+		},
+		{
+			"anim": "singRIGHT-loop",
+			"name": "Tails-Happy right",
+			"indices": [
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				18,
+				17,
+				16,
+				15
+			],
+			"fps": 18,
+			"loop": true,
+			"offsets": [
+				-154,
+				-103
+			]
+		},
+		{
+			"anim": "miedo",
+			"name": "Tails-Happy miedo0",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"fps": 16,
+			"loop": false,
+			"offsets": [
+				289,
+				64
+			]
+		},
+		{
+			"anim": "esquiva",
+			"name": "Tails-Happy esquiva0",
+			"indices": [],
+			"fps": 15,
+			"loop": false,
+			"offsets": [
+				289,
+				64
+			]
+		},
+		{
+			"anim": "golpe",
+			"name": "Tails-Happy golpe0",
+			"indices": [],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				289,
+				64
+			]
+		},
+		{
+			"anim": "triunfo",
+			"name": "Tails-Happy triunfo0",
+			"indices": [],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-162,
+				-41
+			]
+		},
+		{
+			"anim": "corre",
+			"name": "Tails-Happy corre0",
+			"indices": [],
+			"fps": 22,
+			"loop": true,
+			"offsets": [
+				289,
+				64
+			]
+		},
+		{
+			"anim": "singUPmiss",
+			"name": "Tails-Happy up miss0",
+			"indices": [],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-162,
+				-41
+			]
+		},
+		{
+			"anim": "singDOWNmiss",
+			"name": "Tails-Happy down miss0",
+			"indices": [],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-176,
+				-86
+			]
+		},
+		{
+			"anim": "singLEFTmiss",
+			"name": "Tails-Happy left miss0",
+			"indices": [],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-231,
+				-102
+			]
+		},
+		{
+			"anim": "singRIGHTmiss",
+			"name": "Tails-Happy right miss0",
+			"indices": [],
+			"fps": 14,
+			"loop": false,
+			"offsets": [
+				-154,
+				-103
+			]
 		}
 	],
 	"no_antialiasing": false,
-	"image": "characters/tails-happy",
+	"image": "characters/tails-vivo",
 	"position": [
 		0,
 		350
@@ -74,5 +286,5 @@
 		-190
 	],
 	"sing_duration": 4,
-	"scale": 1.5
+	"scale": 1.875
 }

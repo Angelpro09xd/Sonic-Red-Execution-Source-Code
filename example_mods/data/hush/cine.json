@@ -156,7 +156,9 @@
       "i": "nana",
       "x": 690,
       "y": 670,
-      "pose": 2
+      "pose": 2,
+      "haz": "grito",
+      "cuando": 0
      }
     ],
     "flash": 1.0,
@@ -257,13 +259,17 @@
      {
       "i": "nana",
       "x": 690,
-      "y": 670
+      "y": 670,
+      "haz": "risa",
+      "cuando": 0.3
      },
      {
       "i": "Tails-happy",
       "x": -800,
       "y": 820,
-      "flip": true
+      "flip": true,
+      "haz": "miedo",
+      "cuando": 0.6
      }
     ],
     "titulo": [

@@ -66,6 +66,26 @@ class SantuarioEclipse
 		'puente' => 'puente', 'cementerio' => 'cementerio', 'diluvio' => 'diluvio'
 	];
 
+	/** Qué capas mueve el aire: altura de la raíz (1 = nace abajo; negativo = cuelga desde arriba), amplitud y velocidad. **/
+	static var VIENTO:Map<String, Array<Float>> = [
+		'puente/cristales' => [.36, .010, 1.3], 'puente/frente' => [.95, .020, 1.1], 'cementerio/cristales' => [.72, .006, 1.], 'cementerio/frente' => [.6, .012, .9],
+		'diluvio/cristales' => [.95, .008, 1.7], 'diluvio/ruinas' => [.95, .006, 1.5], 'diluvio/frente' => [.95, .016, 1.6],
+		'trigal/cristales' => [1, .007, 1.5], 'trigal/ruinas' => [1, .007, 1.3], 'trigal/frente' => [1, .018, 1.7],
+		'cinta/cristales' => [-1, .012, .9], 'cinta/ruinas' => [1, .006, .8], 'cinta/frente' => [1, .024, 1.1], 'canal/frente' => [.7, .014, .8],
+		'hundida/frente' => [.95, .020, .7], 'teatro/ruinas' => [-1, .005, .7], 'teatro/frente' => [1, .008, 2.], 'torre/ruinas' => [-1, .004, .7], 'orfanato/ruinas' => [-1, .004, .6]
+	];
+	/** Capas que flotan enteras. **/
+	static var FLOTAN:Array<String> = ['espejo/cristales', 'espejo/frente', 'santuario/cristales', 'santuario/ruinas'];
+
+	public static function viento(mundo:String, capa:String):VientoShader
+	{
+		var d = VIENTO.get(mundo + '/' + capa);
+		if (d == null || !ClientPrefs.shaders) return null;
+		var v = new VientoShader();
+		v.uRaiz.value = [d[0]]; v.uAmp.value = [d[1]]; v.uVel.value = [d[2]]; v.uTime.value = [0.]; v.uBeat.value = [0.];
+		return v;
+	}
+
 	public static function existe(stage:String):Bool return MUNDOS.exists(stage);
 
 	static var AMBIENTES:Map<String, Array<Float>> = [
@@ -139,10 +159,12 @@ class SantuarioEclipse
 	var nubes:Array<NubesShader> = [];
 	var lente:LenteShader;
 	var luces:Array<FlxSprite> = [];
-	var capas:Array<{s:FlxSprite, y:Float, sube:Float, tinte:Float}> = [];
+	var capas:Array<{s:FlxSprite, y:Float, sube:Float, flota:Bool, tinte:Float}> = [];
 	var chispas:Array<{s:FlxSprite, x:Float, y:Float, v:Float, f:Float, e:Float}> = [];
 	var rocas:Array<{s:FlxSprite, a:Float, r:Float, y:Float, v:Float, z:Float}> = [];
 	var impactos:Array<FlxSprite> = [];
+	public var actores:Actores;
+	var vientos:Array<VientoShader> = [];
 	var sombraBf:FlxSprite;
 	var sombraDad:FlxSprite;
 	var bandas:Array<FlxSprite> = [];
@@ -305,8 +327,10 @@ class SantuarioEclipse
 		l.blend = ADD;
 		g.add(l);
 		luces.push(l);
-		capas.push({s: s, y: s.y, sube: sube, tinte: n == 'arena' ? 1.25 : n == 'cristales' ? .8 : 1});
-		capas.push({s: l, y: l.y, sube: sube, tinte: 0});
+		var v = viento(carpeta, n);
+		if (v != null) { s.shader = v; l.shader = v; vientos.push(v); }
+		capas.push({s: s, y: s.y, sube: sube, flota: FLOTAN.indexOf(carpeta + '/' + n) >= 0, tinte: n == 'arena' ? 1.25 : n == 'cristales' ? .8 : 1});
+		capas.push({s: l, y: l.y, sube: sube, flota: FLOTAN.indexOf(carpeta + '/' + n) >= 0, tinte: 0});
 	}
 
 	function nube(g:FlxGroup, cy:Float, sf:Float, sube:Float):Void
@@ -318,7 +342,7 @@ class SantuarioEclipse
 		s.shader = sh;
 		nubes.push(sh);
 		g.add(s);
-		capas.push({s: s, y: s.y, sube: sube, tinte: 0});
+		capas.push({s: s, y: s.y, sube: sube, flota: false, tinte: 0});
 	}
 
 	function sombra(x:Float, y:Float, e:Float):FlxSprite
@@ -367,6 +391,7 @@ class SantuarioEclipse
 		}
 		game.camHUD.alpha = 0;
 		game.snapCamFollowToPos(0, -250);
+		actores = new Actores(this, game);
 		listo = true;
 		update(0);
 	}
@@ -536,10 +561,12 @@ class SantuarioEclipse
 		bf.color = cb;
 		var ld = Math.max(luz, luz < .5 ? .34 + .2 * pulso : luz);
 		dad.color = FlxColor.fromRGBFloat(Math.min(1, r * ld), Math.min(1, g * ld), Math.min(1, b * ld));
+		if (actores != null) actores.update(bar, dt);
 	}
 
 	function decorado(dt:Float):Void
 	{
+		for (v in vientos) { v.uTime.value = f(tiempo); v.uBeat.value = f(pulso); }
 		var runa = FlxColor.fromRGBFloat(act[12], act[13], act[14]);
 		for (i in 0...luces.length) {
 			luces[i].color = runa;
@@ -549,7 +576,8 @@ class SantuarioEclipse
 		var br:Float = act[20] * (.35 + .5 * act[26]);
 		var tr = Math.min(1, br * (.42 + .62 * act[9])); var tg = Math.min(1, br * (.42 + .62 * act[10])); var tb = Math.min(1, br * (.46 + .62 * act[11]));
 		for (c in capas) {
-			if (c.sube != 0) c.s.y = c.y + subida * c.sube;
+			var flota:Float = c.flota ? Math.sin(tiempo * .8 + c.y) * 16 : 0;
+			if (c.sube != 0 || c.flota) c.s.y = c.y + subida * c.sube + flota;
 			if (c.tinte > 0) c.s.color = FlxColor.fromRGBFloat(Math.min(1, tr * c.tinte), Math.min(1, tg * c.tinte), Math.min(1, tb * c.tinte));
 		}
 
@@ -615,6 +643,7 @@ class SantuarioEclipse
 	{
 		if (!listo) return;
 		if (esDad) ultDad = Conductor.songPosition; else ultBf = Conductor.songPosition;
+		if (actores != null) actores.nota(esDad, dir, larga);
 		if (larga) return;
 		var fz = esDad ? 46 : 34;
 		empujeX = dir == 0 ? -fz : dir == 3 ? fz : 0;

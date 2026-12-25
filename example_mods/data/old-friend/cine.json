@@ -563,7 +563,9 @@
       "y": 820,
       "flip": true,
       "quien": "tails",
-      "vibra": 5
+      "vibra": 5,
+      "haz": "miedo",
+      "cuando": 0.2
      }
     ],
     "flash": 1.0,
@@ -855,14 +857,18 @@
       "i": "sonic",
       "x": 690,
       "y": 800,
-      "quien": "sonic"
+      "quien": "sonic",
+      "haz": "risa",
+      "cuando": 0.3
      },
      {
       "i": "Tails-happy",
       "x": -800,
       "y": 820,
       "flip": true,
-      "quien": "tails"
+      "quien": "tails",
+      "haz": "miedo",
+      "cuando": 0.8
      }
     ],
     "fx": "cinta",

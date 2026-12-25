@@ -992,3 +992,27 @@ class DiluvioShader extends FlxShader
 		}')
 	public function new() { super(); }
 }
+
+/** El aire que mueve árboles, trigo, cintas y telones: dobla más cuanto más lejos de la raíz. **/
+class VientoShader extends FlxShader
+{
+	@:glFragmentSource('
+		#pragma header
+		uniform float uTime;
+		uniform float uBeat;
+		uniform float uRaiz;
+		uniform float uAmp;
+		uniform float uVel;
+		void main() {
+			vec2 uv = openfl_TextureCoordv;
+			float w = uRaiz > 0.0 ? clamp((uRaiz - uv.y) / uRaiz, 0.0, 1.0) : clamp(uv.y, 0.0, 1.0);
+			w = pow(w, 1.4);
+			float t = uTime * uVel;
+			float d = sin(t + uv.x * 5.0) * 0.6 + sin(t * 2.3 + uv.x * 11.0 + uv.y * 4.0) * 0.28 + sin(t * 5.1 + uv.x * 23.0) * 0.12;
+			uv.x += d * w * uAmp * (1.0 + 0.6 * uBeat);
+			uv.y += abs(d) * w * w * uAmp * 0.25;
+			gl_FragColor = (uv.x < 0.0 || uv.x > 1.0 || uv.y > 1.0) ? vec4(0.0) : flixel_texture2D(bitmap, uv);
+		}
+	')
+	public function new() { super(); }
+}
