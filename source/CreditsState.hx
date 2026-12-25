@@ -149,7 +149,7 @@ class CreditsState extends MusicBeatState
 		add(descBox);
 
 		descText = new FlxText(50, FlxG.height + offsetThing - 25, 1180, "", 32);
-		descText.setFormat(Paths.font("vcr.ttf"), 32, FlxColor.WHITE, CENTER/*, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK*/);
+		descText.setFormat(Paths.font("BarlowCondensed-SemiBoldItalic.ttf"), 34, FlxColor.WHITE, CENTER/*, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK*/);
 		descText.scrollFactor.set();
 		//descText.borderSize = 2.4;
 		descBox.sprTracker = descText;
@@ -318,7 +318,9 @@ class CreditsState extends MusicBeatState
 		if(!bgColor.startsWith('0x')) {
 			bgColor = '0xFF' + bgColor;
 		}
-		return Std.parseInt(bgColor);
+		// un color casi negro taparía las bobinas del fondo: se queda en el rojo del mod
+		var c:FlxColor = Std.parseInt(bgColor);
+		return c.brightness < 0.25 ? redui.RedUI.BLOOD : c;
 	}
 
 	private function unselectableCheck(num:Int):Bool {
