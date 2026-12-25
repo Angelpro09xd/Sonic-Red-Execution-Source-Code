@@ -67,8 +67,33 @@ class Main extends Sprite
 		setupGame();
 	}
 
+	/** El mod se llamaba de otra forma: la primera vez se trae la partida de la carpeta antigua, sin tocarla. **/
+	static function traePartida():Void
+	{
+		#if (sys && windows)
+		try {
+			var nueva = haxe.io.Path.removeTrailingSlashes(lime.system.System.applicationStorageDirectory);
+			var vieja = haxe.io.Path.join([haxe.io.Path.directory(nueva), 'Sonic Red Execution']);
+			if (sys.FileSystem.exists(vieja) && vieja != nueva) copia(vieja, nueva);
+		} catch (e:Dynamic) trace('No se pudo traer la partida: ' + e);
+		#end
+	}
+
+	#if sys
+	static function copia(de:String, a:String):Void
+	{
+		if (!sys.FileSystem.exists(a)) sys.FileSystem.createDirectory(a);
+		for (f in sys.FileSystem.readDirectory(de)) {
+			var x = de + '/' + f; var y = a + '/' + f;
+			if (sys.FileSystem.isDirectory(x)) copia(x, y);
+			else if (!sys.FileSystem.exists(y)) sys.io.File.copy(x, y);
+		}
+	}
+	#end
+
 	private function setupGame():Void
 	{
+		traePartida();
 		var stageWidth:Int = Lib.current.stage.stageWidth;
 		var stageHeight:Int = Lib.current.stage.stageHeight;
 

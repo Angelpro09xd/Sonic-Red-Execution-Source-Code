@@ -155,66 +155,76 @@ class TitleState extends MusicBeatState
 	}
 
 	var spectrum:MusicSpectrum;
-	var backdrop:RedBackdrop;
-	var ring:RingVisualizer;
-	var jaws:JawFrame;
+	var vista:Vista;
+	var cinta:Cinta;
 	var logo:FlxSprite;
+	/** Las dos oes del logo son bobinas y giran con la música. **/
+	var oes:Array<FlxSprite> = [];
 	var titleText:FlxText;
+	var lema:FlxText;
 	var blackScreen:FlxSprite;
+	var filtro:Pletina.PletinaShader;
 
-	static inline var LOGO_SCALE:Float = 0.72;
+	/** Centro del logo en pantalla, su escala y dónde caen las bobinas dentro del dibujo. **/
+	static inline var LX:Float = 640;
+	static inline var LY:Float = 300;
+	static inline var ESCALA:Float = .53;
+	static var OES:Array<Float> = [607.9, 885.9];
+	static inline var OY:Float = 279.5;
 
 	var started:Bool = false;
 	var transitioning:Bool = false;
 	var skippedIntro:Bool = false;
 	/** De 1 a 0 mientras el logo cae en su sitio. **/
 	var slam:Float = 1;
+	/** De 0 a 1 mientras la cámara se mete en la bobina. **/
+	public var dentro:Float = 0;
 	var time:Float = 0;
+	var giro:Float = 0;
 
 	public static var closedState:Bool = false;
 
 	function startIntro()
 	{
 		persistentUpdate = true;
-
-		// Al volver desde el menú se respeta el volumen; en el arranque entra poco a poco
 		RedUI.playMusic('freakyMenu1', initialized ? 0.7 : 0);
 		if (!initialized)
 			FlxG.sound.music.fadeIn(3, 0, 0.7);
+		Pletina.suelta();
 
 		spectrum = new MusicSpectrum(40);
-		backdrop = new RedBackdrop(spectrum);
-		add(backdrop);
+		vista = new Vista('cinta', spectrum); add(vista);
+		var velo = RedUI.image('vignette'); add(velo);
+		cinta = new Cinta([], spectrum);
+		cinta.cy = 330; cinta.alto = 330; cinta.largo = 470; cinta.retuerce = 1.7;
+		add(cinta);
+		var sombra = new FlxSprite().makeGraphic(1, 1, RedUI.INK); sombra.origin.set(); sombra.scale.set(1280, 720); sombra.alpha = .34; add(sombra);
 
-		ring = new RingVisualizer(FlxG.width / 2, 318, 470, spectrum);
-		ring.reach = 150;
-		add(ring);
-
-		logo = RedUI.image('logo');
-		logo.setPosition((FlxG.width - logo.frameWidth) / 2, 318 - logo.frameHeight / 2);
-		logo.visible = false;
+		logo = new FlxSprite().loadGraphic(Paths.image('cinta/logo'));
+		logo.antialiasing = ClientPrefs.globalAntialiasing; logo.visible = false;
 		add(logo);
+		for (i in 0...2) { var o = new FlxSprite().loadGraphic(Paths.image('cinta/bobina')); o.antialiasing = logo.antialiasing; o.visible = false; oes.push(o); add(o); }
 
-		add(backdrop.foreground('thorns', 70));
-		jaws = new JawFrame(spectrum, 84, 84);
-		add(jaws);
-
-		titleText = RedUI.text(0, 596, 'PRESS ENTER TO BEGIN', 44);
-		titleText.x = (FlxG.width - titleText.width) / 2;
+		lema = RedUI.text(0, 512, Idioma.d('LA CINTA NO OLVIDA', 'THE TAPE DOES NOT FORGET'), 34, false, RedUI.EMBER);
+		lema.screenCenter(X); lema.visible = false; add(lema);
+		titleText = RedUI.text(0, 606, Idioma.d('PULSA ENTER PARA METER LA CINTA', 'PRESS ENTER TO INSERT THE TAPE'), 38);
+		titleText.setBorderStyle(OUTLINE, 0xF0070204, 3);
+		titleText.screenCenter(X);
 		titleText.visible = false;
 		add(titleText);
 
 		blackScreen = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 		add(blackScreen);
+		if (ClientPrefs.shaders) { filtro = new Pletina.PletinaShader(); FlxG.camera.setFilters([new openfl.filters.ShaderFilter(filtro)]); }
 
 		started = true;
+		colocar(0);
 		if (initialized)
 			skipIntro();
 		else
 		{
 			initialized = true;
-			// Solo se intuye el anillo hasta que la música rompe
-			FlxTween.tween(blackScreen, {alpha: 0.55}, 1.2, {ease: FlxEase.quadOut});
+			FlxTween.tween(blackScreen, {alpha: 0.4}, 1.2, {ease: FlxEase.quadOut});
 			new FlxTimer().start(1.6, function(tmr:FlxTimer) skipIntro());
 		}
 	}
@@ -226,74 +236,67 @@ class TitleState extends MusicBeatState
 
 		if (started)
 		{
-			time += elapsed;
 			spectrum.update(elapsed);
-
 			var pressedEnter:Bool = FlxG.keys.justPressed.ENTER || controls.ACCEPT;
-
 			#if mobile
-			for (touch in FlxG.touches.list)
-			{
-				if (touch.justPressed)
-				{
-					pressedEnter = true;
-				}
-			}
+			for (touch in FlxG.touches.list) if (touch.justPressed) pressedEnter = true;
 			#end
-
 			var gamepad:FlxGamepad = FlxG.gamepads.lastActive;
 			if (gamepad != null)
 			{
-				if (gamepad.justPressed.START)
-					pressedEnter = true;
-
+				if (gamepad.justPressed.START) pressedEnter = true;
 				#if switch
-				if (gamepad.justPressed.B)
-					pressedEnter = true;
+				if (gamepad.justPressed.B) pressedEnter = true;
 				#end
 			}
-
-			if (pressedEnter && !skippedIntro)
-				skipIntro();
-			else if (pressedEnter && !transitioning)
-				begin();
-
-			if (!transitioning)
-			{
-				slam += (0 - slam) * RedUI.ease(elapsed, 9);
-				var size:Float = LOGO_SCALE * (1 + slam * 1.1 + spectrum.pulse * 0.035);
-				logo.scale.set(size, size);
-				logo.angle = Math.sin(time * 0.9) * 1.2;
-				titleText.alpha = 0.72 + 0.28 * Math.sin(time * 3.4);
-			}
-			backdrop.lookX = Math.sin(time * 0.4) * 0.8;
+			if (pressedEnter && !skippedIntro) skipIntro();
+			else if (pressedEnter && !transitioning) begin();
 		}
-
 		super.update(elapsed);
+		if (started) colocar(elapsed);
+	}
+
+	function colocar(dt:Float):Void
+	{
+		time += dt;
+		slam += (0 - slam) * RedUI.ease(dt, 9);
+		// la cinta de detrás no para nunca; al entrar se acelera
+		cinta.meta += dt * (.35 + dentro * 9);
+		Pletina.update(dt, dentro * 8);
+		vista.rueda += dt * (30 + dentro * 1400);
+		var z = Math.pow(26, dentro * dentro);
+		var e = ESCALA * (1 + slam * 1.1 + spectrum.pulse * .03) * z;
+		// la cámara se mete por el centro de la primera bobina
+		var fx = (OES[0] - logo.frameWidth / 2) * ESCALA * dentro; var fy = (OY - logo.frameHeight / 2) * ESCALA * dentro;
+		var px = LX - fx * z / Math.max(1, 1) + (640 - LX) * dentro; var py = LY - fy * z + (360 - LY) * dentro;
+		var ang = Math.sin(time * .9) * 1.1 * (1 - dentro);
+		logo.scale.set(e, e); logo.angle = ang;
+		logo.setPosition(px - logo.frameWidth / 2, py - logo.frameHeight / 2);
+		giro += dt * (50 + spectrum.bass * 190 + dentro * 1500) ;
+		var r = ang * Math.PI / 180;
+		for (i in 0...2) {
+			var dx = (OES[i] - logo.frameWidth / 2) * e; var dy = (OY - logo.frameHeight / 2) * e;
+			var o = oes[i]; var k = e * 142 / 210; o.scale.set(k, k); o.angle = giro * (i == 0 ? 1 : 1.13);
+			o.setPosition(px + dx * Math.cos(r) - dy * Math.sin(r) - o.frameWidth / 2, py + dx * Math.sin(r) + dy * Math.cos(r) - o.frameHeight / 2);
+		}
+		titleText.alpha = transitioning ? Math.max(0, 1 - dentro * 6) : .68 + .32 * Math.sin(time * 3.4);
+		lema.alpha = transitioning ? titleText.alpha : .85;
+		if (filtro != null) { filtro.uTime.value = [time % 100]; filtro.uVel.value = [.02 + slam * .5 + dentro * .9]; filtro.uGiro.value = [0.]; filtro.uBeat.value = [spectrum.pulse]; filtro.uCara.value = [0.]; }
 	}
 
 	function begin()
 	{
 		transitioning = true;
-		titleText.alpha = 1;
-		titleText.visible = true;
-		redui.RedBackdrop.estalla();
-		FlxG.sound.play(Paths.sound('red/confirm'), 0.7);
-		FlxG.camera.flash(ClientPrefs.flashing ? 0xCCFF2A2A : 0x33FFFFFF, 0.8);
+		Pletina.ruido('clac', .9);
+		new FlxTimer().start(.12, function(_) Pletina.ruido('arranca', .8));
+		FlxG.camera.flash(ClientPrefs.flashing ? 0x88FF2A2A : 0x33FFFFFF, 0.6);
+		FlxTween.tween(this, {dentro: 1}, 1.05, {ease: FlxEase.quadIn});
 
-		// El anillo se abre y la cámara lo atraviesa
-		FlxTween.tween(ring, {diameter: 1900, reach: 420}, 1.15, {ease: FlxEase.quintIn});
-		FlxTween.tween(logo.scale, {x: 0.2, y: 0.2}, 1, {ease: FlxEase.backIn});
-		FlxTween.tween(logo, {alpha: 0}, 0.35, {startDelay: 0.7});
-		FlxTween.tween(titleText, {alpha: 0, y: titleText.y + 40}, 0.4, {startDelay: 0.35, ease: FlxEase.quadIn});
-
-		new FlxTimer().start(0.7, function(tmr:FlxTimer)
+		new FlxTimer().start(0.95, function(tmr:FlxTimer)
 		{
-			if (mustUpdate) {
-				MusicBeatState.switchState(new OutdatedState());
-			} else {
-				MusicBeatState.switchState(new MainMenuState());
-			}
+			Pletina.suelta();
+			if (mustUpdate) MusicBeatState.switchState(new OutdatedState());
+			else MusicBeatState.switchState(new MainMenuState());
 			closedState = true;
 		});
 	}
@@ -307,10 +310,12 @@ class TitleState extends MusicBeatState
 		FlxTween.cancelTweensOf(blackScreen);
 		remove(blackScreen);
 		FlxG.sound.play(Paths.sound('red/impact'), 0.8);
-		logo.visible = true;
-		titleText.visible = true;
+		for (s in [logo, oes[0], oes[1], cast(titleText, FlxSprite), cast(lema, FlxSprite)]) s.visible = true;
+		slam = 1;
 		FlxG.camera.flash(ClientPrefs.flashing ? FlxColor.WHITE : 0x4CFFFFFF, 0.9);
 		if (ClientPrefs.flashing)
 			FlxG.camera.shake(0.008, 0.25);
 	}
+
+	override function destroy() { Pletina.suelta(); super.destroy(); }
 }

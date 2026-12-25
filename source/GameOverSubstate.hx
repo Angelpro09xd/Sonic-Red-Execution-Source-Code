@@ -42,6 +42,19 @@ class GameOverSubstate extends MusicBeatSubstate
 	var quema:Float = 0;
 	var luz:Float = 0;
 
+	// La cinta se ha atascado: con un lápiz, a mano, se puede volver un poco atrás
+	var lapiz:FlxSprite;
+	var bobina:FlxSprite;
+	var bobina2:FlxSprite;
+	var tira:FlxSprite;
+	var relojito:flixel.text.FlxText;
+	var muerte:Float = 0;
+	var vuelve:Float = 0;
+	var progreso:Float = 0;
+	var girado:Float = 0;
+	var ultimo:Int = 0;
+	static inline var RETROCESO:Float = 14000;
+
 	public static function resetVariables() {
 		characterName = 'bf-dead';
 		deathSoundName = 'fnf_loss_sfx';
@@ -63,6 +76,8 @@ class GameOverSubstate extends MusicBeatSubstate
 
 		PlayState.instance.setOnLuas('inGameOver', true);
 
+		muerte = Math.max(0, Conductor.songPosition);
+		vuelve = Math.max(0, muerte - RETROCESO);
 		Conductor.songPosition = 0;
 
 		boyfriend = new Boyfriend(x, y, characterName);
@@ -75,6 +90,7 @@ class GameOverSubstate extends MusicBeatSubstate
 		camFollow = new FlxPoint(boyfriend.getGraphicMidpoint().x, boyfriend.getGraphicMidpoint().y);
 
 		FlxG.sound.play(Paths.sound(propia && deathSoundName == 'fnf_loss_sfx' ? 'red/muerte' : deathSoundName));
+		if (propia) redui.Pletina.ruido('para', .6);
 		Conductor.changeBPM(100);
 		// FlxG.camera.followLerp = 1;
 		// FlxG.camera.focusOn(FlxPoint.get(FlxG.width / 2, FlxG.height / 2));
@@ -106,16 +122,16 @@ class GameOverSubstate extends MusicBeatSubstate
 		caido.setGraphicSize(0, 430);
 		caido.updateHitbox();
 		caido.screenCenter();
-		caido.y += 6;
+		caido.y -= 60;
 		if (ClientPrefs.shaders) caido.shader = quemaSh = new redui.RedShaders.QuemaShader();
 		else caido.color = 0xFFB03038;
 		caido.active = false;
 		add(caido);
 
-		titulo = redui.RedUI.text(0, 0, 'GAME OVER', 150);
+		titulo = redui.RedUI.text(0, 0, redui.Idioma.d('LA CINTA SE HA ATASCADO', 'THE TAPE IS JAMMED'), 96);
 		titulo.setBorderStyle(OUTLINE, 0xFF1A0205, 6);
 		titulo.screenCenter(X);
-		titulo.y = 520;
+		titulo.y = 398;
 		titulo.alpha = 0;
 		add(titulo);
 		FlxTween.tween(titulo, {alpha: 1}, .15, {startDelay: .9});
@@ -126,12 +142,25 @@ class GameOverSubstate extends MusicBeatSubstate
 			if (!isEnding) FlxG.sound.play(Paths.sound('red/impact'), .8);
 		}});
 
-		aviso = redui.RedUI.text(0, 676, 'ENTER  RETRY     |     ESC  LEAVE', 26, false);
+		aviso = redui.RedUI.text(0, 682, vuelve > 0 ? redui.Idioma.d('< > < >  GIRAR EL LÁPIZ     |     ENTER  DESDE EL PRINCIPIO     |     ESC  SALIR', '< > < >  TURN THE PENCIL     |     ENTER  FROM THE TOP     |     ESC  LEAVE') : redui.Idioma.d('ENTER  OTRA VEZ     |     ESC  SALIR', 'ENTER  AGAIN     |     ESC  LEAVE'), 24, false);
 		aviso.screenCenter(X);
 		aviso.alpha = 0;
 		add(aviso);
 
-		for (o in [ojo, caido, titulo, aviso]) {
+		tira = new FlxSprite(0, 560).loadGraphic(Paths.image('cinta/lisa'));
+		bobina = new FlxSprite().loadGraphic(Paths.image('cinta/bobina'));
+		bobina2 = new FlxSprite().loadGraphic(Paths.image('cinta/bobina'));
+		lapiz = new FlxSprite().loadGraphic(Paths.image('cinta/lapiz'));
+		relojito = redui.RedUI.text(0, 512, '', 34, true, redui.RedUI.EMBER);
+		relojito.setBorderStyle(OUTLINE, 0xFF1A0205, 3);
+		tira.origin.set(); tira.scale.set(640 / tira.frameWidth, 46 / tira.frameHeight); tira.x = 320;
+		lapiz.origin.set(60, 600); lapiz.scale.set(.42, .42);
+		for (b in [bobina, bobina2]) { b.scale.set(.42, .42); b.y = 583 - b.frameHeight / 2; b.antialiasing = ClientPrefs.globalAntialiasing; }
+		bobina.x = 320 - bobina.frameWidth / 2; bobina2.x = 960 - bobina2.frameWidth / 2;
+		lapiz.antialiasing = bobina.antialiasing;
+		for (o in [tira, bobina, bobina2, lapiz, relojito]) { o.visible = vuelve > 0; o.alpha = 0; FlxTween.tween(o, {alpha: 1}, .4, {startDelay: 1.3}); add(o); }
+
+		for (o in [ojo, caido, titulo, aviso, tira, bobina, bobina2, lapiz, relojito]) {
 			o.scrollFactor.set();
 			o.cameras = [cam];
 		}
@@ -156,7 +185,37 @@ class GameOverSubstate extends MusicBeatSubstate
 			quemaSh.uTime.value = [reloj];
 			quemaSh.uQuema.value = [quema];
 		}
+		if (lapiz != null && vuelve > 0) {
+			girar(elapsed);
+			girado += (progreso * 1440 - girado) * redui.RedUI.ease(elapsed, 10);
+			// atascada, la cinta tiembla; al girar cede
+			var tira_ = isEnding ? 0 : (1 - progreso) * 2.5;
+			bobina.angle = -girado + Math.sin(reloj * 31) * tira_; bobina2.angle = -girado * .9;
+			lapiz.angle = 26 + Math.sin(girado * .035) * 24;
+			lapiz.setPosition(320 - 60 + Math.cos(girado * .035) * 5, 583 - 600 + Math.sin(girado * .035) * 5);
+			tira.y = 560 + Math.sin(reloj * 23) * tira_;
+			relojito.text = flixel.util.FlxStringUtil.formatTime(Math.floor((muerte + (vuelve - muerte) * Math.min(1, progreso)) / 1000), false) + '   <<   ' + flixel.util.FlxStringUtil.formatTime(Math.floor(vuelve / 1000), false);
+			relojito.x = 640 - relojito.width / 2;
+		}
 		if (aviso != null && !isEnding && reloj > 1.8) aviso.alpha = .65 + .35 * Math.sin(reloj * 3);
+	}
+
+	/** Izquierda y derecha por turnos: media vuelta de lápiz cada vez. **/
+	function girar(dt:Float):Void
+	{
+		if (isEnding || reloj < 1.2) return;
+		progreso = Math.max(0, progreso - dt * .07);
+		var d = controls.UI_LEFT_P ? -1 : controls.UI_RIGHT_P ? 1 : 0;
+		if (d == 0 || d == ultimo) return;
+		ultimo = d;
+		progreso += .085;
+		redui.Pletina.ruido('muesca', .5 + progreso * .4);
+		latido = .5;
+		if (progreso < 1) return;
+		progreso = 1;
+		redui.Pletina.ruido('rebobina', .7);
+		PlayState.startOnTime = Math.max(1, vuelve);
+		endBullshit();
 	}
 
 	var isFollowingAlready:Bool = false;

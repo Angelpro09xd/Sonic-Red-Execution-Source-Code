@@ -17,8 +17,8 @@ import terror.Filtros;
 /** Quién sale en un plano. `i`: personaje, o `*imagen`. Posición y escala van de `x,y,e` a `x2,y2,e2`. **/
 typedef Actor = {i:String, x:Float, y:Float, ?e:Float, ?x2:Float, ?y2:Float, ?e2:Float, ?a:Float, ?a2:Float, ?g:Float, ?g2:Float, ?canta:Float, ?pose:Int, ?negro:Bool, ?de:Float, ?tras:Bool, ?flip:Bool, ?anda:Float, ?salta:Float, ?vibra:Float, ?ease:String, ?quien:String, ?haz:String, ?cuando:Float}
 
-/** Un plano: dura `d` compases. `z`,`x`,`y`: cámara de principio a fin. `s`: subtítulos [compás, quién, texto, compases]. `solo`: sin primer término. **/
-typedef Plano = {d:Float, ?m:String, ?amb:String, ?z:Array<Float>, ?x:Array<Float>, ?y:Array<Float>, ?p:Array<Actor>, ?s:Array<Array<Dynamic>>, ?fx:String, ?flash:Float, ?tiembla:Float, ?titulo:Array<String>, ?oscuro:Float, ?funde:Float, ?abre:Float, ?ease:String, ?solo:Bool, ?part:String}
+/** Un plano: dura `d` compases. `z`,`x`,`y`: cámara de principio a fin. `s`: subtítulos [compás, quién, texto, compases]. `solo`: sin primer término. `viaje`: el mundo pasa de largo a tantas unidades por compás, en espejo y sin fin. **/
+typedef Plano = {d:Float, ?m:String, ?amb:String, ?z:Array<Float>, ?x:Array<Float>, ?y:Array<Float>, ?p:Array<Actor>, ?s:Array<Array<Dynamic>>, ?fx:String, ?flash:Float, ?tiembla:Float, ?titulo:Array<String>, ?oscuro:Float, ?funde:Float, ?abre:Float, ?ease:String, ?solo:Bool, ?part:String, ?viaje:Float}
 typedef Pelicula = {musica:String, bpm:Float, planos:Array<Plano>}
 
 /**
@@ -29,7 +29,7 @@ typedef Pelicula = {musica:String, bpm:Float, planos:Array<Plano>}
 @:access(santuario.SantuarioEclipse)
 class Cine extends FlxGroup
 {
-	public static function leer(cancion:String):{?antes:Pelicula, ?despues:Pelicula}
+	public static function leer(cancion:String):{?viaje:Pelicula, ?antes:Pelicula, ?despues:Pelicula}
 	{
 		#if sys
 		var ruta:String = 'data/' + Paths.formatToSongPath(cancion) + '/cine.json';
@@ -65,7 +65,7 @@ class Cine extends FlxGroup
 	var plano:Plano;
 	var mundo:FlxGroup = new FlxGroup();
 	var vientos:Array<santuario.SantuarioShaders.VientoShader> = [];
-	var piezas:Array<{s:FlxSprite, cy:Float, e:Float, sf:Float, luz:Bool}> = [];
+	var piezas:Array<{s:FlxSprite, cy:Float, e:Float, sf:Float, luz:Bool, k:Int}> = [];
 	var actores:Array<{s:FlxSprite, d:Actor, base:Float, ult:Int, hizo:Bool, corre:Bool}> = [];
 	/** Lluvia, ceniza u hojas del plano. **/
 	var motas:Array<{s:FlxSprite, x:Float, y:Float, vx:Float, vy:Float, g:Float}> = [];
@@ -195,14 +195,16 @@ class Cine extends FlxGroup
 
 	function capa(m:String, c:Array<Dynamic>):Void
 	{
-		for (luz in [false, true]) {
+		var v = SantuarioEclipse.viento(m, c[0]);
+		if (v != null) vientos.push(v);
+		// de viaje hacen falta tres copias de cada capa para que nunca se vea el borde
+		for (k in (plano.viaje == null ? [0] : [-1, 0, 1])) for (luz in [false, true]) {
 			var s = new FlxSprite().loadGraphic(Paths.image(m + '/' + c[0] + (luz ? '_luz' : '')));
 			s.antialiasing = ClientPrefs.globalAntialiasing;
 			if (luz) s.blend = ADD;
 			mundo.add(s);
-			var v = SantuarioEclipse.viento(m, c[0]);
-			if (v != null) { s.shader = v; vientos.push(v); }
-			piezas.push({s: s, cy: c[1], e: c[2], sf: c[3], luz: luz});
+			if (v != null) s.shader = v;
+			piezas.push({s: s, cy: c[1], e: c[2], sf: c[3], luz: luz, k: k});
 		}
 	}
 
@@ -271,7 +273,14 @@ class Cine extends FlxGroup
 		for (v in vientos) { v.uTime.value = [tiempo]; v.uBeat.value = [pulso]; }
 		for (p in piezas) {
 			var e = p.e * z; p.s.scale.set(e, e);
-			p.s.x = 640 - cx * p.sf * z - p.s.frameWidth / 2;
+			if (plano.viaje == null) p.s.x = 640 - cx * p.sf * z - p.s.frameWidth / 2;
+			else {
+				var ancho = p.s.frameWidth * p.e;
+				var va = (cx + plano.viaje * t) * p.sf;
+				var k = Math.round(va / ancho) + p.k;
+				p.s.flipX = k % 2 != 0;
+				p.s.x = 640 + (k * ancho - va) * z - p.s.frameWidth / 2;
+			}
 			p.s.y = 360 + (p.cy - 330 - (cy - 330) * p.sf) * z - p.s.frameHeight / 2;
 			if (p.luz) { p.s.color = runa; p.s.alpha = FlxMath.bound(.55 + .4 * pulso, 0, 1); }
 			else p.s.color = FlxColor.fromRGBFloat(Math.min(1, br * (.42 + .62 * act[9])), Math.min(1, br * (.42 + .62 * act[10])), Math.min(1, br * (.46 + .62 * act[11])));

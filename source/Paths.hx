@@ -340,6 +340,21 @@ class Paths
 
 	// completely rewritten asset loading? fuck!
 	public static var currentTrackedAssets:Map<String, FlxGraphic> = [];
+	/** Libera ya una imagen grande que no se va a volver a usar en esta pantalla. **/
+	public static function suelta(g:FlxGraphic):Void {
+		if (g == null) return;
+		for (k in currentTrackedAssets.keys()) if (currentTrackedAssets.get(k) == g) {
+			@:privateAccess {
+				openfl.Assets.cache.removeBitmapData(k);
+				FlxG.bitmap._cache.remove(k);
+			}
+			currentTrackedAssets.remove(k);
+			localTrackedAssets.remove(k);
+			g.destroy();
+			return;
+		}
+	}
+
 	public static function returnGraphic(key:String, ?library:String) {
 		#if MODS_ALLOWED
 		var modKey:String = modsImages(key);

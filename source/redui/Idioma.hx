@@ -13,6 +13,9 @@ class Idioma
 
 	public static inline function ingles():Bool return ClientPrefs.idioma == EN;
 
+	/** Texto de la interfaz, escrito ya en los dos idiomas. **/
+	public static inline function d(es:String, en:String):String return ingles() ? en : es;
+
 	public static function t(s:String):String
 	{
 		if (s == null || s == '' || !ingles()) return s;

@@ -17,6 +17,13 @@ class BattleHud extends FlxGroup
 	/** Va aparte para poder colocarla por debajo de los iconos. Es null si los shaders están apagados. **/
 	public var barra:FlxSprite = null;
 
+	/** La vida es cinta: lo que pierde un carrete se lo enrolla el otro. **/
+	public var carretes:FlxGroup = new FlxGroup();
+	var rollos:Array<FlxSprite> = [];
+	var ejes:Array<FlxSprite> = [];
+	var vidaVista:Float = 1;
+	var tiron:Float = 0;
+
 	var game:PlayState;
 	var vida:VidaShader;
 	var borde:FlxSprite;
@@ -41,8 +48,13 @@ class BattleHud extends FlxGroup
 			barra.scrollFactor.set();
 			barra.shader = vida;
 			barra.cameras = [game.camHUD];
-			colores();
 		}
+		for (n in ['rollo', 'carrete']) for (i in 0...2) {
+			var s = new FlxSprite().loadGraphic(Paths.image('cinta/' + n));
+			s.antialiasing = ClientPrefs.globalAntialiasing; s.scrollFactor.set(); s.cameras = [game.camHUD];
+			(n == 'rollo' ? rollos : ejes).push(s); carretes.add(s);
+		}
+		colores();
 
 		borde = RedUI.image('sangre');
 		borde.setGraphicSize(FlxG.width, FlxG.height);
@@ -70,9 +82,10 @@ class BattleHud extends FlxGroup
 
 	public function colores():Void
 	{
-		if (vida == null) return;
 		var r = game.dad.healthColorArray;
 		var j = game.boyfriend.healthColorArray;
+		if (rollos.length > 1) { rollos[0].color = FlxColor.fromRGB(r[0], r[1], r[2]); rollos[1].color = FlxColor.fromRGB(j[0], j[1], j[2]); }
+		if (vida == null) return;
 		vida.uRival.value = [r[0] / 255, r[1] / 255, r[2] / 255];
 		vida.uJugador.value = [j[0] / 255, j[1] / 255, j[2] / 255];
 	}
@@ -89,16 +102,32 @@ class BattleHud extends FlxGroup
 		if (barra != null)
 		{
 			// la barra original no se dibuja, pero sigue mandando: los scripts pueden moverla u ocultarla
-			var o = game.healthBar;
-			o.update(elapsed);
-			barra.setPosition(o.x + o.width / 2 - 330, o.y + o.height / 2 - 22);
-			barra.visible = o.visible;
+			var h = game.healthBar;
+			h.update(elapsed);
+			barra.setPosition(h.x + h.width / 2 - 330, h.y + h.height / 2 - 22);
+			barra.visible = h.visible;
 			barra.flipX = game.jugadorIzquierda;
 			vida.uTime.value = [tiempo % 600];
-			vida.uSplit.value = [1 - o.percent / 100];
+			vida.uSplit.value = [1 - h.percent / 100];
 			vida.uBeat.value = [pulso];
 			vida.uDanger.value = [peligro * (.5 + .5 * pulso)];
-			vida.uAlpha.value = [o.alpha];
+			vida.uAlpha.value = [h.alpha];
+		}
+
+		var o = game.healthBar;
+		var antes = vidaVista;
+		vidaVista += (Math.max(0, Math.min(2, game.health)) / 2 - vidaVista) * RedUI.ease(elapsed, 9);
+		tiron += ((vidaVista - antes) / Math.max(elapsed, .001) - tiron) * RedUI.ease(elapsed, 12);
+		var corre = game.startingSong || game.paused ? 0 : 70;
+		for (i in 0...2) {
+			var q = i == 0 ? 1 - vidaVista : vidaVista;
+			var r = Math.sqrt(24 * 24 + q * (52 * 52 - 24 * 24)) * (1 + pulso * .04);
+			var lado = (i == 0) != game.jugadorIzquierda ? -1 : 1;
+			var x = o.x + o.width / 2 + lado * (o.width / 2 + 34); var y = o.y + o.height / 2;
+			var s = rollos[i]; s.scale.set(r / 148, r / 148); s.setPosition(x - s.frameWidth / 2, y - s.frameHeight / 2);
+			var e = ejes[i]; e.scale.set(.34, .34); e.setPosition(x - e.frameWidth / 2, y - e.frameHeight / 2);
+			s.angle += (corre + tiron * 900) * elapsed; e.angle = s.angle;
+			s.visible = e.visible = o.visible; s.alpha = e.alpha = o.alpha;
 		}
 
 		borde.alpha = Math.min(1, dolor * .75 + peligro * (.25 + .5 * pulso));

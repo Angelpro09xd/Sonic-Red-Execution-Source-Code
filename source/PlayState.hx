@@ -349,6 +349,8 @@ class PlayState extends MusicBeatState
 
 	override public function create()
 	{
+		// si se empieza a mitad de cinta es que se ha rebobinado
+		rebobinada = startOnTime > 0;
 		//trace('Playback Rate: ' + playbackRate);
 		Paths.clearStoredMemory();
 
@@ -1168,6 +1170,7 @@ class PlayState extends MusicBeatState
 		}
 		else add(healthBar);
 
+		add(redHud.carretes);
 		iconP1 = new HealthIcon(boyfriend.healthIcon, true);
 		iconP1.y = healthBar.y - 75;
 		iconP1.visible = !ClientPrefs.hideHud;
@@ -1320,9 +1323,11 @@ class PlayState extends MusicBeatState
 		{
 			var cine = isStoryMode ? Cine.leer(curSong) : null;
 			// en automático no hay quien pase los diálogos: solo se ve la cinemática
-			var hablar = cronica != null && cronica.antes != null && !cpuControlled ? function() contar(cronica.antes, startCountdown) : startCountdown;
-			if (cine != null && cine.antes != null) proyectar(cine.antes, 'antes', hablar);
-			else if (cronica != null && cronica.antes != null) contar(cronica.antes, startCountdown);
+			var hablar = cronica != null && cronica.antes != null ? function() contar(cronica.antes, startCountdown, 'antes') : startCountdown;
+			function antes():Void { if (cine != null && cine.antes != null) proyectar(cine.antes, 'antes', hablar); else hablar(); }
+			if (cine != null && cine.viaje != null) proyectar(cine.viaje, 'viaje', antes);
+			else if (cine != null && cine.antes != null) antes();
+			else if (cronica != null && cronica.antes != null) contar(cronica.antes, startCountdown, 'antes');
 			else switch (daSong)
 			{
 				case "monster":
@@ -1687,19 +1692,20 @@ class PlayState extends MusicBeatState
 	var epilogoVisto:Bool = false;
 
 	/** Abre una conversación de la historia y sigue con `luego` al terminar. **/
-	function contar(lineas:Array<Linea>, luego:Void->Void):Void
+	function contar(lineas:Array<Linea>, luego:Void->Void, cual:String):Void
 	{
 		inCutscene = true;
 		add(new Cronica(lineas, camOther, function() {
 			inCutscene = false;
 			luego();
-		}));
+		}, 'hist-' + Paths.formatToSongPath(curSong) + '-' + cual, cpuControlled));
 	}
 
 	/** Pone una cinemática y sigue con `luego` al terminar. **/
 	function proyectar(p:Pelicula, cual:String, luego:Void->Void):Void
 	{
 		inCutscene = true;
+		ArchivoState.apunta(Paths.formatToSongPath(curSong) + '-' + cual);
 		add(new Cine(p, Paths.formatToSongPath(curSong) + '-' + cual, function() {
 			inCutscene = false;
 			luego();
@@ -2140,6 +2146,11 @@ class PlayState extends MusicBeatState
 	public var countdownSet:FlxSprite;
 	public var countdownGo:FlxSprite;
 	public static var startOnTime:Float = 0;
+	/** Se ha rebobinado la cinta: esta partida no guarda marca. **/
+	public static var rebobinada:Bool = false;
+	public static var semanaRebobinada:Bool = false;
+	/** Momentos de cada fallo, para pintarlos en la onda de la pausa. **/
+	public var fallos:Array<Float> = [];
 
 	function cacheCountdown()
 	{
@@ -4025,9 +4036,9 @@ class PlayState extends MusicBeatState
 		{
 			epilogoVisto = true;
 			var cine = isStoryMode ? Cine.leer(curSong) : null;
-			var hablar = cpuControlled ? endSong : function() contar(cronica.despues, endSong);
+			var hablar = function() contar(cronica.despues, endSong, 'despues');
 			if (cine != null && cine.despues != null) proyectar(cine.despues, 'despues', hablar);
-			else contar(cronica.despues, endSong);
+			else contar(cronica.despues, endSong, 'despues');
 			return;
 		}
 
@@ -4051,7 +4062,7 @@ class PlayState extends MusicBeatState
 
 		var ret:Dynamic = callOnLuas('onEndSong', [], false);
 		if(ret != FunkinLua.Function_Stop && !transitioning) {
-			if (SONG.validScore)
+			if (SONG.validScore && !rebobinada)
 			{
 				#if !switch
 				var percent:Float = ratingPercent;
@@ -4074,6 +4085,7 @@ class PlayState extends MusicBeatState
 
 				storyPlaylist.remove(storyPlaylist[0]);
 
+				if (rebobinada) semanaRebobinada = true;
 				if (ForcedRestart.songEnded())
 				{
 					transitioning = true;
@@ -4095,7 +4107,7 @@ class PlayState extends MusicBeatState
 					if(!ClientPrefs.getGameplaySetting('practice', false) && !ClientPrefs.getGameplaySetting('botplay', false)) {
 						StoryMenuState.weekCompleted.set(WeekData.weeksList[storyWeek], true);
 
-						if (SONG.validScore)
+						if (SONG.validScore && !rebobinada && !semanaRebobinada)
 						{
 							Highscore.saveWeekScore(WeekData.getWeekFileName(), campaignScore, storyDifficulty);
 						}
@@ -4646,6 +4658,7 @@ class PlayState extends MusicBeatState
 		//For testing purposes
 		//trace(daNote.missHealth);
 		songMisses++;
+		fallos.push(Conductor.songPosition);
 		vocals.volume = 0;
 		if(!practiceMode) songScore -= 10;
 
@@ -4694,6 +4707,7 @@ class PlayState extends MusicBeatState
 			if(!practiceMode) songScore -= 10;
 			if(!endingSong) {
 				songMisses++;
+				fallos.push(Conductor.songPosition);
 			}
 			totalPlayed++;
 			RecalculateRating(true);
@@ -5382,7 +5396,7 @@ class PlayState extends MusicBeatState
 				if (achievementName.contains(WeekData.getWeekFileName()) && achievementName.endsWith('nomiss')) // any FC achievements, name should be "weekFileName_nomiss", e.g: "weekd_nomiss";
 				{
 					if(isStoryMode && campaignMisses + songMisses < 1 && CoolUtil.difficultyString() == 'HARD'
-						&& storyPlaylist.length <= 1 && !changedDifficulty && !usedPractice)
+						&& storyPlaylist.length <= 1 && !changedDifficulty && !rebobinada && !semanaRebobinada && !usedPractice)
 						unlock = true;
 				}
 				switch(achievementName)

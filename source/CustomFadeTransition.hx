@@ -7,39 +7,39 @@ import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 
-/** Transición entre pantallas: dos mandíbulas que se cierran de golpe y se vuelven a abrir. **/
+/** Transición entre pantallas: tiras de cinta que cruzan de lado a lado, tapan la imagen y se van por donde vinieron. **/
 class CustomFadeTransition extends MusicBeatSubstate {
 	public static var finishCallback:Void->Void;
 	private var leTween:FlxTween = null;
 	public static var nextCamera:FlxCamera;
 
-	var viewTop:Float;
-	var viewHeight:Float;
-	/** 0 = abiertas, 1 = cerradas. **/
+	static inline var TIRAS:Int = 7;
+	/** 0 = fuera, 1 = todo tapado. **/
 	public var closed:Float;
-	var topGum:FlxSprite;
-	var topTeeth:FlxSprite;
-	var bottomGum:FlxSprite;
-	var bottomTeeth:FlxSprite;
+	var tiras:Array<FlxSprite> = [];
+	var izquierda:Float;
+	var ancho:Float;
+	var entra:Bool;
 
 	public function new(duration:Float, isTransIn:Bool) {
 		super();
 
 		// Con la cámara alejada se ve más mundo que la pantalla: hay que cubrirlo todo
 		var zoom:Float = CoolUtil.boundTo(FlxG.camera.zoom, 0.05, 1);
-		var width:Float = FlxG.width / zoom;
-		viewHeight = FlxG.height / zoom;
-		viewTop = (FlxG.height - viewHeight) / 2;
-		var left:Float = (FlxG.width - width) / 2;
-
-		topTeeth = makeTeeth(left, width, false);
-		bottomTeeth = makeTeeth(left, width, true);
-		topGum = makeGum(left, width);
-		bottomGum = makeGum(left, width);
-
-		if(nextCamera != null) {
-			for (spr in [topGum, topTeeth, bottomGum, bottomTeeth])
-				spr.cameras = [nextCamera];
+		ancho = FlxG.width / zoom;
+		var alto:Float = FlxG.height / zoom;
+		izquierda = (FlxG.width - ancho) / 2;
+		entra = isTransIn;
+		for (i in 0...TIRAS) {
+			var t = new FlxSprite().loadGraphic(Paths.image('cinta/lisa'));
+			t.antialiasing = ClientPrefs.globalAntialiasing;
+			t.setGraphicSize(Std.int(ancho * 1.06), Std.int(alto / TIRAS + 8));
+			t.updateHitbox();
+			t.scrollFactor.set();
+			t.y = (FlxG.height - alto) / 2 + i * alto / TIRAS - 4;
+			t.color = i % 2 == 0 ? 0xFFFFFFFF : 0xFFC8A8A8;
+			if (nextCamera != null) t.cameras = [nextCamera];
+			tiras.push(t); add(t);
 		}
 		nextCamera = null;
 
@@ -52,8 +52,7 @@ class CustomFadeTransition extends MusicBeatSubstate {
 				},
 			ease: FlxEase.cubeInOut});
 		} else {
-			// el chasquido del audio cae a los 0.55 s, justo al cerrarse
-			FlxG.sound.play(Paths.sound('red/bite'), 0.55);
+			FlxG.sound.play(Paths.sound('cinta/arranca'), 0.4);
 			leTween = FlxTween.tween(this, {closed: 1}, duration, {
 				onComplete: function(twn:FlxTween) {
 					if(finishCallback != null) {
@@ -64,36 +63,13 @@ class CustomFadeTransition extends MusicBeatSubstate {
 		}
 	}
 
-	function makeTeeth(left:Float, width:Float, flip:Bool):FlxSprite {
-		var spr:FlxSprite = redui.RedUI.image('teeth');
-		spr.setGraphicSize(Std.int(width) + 4, Std.int(viewHeight * 0.26));
-		spr.updateHitbox();
-		spr.x = left - 2;
-		spr.flipY = flip;
-		add(spr);
-		return spr;
-	}
-
-	function makeGum(left:Float, width:Float):FlxSprite {
-		var spr:FlxSprite = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
-		spr.color = 0xFF080204; // el mismo negro de los dientes, para que no se note la unión
-		spr.setGraphicSize(Std.int(width) + 4, Std.int(viewHeight));
-		spr.updateHitbox();
-		spr.scrollFactor.set();
-		spr.x = left - 2;
-		add(spr);
-		return spr;
-	}
-
 	function placeJaws() {
-		// Cerradas, cada encía llega justo al centro y los dientes quedan tapados por la otra
-		var travel:Float = viewHeight / 2 + topTeeth.height;
-		var topEdge:Float = viewTop - topTeeth.height + travel * closed;
-		var bottomEdge:Float = viewTop + viewHeight + bottomTeeth.height - travel * closed;
-		topGum.y = topEdge - topGum.height + 1;
-		topTeeth.y = topEdge;
-		bottomGum.y = bottomEdge - 1;
-		bottomTeeth.y = bottomEdge - bottomTeeth.height;
+		for (i in 0...TIRAS) {
+			// cada tira va un poco detrás de la anterior
+			var k:Float = CoolUtil.boundTo(closed * 1.5 - i / TIRAS * .5, 0, 1);
+			var lado = (i % 2 == 0) == entra ? 1 : -1;
+			tiras[i].x = izquierda - ancho * .03 + (1 - k) * ancho * 1.08 * lado;
+		}
 	}
 
 	override function update(elapsed:Float) {

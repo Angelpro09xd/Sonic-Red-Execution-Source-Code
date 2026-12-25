@@ -1,9 +1,9 @@
 {
-	"name": "Name",
-	"description": "Description",
+	"name": "BLOODTAPE",
+	"description": "La cinta no olvida. / The tape does not forget.",
 	"restart":false,
 	"runsGlobally": true,
-	"color": [170, 0, 255],
+	"color": [200, 16, 26],
 	"discordRPC": "863222024192262205",
 	"iconFramerate": 10
 }

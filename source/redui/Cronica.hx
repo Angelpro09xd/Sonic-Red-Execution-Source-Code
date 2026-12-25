@@ -81,21 +81,33 @@ class Cronica extends FlxGroup
 	var ayuda:FlxText;
 	var quien:String = null;
 	var izquierda:Bool = true;
+	/** Prefijo de las grabaciones: `hist-<cancion>-<antes|despues>`. **/
+	var clave:String;
+	/** Nadie está a los mandos: las frases pasan solas. **/
+	var solo:Bool;
+	var habla:flixel.system.FlxSound = null;
+	var prisa:Float = 46;
+	var espera:Float = 0;
+	var carrete:FlxSprite;
+	var base:Float = 0;
 
-	public function new(lineas:Array<Linea>, cam:FlxCamera, alAcabar:Void->Void)
+	public function new(lineas:Array<Linea>, cam:FlxCamera, alAcabar:Void->Void, clave:String = '', solo:Bool = false)
 	{
 		super();
 		this.lineas = lineas;
 		this.alAcabar = alAcabar;
+		this.clave = clave; this.solo = solo;
 		velo = panel(0, 0, FlxG.width, FlxG.height, RedUI.INK);
-		caja = panel(0, 500, FlxG.width, 220, 0xFF12040A);
+		retrato = new FlxSprite();
+		retrato.visible = false;
+		add(retrato);
+		caja = new FlxSprite(0, 500).loadGraphic(Paths.image('cinta/lisa'));
+		caja.origin.set(); caja.scale.set(FlxG.width / caja.frameWidth, 220 / caja.frameHeight); caja.color = 0xFF6A4A4E; add(caja);
 		filo = panel(0, 497, FlxG.width, 3, FlxColor.WHITE);
 		velo.alpha = caja.alpha = filo.alpha = 0;
 		filo.origin.x = 0;
 		filo.scale.x = 0;
-		retrato = new FlxSprite();
-		retrato.visible = false;
-		add(retrato);
+		carrete = new FlxSprite(0, 0).loadGraphic(Paths.image('cinta/carrete')); carrete.antialiasing = ClientPrefs.globalAntialiasing; carrete.scale.set(.42, .42); carrete.setPosition(640 - carrete.frameWidth / 2, 498 - carrete.frameHeight / 2); add(carrete);
 		nombre = RedUI.text(0, 514, '', 34);
 		cuerpo = RedUI.text(0, 562, '', 32, false);
 		ayuda = RedUI.text(0, 690, Idioma.ingles() ? 'ENTER  NEXT      ESC  SKIP' : 'ENTER  SEGUIR      ESC  SALTAR', 18, false);
@@ -123,7 +135,18 @@ class Cronica extends FlxGroup
 		if (i >= lineas.length) { cerrar(); return; }
 		var l = lineas[i];
 		var q:Array<Dynamic> = REPARTO.exists(l.q) ? REPARTO.get(l.q) : REPARTO.get('');
-		texto = Idioma.t(caidas() == 0 && l.t0 != null ? l.t0 : l.t);
+		var primera = caidas() == 0 && l.t0 != null;
+		texto = Idioma.t(primera ? l.t0 : l.t);
+		calla();
+		espera = 0; prisa = 46;
+		var v = clave == '' ? null : Idioma.voz(clave + '-' + i + (primera ? '-0' : ''));
+		if (v != null) {
+			habla = new flixel.system.FlxSound().loadEmbedded(v);
+			FlxG.sound.list.add(habla);
+			habla.play();
+			// la frase se escribe al paso de la voz; la grabación acaba con cola de sala
+			prisa = texto.length / Math.max(.6, habla.length / 1000 - 1.5);
+		}
 		texto = StringTools.replace(texto, '{caidas}', Std.string(caidas()));
 		letras = 0;
 		cuerpo.text = '';
@@ -137,19 +160,22 @@ class Cronica extends FlxGroup
 			quien = l.q;
 			retrato.visible = hay;
 			if (hay) {
-				var g = Paths.image('icons/icon-' + q[1]);
+				// figura entera si la hay; si no, el icono en grande
+				var entera = RECORTES.contains(q[1]);
+				var g = Paths.image(entera ? 'cine/c-' + q[1] : 'icons/icon-' + q[1]);
 				if (g == null) retrato.visible = false;
 				else {
-					retrato.loadGraphic(g, true, Std.int(g.width / 2), g.height);
+					retrato.loadGraphic(g, true, entera ? g.width : Std.int(g.width / 2), g.height);
 					retrato.animation.add('a', [0], 0, false);
 					retrato.animation.play('a');
 					retrato.antialiasing = ClientPrefs.globalAntialiasing;
-					retrato.scale.set(2, 2);
+					base = entera ? 560 / g.height : 2;
+					retrato.scale.set(base, base);
 					retrato.updateHitbox();
 					retrato.scrollFactor.set();
-					retrato.flipX = izquierda;
+					retrato.flipX = izquierda && !entera;
 					retrato.y = 500 - retrato.height + 4;
-					var fin:Float = izquierda ? 40 : FlxG.width - retrato.width - 40;
+					var fin:Float = izquierda ? 40 : FlxG.width - retrato.width + (entera ? 110 : -40);
 					retrato.x = fin + (izquierda ? -160 : 160);
 					retrato.alpha = 0;
 					FlxTween.cancelTweensOf(retrato);
@@ -165,10 +191,19 @@ class Cronica extends FlxGroup
 		if (l.golpe == true) { temblor = 1; FlxG.sound.play(Paths.sound('red/latido'), .9); }
 	}
 
+	/** De quién hay dibujo de cuerpo entero. **/
+	static var RECORTES:Array<String> = ['nana', 'maestro', 'espantajo', 'locutor', 'rey', 'legion', 'nerea', 'trece', 'eco', 'nucleo', 'guardian-carmesi'];
+
+	function calla():Void
+	{
+		if (habla != null) { habla.stop(); FlxG.sound.list.remove(habla, true); habla.destroy(); habla = null; }
+	}
+
 	function cerrar():Void
 	{
 		if (cerrando) return;
 		cerrando = true;
+		calla();
 		for (m in members) {
 			var s:FlxSprite = cast m;
 			FlxTween.cancelTweensOf(s);
@@ -190,12 +225,17 @@ class Cronica extends FlxGroup
 		retrato.offset.y = Math.sin(tiempo * 2.2) * 5 - (retrato.height - retrato.frameHeight) * .5;
 		cuerpo.offset.set(FlxG.random.float(-6, 6) * temblor, FlxG.random.float(-5, 5) * temblor);
 		var antes:Int = Std.int(letras);
-		letras = Math.min(texto.length, letras + dt * 46);
+		letras = Math.min(texto.length, letras + dt * prisa);
 		var n:Int = Std.int(letras);
 		if (n != antes) {
 			cuerpo.text = texto.substr(0, n);
-			if (n % 3 == 0) FlxG.sound.play(Paths.sound('dialogue'), .28);
+			if (habla == null && n % 3 == 0) FlxG.sound.play(Paths.sound('dialogue'), .28);
 		}
+		var suena = habla != null && habla.playing;
+		carrete.angle += dt * (n < texto.length ? 260 : 40);
+		if (retrato.visible) { var b = base * (1 + (suena && n < texto.length ? Math.abs(Math.sin(tiempo * 13)) * .022 : 0)); retrato.scale.set(b, b); }
+		// con voz (o sin nadie a los mandos) la conversación avanza sola
+		if (n >= texto.length && !suena && (habla != null || solo)) { espera += dt; if (espera > (habla != null ? .15 : .8 + texto.length * .02)) { siguiente(); return; } }
 		ayuda.alpha = n >= texto.length ? .55 + .35 * Math.sin(tiempo * 5) : .3;
 
 		var c = PlayerSettings.player1.controls;

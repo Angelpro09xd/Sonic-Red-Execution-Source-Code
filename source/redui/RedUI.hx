@@ -6,7 +6,7 @@ import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import openfl.media.Sound;
 
-/** Paleta, tipografía y música compartidas por todos los menús de Sonic Red Execution. **/
+/** Paleta, tipografía y música compartidas por todos los menús de BLOODTAPE. **/
 @:access(flixel.system.FlxSound._sound)
 class RedUI
 {
