@@ -1,3 +1,18 @@
+# BLOODTAPE
+
+![BLOODTAPE](assets/preload/images/cinta/logo.png)
+
+Un mod de terror para Friday Night Funkin'. Tails tiene una grabadora con la voz de Sonic y una cinta que contesta. Para traerlo de vuelta tiene que bajar por ella, canción a canción, y aprender el nombre de todos los que se quedaron dentro.
+
+- **Nueve semanas** con cinemáticas animadas, conversaciones y narrador en español e inglés.
+- **Menús de cinta**: un magnetófono que se rebobina, con cara A y cara B. El viaje recorre los escenarios vivos del mod.
+- **Rebobinar**: la pausa enseña la onda real de la canción y tus fallos, y deja repetir desde ahí. Al caer, un lápiz rebobina la cinta.
+- **Archivo** de cinemáticas recuperadas.
+
+Parte de *Sonic Red Execution*, de Felix 64 y su equipo ([código original](https://github.com/Felix64gamer/Sonic-Red-Execution-Source-Code)). Sus créditos están en el juego; los de voces e instrumentos, en [CREDITOS-AUDIO.md](CREDITOS-AUDIO.md).
+
+_____________________________________
+
 # Friday Night Funkin' - Psych Engine
 Engine originally used on [Mind Games Mod](https://gamebanana.com/mods/301107), intended to be a fix for the vanilla version's many issues while keeping the casual play aspect of it. Also aiming to be an easier alternative to newbie coders.
 

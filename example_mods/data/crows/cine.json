@@ -173,5 +173,232 @@
     "funde": 0.6
    }
   ]
+ },
+ "antes": {
+  "musica": "v-creciendo",
+  "bpm": 82,
+  "planos": [
+   {
+    "d": 2.5,
+    "s": [
+     [
+      0.12,
+      "espantajo",
+      "¿Ves el camino, zorro? No hay. Lo sembré yo.",
+      1.917,
+      [
+       0.33,
+       0.55,
+       0.8,
+       0.95,
+       1.11,
+       1.26,
+       1.41,
+       1.59,
+       2.64,
+       3.01,
+       4.28,
+       4.48,
+       4.68,
+       4.85
+      ],
+      [
+       0.06,
+       0.28,
+       0.43,
+       0.58,
+       0.82,
+       1.06,
+       1.59,
+       1.79,
+       1.95,
+       2.22,
+       2.72,
+       3.01,
+       3.27,
+       3.44,
+       3.61
+      ]
+     ]
+    ],
+    "m": "trigal",
+    "amb": "trigal1",
+    "z": [
+     0.56,
+     0.8
+    ],
+    "x": [
+     600,
+     690
+    ],
+    "y": [
+     300,
+     230
+    ],
+    "p": [
+     {
+      "i": "espantajo",
+      "x": 690,
+      "y": 670,
+      "quien": "espantajo"
+     }
+    ],
+    "part": "ceniza",
+    "fx": "cuervos",
+    "abre": 0.6
+   },
+   {
+    "d": 2.0,
+    "s": [
+     [
+      0.12,
+      "tails",
+      "El conductor. ¿Dónde está el conductor?",
+      1.401,
+      [
+       0.03,
+       0.27,
+       0.43,
+       0.78,
+       2.04,
+       2.17,
+       2.65,
+       2.86,
+       3.01,
+       3.36
+      ],
+      [
+       0.02,
+       0.27,
+       0.41,
+       0.59,
+       1.51,
+       1.76,
+       2.0,
+       2.17,
+       2.34
+      ]
+     ]
+    ],
+    "m": "trigal",
+    "amb": "trigal0",
+    "z": [
+     0.76,
+     0.84
+    ],
+    "x": [
+     -700
+    ],
+    "y": [
+     600,
+     570
+    ],
+    "p": [
+     {
+      "i": "Tails-happy",
+      "x": -760,
+      "y": 820,
+      "flip": true,
+      "quien": "tails"
+     },
+     {
+      "i": "*cine/camion",
+      "x": -1700,
+      "y": 850,
+      "e": 0.8,
+      "tras": true
+     }
+    ],
+    "part": "ceniza",
+    "fx": "cuervos"
+   },
+   {
+    "d": 1.0,
+    "s": [
+     [
+      0.12,
+      "espantajo",
+      "Creciendo.",
+      0.431,
+      [
+       0,
+       0.23,
+       0.45,
+       0.66
+      ],
+      [
+       0.15,
+       0.3
+      ]
+     ]
+    ],
+    "m": "trigal",
+    "amb": "trigal3",
+    "z": [
+     1.1,
+     1.35
+    ],
+    "x": [
+     690
+    ],
+    "y": [
+     160,
+     130
+    ],
+    "p": [
+     {
+      "i": "espantajo",
+      "x": 690,
+      "y": 670,
+      "quien": "espantajo",
+      "haz": "grito",
+      "cuando": 0.7
+     }
+    ],
+    "tiembla": 1.0,
+    "flash": 0.5,
+    "fx": "cuervos"
+   },
+   {
+    "d": 2.5,
+    "titulo": [
+     "CROWS",
+     "LO QUE CRECE"
+    ],
+    "flash": 0.7,
+    "funde": 0.6,
+    "m": "trigal",
+    "amb": "trigal3",
+    "z": [
+     0.38,
+     0.44
+    ],
+    "y": [
+     240
+    ],
+    "p": [
+     {
+      "i": "espantajo",
+      "x": 690,
+      "y": 670,
+      "quien": "espantajo",
+      "haz": "ataque",
+      "cuando": 0.4
+     },
+     {
+      "i": "Tails-happy",
+      "x": -800,
+      "y": 820,
+      "flip": true,
+      "quien": "tails",
+      "haz": "esquiva",
+      "cuando": 0.5
+     }
+    ],
+    "fx": "cuervos",
+    "part": "ceniza",
+    "tiembla": 0.8
+   }
+  ]
  }
 }

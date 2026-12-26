@@ -169,13 +169,14 @@ class Cronica extends FlxGroup
 					retrato.animation.add('a', [0], 0, false);
 					retrato.animation.play('a');
 					retrato.antialiasing = ClientPrefs.globalAntialiasing;
-					base = entera ? 560 / g.height : 2;
+					base = entera ? 700 / g.height : 2;
 					retrato.scale.set(base, base);
 					retrato.updateHitbox();
 					retrato.scrollFactor.set();
 					retrato.flipX = izquierda && !entera;
-					retrato.y = 500 - retrato.height + 4;
-					var fin:Float = izquierda ? 40 : FlxG.width - retrato.width + (entera ? 110 : -40);
+					// la figura asoma por detrás de la caja, de las rodillas para arriba
+					retrato.y = entera ? 34 : 504 - retrato.height;
+					var fin:Float = izquierda ? (entera ? -190 : 40) : FlxG.width - retrato.width + (entera ? 170 : -40);
 					retrato.x = fin + (izquierda ? -160 : 160);
 					retrato.alpha = 0;
 					FlxTween.cancelTweensOf(retrato);
@@ -192,7 +193,7 @@ class Cronica extends FlxGroup
 	}
 
 	/** De quién hay dibujo de cuerpo entero. **/
-	static var RECORTES:Array<String> = ['nana', 'maestro', 'espantajo', 'locutor', 'rey', 'legion', 'nerea', 'trece', 'eco', 'nucleo', 'guardian-carmesi'];
+	static var RECORTES:Array<String> = ['nana', 'maestro', 'espantajo', 'locutor', 'rey', 'legion', 'nerea', 'trece', 'eco', 'nucleo', 'guardian-carmesi', 'tails', 'sonic', 'guardian'];
 
 	function calla():Void
 	{
