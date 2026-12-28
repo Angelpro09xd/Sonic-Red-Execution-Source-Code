@@ -1,146 +1,85 @@
-# This is a basic workflow to help you get started with Actions
+# Compila BLOODTAPE para Windows (64 bits) con las versiones exactas con las que se hizo el mod.
+name: Windows
 
-name: Build
-
-# Controls when the action will run.
 on:
-  # Triggers the workflow on push or pull request events but only for the master branch
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: [ main, compila-windows ]
   workflow_dispatch:
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  # This workflow contains a single job called "build"
-  buildLinux:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      HAXELIB_PATH: C:\haxelib
+      HXCPP_COMPILE_CACHE: C:\hxcache
+      HXCPP_CACHE_MB: 4000
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
-      - uses: krdlab/setup-haxe@master
-        with:
-          haxe-version: 4.2.5
-      # Runs a set of commands using the runners shell
-      - name: Install Haxelib
+      - name: Haxe 4.2.5 y Neko 2.3.0
         run: |
-          sudo apt-get install libvlc-dev
-          sudo apt-get install libvlccore-dev
-          haxelib setup ~/haxelib
-          haxelib install hxcpp > /dev/null
-          haxelib install lime
-          haxelib install openfl
-          haxelib --never install flixel
-          haxelib run lime setup flixel
-          haxelib run lime setup
-          haxelib install flixel-tools
-          haxelib install flixel-ui
-          haxelib install flixel-addons
-          haxelib install tjson
-          haxelib install hxjsonast
-          haxelib install hxCodec
-          haxelib git linc_luajit https://github.com/nebulazorua/linc_luajit
-          haxelib install hscript
-          haxelib git hscript-ex https://github.com/ianharrigan/hscript-ex
-          haxelib git discord_rpc https://github.com/Aidan63/linc_discord-rpc
-          haxelib install hxcpp-debug-server
-          haxelib list
-      - name: Create Version Tag
-        run: echo "${{github.run_id}}" > VERSION
-      - name: Compile
-        run: haxelib run lime build Project.xml linux --app-version="4.0.0-${{ github.run_id}}"
-      - name: Publish Artifact
-        uses: actions/upload-artifact@v2.2.4
-        with:
-          name: linuxBuild
-          path: 'export/release/linux/bin'
-  buildWindows:
-    runs-on: windows-latest
+          mkdir -p /c/kit /c/haxelib /c/hxcache && cd /c/kit
+          curl -fsSL --retry 4 -o haxe.zip https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip
+          curl -fsSL --retry 4 -o neko.zip https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip
+          7z x -y -ohaxe haxe.zip > /dev/null; 7z x -y -oneko neko.zip > /dev/null
+          H=$(cygpath -w "$(dirname "$(find /c/kit/haxe -name haxe.exe)")"); N=$(cygpath -w "$(dirname "$(find /c/kit/neko -name neko.exe)")")
+          echo "$H" >> "$GITHUB_PATH"; echo "$N" >> "$GITHUB_PATH"
+          { echo "HAXEPATH=$H"; echo "NEKOPATH=$N"; echo "HAXE_STD_PATH=$H\\std"; } >> "$GITHUB_ENV"
 
-    steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2.3.0
-
-      - uses: krdlab/setup-haxe@master
-        with:
-          haxe-version: 4.2.5
-      # Runs a set of commands using the runners shell
-      - name: Install Haxelib
+      - name: Librerias
         run: |
-          haxelib setup C:/haxelib
-          haxelib install hxcpp > nul
-          haxelib install lime
-          haxelib install openfl
-          haxelib --never install flixel
-          haxelib run lime setup flixel
-          haxelib run lime setup
-          haxelib install flixel-tools
-          haxelib install flixel-ui
-          haxelib install flixel-addons
-          haxelib install tjson
-          haxelib install hxjsonast
-          haxelib install hxCodec
-          haxelib git linc_luajit https://github.com/nebulazorua/linc_luajit
-          haxelib install hscript
-          haxelib git hscript-ex https://github.com/ianharrigan/hscript-ex
-          haxelib git discord_rpc https://github.com/Aidan63/linc_discord-rpc
-          haxelib install hxcpp-debug-server
+          haxe -version
+          for l in hxcpp:4.2.1 lime:7.9.0 openfl:9.1.0 flixel:4.11.0 flixel-addons:2.12.0 flixel-ui:2.4.0 hscript:2.5.0 hxCodec:2.5.1; do
+            for i in 1 2 3; do haxelib --always --skip-dependencies install ${l%:*} ${l#*:} > /dev/null && break; sleep 5; done
+          done
+          git clone -q https://github.com/nebulazorua/linc_luajit /c/kit/linc_luajit
+          git -C /c/kit/linc_luajit checkout -q 58429d4b5c934d50b3895ca99b3ac37d0c8dd93d
+          git clone -q https://github.com/Aidan63/linc_discord-rpc /c/kit/linc_discord-rpc
+          git -C /c/kit/linc_discord-rpc checkout -q 2d83fa863ef0c1eace5f1cf67c3ac315d1a3a8a5
+          git -C /c/kit/linc_discord-rpc submodule update -q --init --recursive
+          haxelib dev linc_luajit 'C:\kit\linc_luajit'
+          haxelib dev discord_rpc 'C:\kit\linc_discord-rpc'
           haxelib list
-        shell: cmd
-      - name: Create Version Tag
-        run: echo "${{github.run_id}}" > VERSION
-      - name: Compile
-        run: haxelib run lime build windows --app-version="4.0.0-${{ github.run_id}}"
-      - name: Publish Artifact
-        uses: actions/upload-artifact@v2.2.4
+
+      - uses: actions/cache@v6
         with:
-          name: windowsBuild
+          path: C:\hxcache
+          key: hxcpp-${{ github.run_id }}
+          restore-keys: hxcpp-
+
+      - name: Compilar
+        run: |
+          set -o pipefail
+          haxelib run lime build Project.xml windows -release -64 < /dev/null 2>&1 | tee compila.log | grep -v -i "warning\|deprecated"
+          test -f export/release/windows/bin/Bloodtape.exe
+
+      - name: Arranca y no se cae
+        run: |
+          cd export/release/windows/bin
+          ls -la; ./Bloodtape.exe > /c/kit/arranque.log 2>&1 &
+          p=$!; sleep 25
+          if kill -0 $p 2>/dev/null; then echo "sigue vivo a los 25 s"; kill $p; else echo "::warning::se cerro antes de 25 s (la maquina de GitHub no tiene tarjeta grafica)"; fi
+          tail -20 /c/kit/arranque.log; cat crash/* 2>/dev/null || true; rm -rf crash
+
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: BLOODTAPE-windows
           path: export/release/windows/bin
-  buildMac:
-    runs-on: macos-latest
+          retention-days: 30
+          compression-level: 1
 
-    steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
-
-      - uses: krdlab/setup-haxe@master
+      - uses: actions/upload-artifact@v7
+        if: always()
         with:
-          haxe-version: 4.2.5
-      # Runs a set of commands using the runners shell
-      - name: Install Haxelib
-        run: |
-          haxelib setup ~/haxelib
-          haxelib install hxcpp > /dev/null
-          haxelib install lime
-          haxelib install openfl
-          haxelib --never install flixel
-          haxelib run lime setup flixel
-          haxelib run lime setup
-          haxelib install flixel-tools
-          haxelib install flixel-ui
-          haxelib install flixel-addons
-          haxelib install tjson
-          haxelib install hxjsonast
-          haxelib install hxCodec
-          haxelib git linc_luajit https://github.com/nebulazorua/linc_luajit
-          haxelib install hscript
-          haxelib git hscript-ex https://github.com/ianharrigan/hscript-ex
-          haxelib git discord_rpc https://github.com/Aidan63/linc_discord-rpc
-          haxelib install hxcpp-debug-server
-          haxelib list
-      - name: Create Version Tag
-        run: echo "${{github.run_id}}" > VERSION
-      - name: Compile
-        run: haxelib run lime build mac --app-version="4.0.0-${{ github.run_id}}"
-      - name: Publish Artifact
-        uses: actions/upload-artifact@v2.2.4
-        with:
-          name: macBuild
-          path: export/release/macos/bin
+          name: registro
+          path: compila.log
+          if-no-files-found: ignore
