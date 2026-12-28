@@ -180,7 +180,7 @@ class Terror extends FlxGroup
 	{
 		super.update(dt);
 		tiempo += dt;
-		var b:Float = (Conductor.songPosition - d.desfase) / compas;
+		var b:Float = game.endingSong ? -99 : (Conductor.songPosition - d.desfase) / compas; // acabada la canción, nada puede hacer daño
 		if (Math.floor(b * 4) != Math.floor(ultimo * 4)) pulso = 1;
 		pulso *= Math.exp(-dt * 6);
 		susto = susto < .02 ? 0 : susto * Math.exp(-dt * 7);

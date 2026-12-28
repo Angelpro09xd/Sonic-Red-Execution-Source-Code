@@ -46,7 +46,7 @@ class Versos extends FlxGroup
 	override function update(dt:Float):Void
 	{
 		super.update(dt);
-		var b:Float = (Conductor.songPosition - d.desfase) / compas;
+		var b:Float = PlayState.instance.endingSong ? -99 : (Conductor.songPosition - d.desfase) / compas;
 		var antes:Float = 260 / compas; // aparece un poco antes de que lo canten
 		if (Math.abs(b - ultimo) < 1.5) for (v in d.versos) if (ultimo < v.b - antes && b >= v.b - antes) {
 			var ocupado:Bool = false;

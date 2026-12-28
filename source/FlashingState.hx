@@ -20,18 +20,19 @@ class FlashingState extends MusicBeatState
 	{
 		super.create();
 
-		var bg:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
+		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
+		bg.color = 0xFF7A0A12;
+		bg.screenCenter();
 		add(bg);
 
-		warnText = new FlxText(0, 0, FlxG.width,
-			"Hey, watch out!\n
-			This Mod contains some flashing lights!\n
-			If you are sensitive to flashing lights, we recommend not playing this mod. \n
-			You've been warned!\n
-			Press Enter to begin",
-			32);
-		warnText.setFormat("VCR OSD Mono", 32, FlxColor.RED, CENTER);
-		warnText.screenCenter(Y);
+		var titulo:FlxText = redui.RedUI.text(0, 190, redui.Idioma.d('ANTES DE METER LA CINTA', 'BEFORE THE TAPE GOES IN'), 64);
+		titulo.screenCenter(X);
+		add(titulo);
+		warnText = redui.RedUI.text(0, 300, redui.Idioma.d(
+			'Este juego tiene luces que parpadean, sustos y sangre.\nSi eres sensible a los destellos, puedes quitarlos en Opciones.\n\nENTER PARA EMPEZAR',
+			'This game has flashing lights, scares and blood.\nIf you are sensitive to flashes, you can turn them off in Options.\n\nPRESS ENTER TO BEGIN'), 36, false);
+		warnText.alignment = CENTER;
+		warnText.screenCenter(X);
 		add(warnText);
 	}
 

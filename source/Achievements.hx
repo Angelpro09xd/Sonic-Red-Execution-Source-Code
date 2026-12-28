@@ -10,25 +10,27 @@ import flixel.text.FlxText;
 using StringTools;
 
 class Achievements {
-	public static var achievementsStuff:Array<Dynamic> = [ //Name, Description, Achievement save tag, Hidden achievement
-		["Freaky on a Friday Night",	"Play on a Friday... Night.",						'friday_night_play',	 true],
-		["She Calls Me Daddy Too",		"Beat Week 1 on Hard with no Misses.",				'week1_nomiss',			false],
-		["No More Tricks",				"Beat Week 2 on Hard with no Misses.",				'week2_nomiss',			false],
-		["Call Me The Hitman",			"Beat Week 3 on Hard with no Misses.",				'week3_nomiss',			false],
-		["Lady Killer",					"Beat Week 4 on Hard with no Misses.",				'week4_nomiss',			false],
-		["Missless Christmas",			"Beat Week 5 on Hard with no Misses.",				'week5_nomiss',			false],
-		["Highscore!!",					"Beat Week 6 on Hard with no Misses.",				'week6_nomiss',			false],
-		["God Effing Damn It!",			"Beat Week 7 on Hard with no Misses.",				'week7_nomiss',			false],
-		["What a Funkin' Disaster!",	"Complete a Song with a rating lower than 20%.",	'ur_bad',				false],
-		["Perfectionist",				"Complete a Song with a rating of 100%.",			'ur_good',				false],
-		["Roadkill Enthusiast",			"Watch the Henchmen die over 100 times.",			'roadkill_enthusiast',	false],
-		["Oversinging Much...?",		"Hold down a note for 10 seconds.",					'oversinging',			false],
-		["Hyperactive",					"Finish a Song without going Idle.",				'hype',					false],
-		["Just the Two of Us",			"Finish a Song pressing only two keys.",			'two_keys',				false],
-		["Toaster Gamer",				"Have you tried to run the game on a toaster?",		'toastie',				false],
-		["Debugger",					"Beat the \"Test\" Stage from the Chart Editor.",	'debugger',				 true]
+	public static var achievementsStuff:Array<Dynamic> = [ //Name, Description, Achievement save tag, Hidden achievement, Nombre, Descripción
+		["Night Shift", "Play on a Friday night.", 'friday_night_play', true, "Turno de noche", "Juega un viernes por la noche."],
+		["Week 1", "Beat week 1 with no misses.", 'week1_nomiss', true, "Semana 1", "Acaba la semana 1 sin fallos."],
+		["Week 2", "Beat week 2 with no misses.", 'week2_nomiss', true, "Semana 2", "Acaba la semana 2 sin fallos."],
+		["Week 3", "Beat week 3 with no misses.", 'week3_nomiss', true, "Semana 3", "Acaba la semana 3 sin fallos."],
+		["Week 4", "Beat week 4 with no misses.", 'week4_nomiss', true, "Semana 4", "Acaba la semana 4 sin fallos."],
+		["Week 5", "Beat week 5 with no misses.", 'week5_nomiss', true, "Semana 5", "Acaba la semana 5 sin fallos."],
+		["Week 6", "Beat week 6 with no misses.", 'week6_nomiss', true, "Semana 6", "Acaba la semana 6 sin fallos."],
+		["Week 7", "Beat week 7 with no misses.", 'week7_nomiss', true, "Semana 7", "Acaba la semana 7 sin fallos."],
+		["Unlistenable", "Finish a song with a rating below 20%.", 'ur_bad', false, "Inaudible", "Acaba una canción por debajo del 20%."],
+		["Clean Take", "Finish a song with a rating of 100%.", 'ur_good', false, "Toma limpia", "Acaba una canción con el 100%."],
+		["Roadkill", "Watch the henchmen fall over 100 times.", 'roadkill_enthusiast', true, "Atropello", "Mira caer a los esbirros más de 100 veces."],
+		["Out of Breath", "Hold a note for 10 seconds.", 'oversinging', false, "Sin aliento", "Aguanta una nota 10 segundos."],
+		["Never Still", "Finish a song without standing still.", 'hype', false, "Ni un respiro", "Acaba una canción sin quedarte quieto."],
+		["Two Fingers", "Finish a song pressing only two keys.", 'two_keys', false, "Dos dedos", "Acaba una canción con solo dos teclas."],
+		["Worn Tape", "Play with everything on minimum.", 'toastie', false, "Cinta gastada", "Juega con todo al mínimo."],
+		["Debugger", "Beat the \"Test\" stage from the chart editor.", 'debugger', true, "Depurador", "Supera la canción «Test» desde el editor."]
 	];
-	public static var achievementsMap:Map<String, Bool> = new Map<String, Bool>();
+
+	public static function nombre(id:Int):String return redui.Idioma.d(achievementsStuff[id][4], achievementsStuff[id][0]);
+	public static function descripcion(id:Int):String return redui.Idioma.d(achievementsStuff[id][5], achievementsStuff[id][1]);	public static var achievementsMap:Map<String, Bool> = new Map<String, Bool>();
 
 	public static var henchmenDeath:Int = 0;
 	public static function unlockAchievement(name:String):Void {
@@ -101,43 +103,38 @@ class AttachedAchievement extends FlxSprite {
 class AchievementObject extends FlxSpriteGroup {
 	public var onFinish:Void->Void = null;
 	var alphaTween:FlxTween;
+	var bobina:FlxSprite;
+
+	override function update(elapsed:Float) {
+		super.update(elapsed);
+		bobina.angle -= elapsed * 70;
+	}
+
 	public function new(name:String, ?camera:FlxCamera = null)
 	{
 		super(x, y);
 		ClientPrefs.saveSettings();
 
 		var id:Int = Achievements.getAchievementIndex(name);
-		var achievementBG:FlxSprite = new FlxSprite(60, 50).makeGraphic(420, 120, FlxColor.BLACK);
-		achievementBG.scrollFactor.set();
-
-		var achievementIcon:FlxSprite = new FlxSprite(achievementBG.x + 10, achievementBG.y + 10).loadGraphic(Paths.image('achievements/' + name));
-		achievementIcon.scrollFactor.set();
-		achievementIcon.setGraphicSize(Std.int(achievementIcon.width * (2 / 3)));
-		achievementIcon.updateHitbox();
-		achievementIcon.antialiasing = ClientPrefs.globalAntialiasing;
-
-		var achievementName:FlxText = new FlxText(achievementIcon.x + achievementIcon.width + 20, achievementIcon.y + 16, 280, Achievements.achievementsStuff[id][0], 16);
-		achievementName.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT);
-		achievementName.scrollFactor.set();
-
-		var achievementText:FlxText = new FlxText(achievementName.x, achievementName.y + 32, 280, Achievements.achievementsStuff[id][1], 16);
-		achievementText.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, LEFT);
-		achievementText.scrollFactor.set();
-
-		add(achievementBG);
-		add(achievementName);
-		add(achievementText);
-		add(achievementIcon);
+		// la etiqueta de una cinta: bobina, título y qué has hecho
+		var fondo:FlxSprite = new FlxSprite(44, 40).makeGraphic(470, 116, 0xF2120204);
+		var filo:FlxSprite = new FlxSprite(44, 40).makeGraphic(470, 4, redui.RedUI.BLOOD);
+		bobina = new FlxSprite().loadGraphic(Paths.image('cinta/bobina'));
+		bobina.setGraphicSize(92);
+		bobina.updateHitbox();
+		bobina.setPosition(56, 40 + (120 - bobina.height) / 2);
+		bobina.antialiasing = ClientPrefs.globalAntialiasing;
+		var titulo:FlxText = redui.RedUI.text(164, 54, Achievements.nombre(id), 36);
+		var texto:FlxText = redui.RedUI.text(164, 104, Achievements.descripcion(id), 23, false);
+		var piezas:Array<FlxSprite> = [fondo, filo, bobina, titulo, texto];
+		for (p in piezas) { p.scrollFactor.set(); add(p); }
 
 		var cam:Array<FlxCamera> = FlxCamera.defaultCameras;
 		if(camera != null) {
 			cam = [camera];
 		}
 		alpha = 0;
-		achievementBG.cameras = cam;
-		achievementName.cameras = cam;
-		achievementText.cameras = cam;
-		achievementIcon.cameras = cam;
+		for (p in piezas) p.cameras = cam;
 		alphaTween = FlxTween.tween(this, {alpha: 1}, 0.5, {onComplete: function (twn:FlxTween) {
 			alphaTween = FlxTween.tween(this, {alpha: 0}, 0.5, {
 				startDelay: 2.5,
